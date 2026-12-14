@@ -4,7 +4,7 @@
     python manage.py import_pages --force    # ghi đè nội dung đã sửa trong admin
 
 Dữ liệu nguồn: fixtures/pages.json do scripts/export_frontend_mock.mjs sinh (từ messages và
-src/features/home/page-content.ts) và fixtures/legal.json (Chính sách bảo mật, Điều khoản; viết
+src/features/home/data/defaults.ts) và fixtures/legal.json (Chính sách bảo mật, Điều khoản; viết
 tay).
 """
 

@@ -5,7 +5,7 @@ import {
   fetchCategorySeo,
   fetchProduct,
   fetchProducts,
-} from "@/lib/cms/catalog";
+} from "@/data/catalog/cms";
 import type { PageSeo } from "@/lib/seo";
 import { mockProducts } from "./products.mock";
 import type { CategorySlug, MaterialSlug } from "./taxonomy";

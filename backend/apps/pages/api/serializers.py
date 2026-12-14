@@ -7,7 +7,7 @@ Các serializer *Block chỉ để mô tả schema OpenAPI (frontend sinh kiểu
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from typing import Any
 
 from drf_spectacular.utils import PolymorphicProxySerializer, extend_schema_field
@@ -18,13 +18,24 @@ from wagtail.rich_text import RichText, expand_db_html
 
 from apps.core.media_url import absolute_url
 
-from ..blocks import CODED_SECTIONS, LABEL_SIDES, export_country_choices, parse_position
-from ..models import ContentPage, SharedSection
+from ..blocks import (
+    CODED_SECTIONS,
+    IMAGE_SIDES,
+    LABEL_SIDES,
+    LINK_TARGETS,
+    OWNERS,
+    export_country_choices,
+    parse_position,
+)
+from ..models import ContactPage, ContentPage, SharedSection
 from ..selectors import live_section
 
-RENDITION_HERO = "max-2400x2400|format-webp|webpquality-80"
+# Ảnh nguồn cho bộ tối ưu ảnh của Next (xem catalog/renditions.py): chất lượng 90 để chỉ nén mạnh
+# một lần ở Next. Ảnh nền mờ giữ nguyên vì đã làm mờ sẵn trên giao diện.
+RENDITION_HERO = "max-2400x2400|format-webp|webpquality-90"
 RENDITION_BACKGROUND = "max-1920x1920|format-webp|webpquality-70"
-RENDITION_FEATURE = "max-1600x1600|format-webp|webpquality-80"
+RENDITION_FEATURE = "max-2400x2400|format-webp|webpquality-90"
+RENDITION_CARD = "fill-1280x960|format-webp|webpquality-90"
 RENDITION_OG = "fill-1200x630|format-jpeg|jpegquality-85"
 
 
@@ -48,6 +59,10 @@ def image_data(
 
 def _text(value: StructValue, key: str) -> str:
     return str(value.get(key) or "")
+
+
+def _lines(items: Any) -> list[str]:
+    return [str(p) for p in items if p]
 
 
 def block_value(block_type: str, value: Any, context: Mapping[str, Any]) -> dict[str, Any]:
@@ -78,6 +93,15 @@ def block_value(block_type: str, value: Any, context: Mapping[str, Any]) -> dict
                     "code": m["country"],
                     "label": parse_position(m.get("position")),
                     "side": m.get("side") or "C",
+                    "slides": [
+                        {
+                            "image": data,
+                            "title": _text(s, "title"),
+                            "description": _text(s, "description"),
+                        }
+                        for s in m.get("slides") or []
+                        if (data := image_data(context, s.get("image"), RENDITION_CARD)) is not None
+                    ],
                 }
                 for m in value["markets"]
             ],
@@ -108,7 +132,131 @@ def block_value(block_type: str, value: Any, context: Mapping[str, Any]) -> dict
         }
     if block_type == "section":
         return {"section": _text(value, "section")}
+    if block_type == "banner":
+        return {"image": image_data(context, value.get("image"), RENDITION_HERO)}
+    if block_type == "story":
+        return {
+            **{k: _text(value, k) for k in ("kicker", "title", "lead")},
+            "paragraphs": _lines(value["paragraphs"]),
+            "facts": [
+                {"label": _text(f, "label"), "value": _text(f, "value")} for f in value["facts"]
+            ],
+        }
+    if block_type == "history":
+        return {
+            "kicker": _text(value, "kicker"),
+            "title": _text(value, "title"),
+            "items": [
+                {
+                    **{k: _text(i, k) for k in ("year", "title", "desc")},
+                    "image": image_data(context, i.get("image"), RENDITION_CARD),
+                }
+                for i in value["items"]
+            ],
+        }
+    if block_type == "feature":
+        return {
+            **{k: _text(value, k) for k in ("kicker", "title", "button_label")},
+            "paragraphs": _lines(value["paragraphs"]),
+            "image": image_data(context, value.get("image"), RENDITION_FEATURE),
+            "image_side": _text(value, "image_side") or "left",
+            "button_target": _text(value, "button_target"),
+        }
+    if block_type in CAPABILITY_BLOCKS:
+        return CAPABILITY_BLOCKS[block_type](value, context)
     raise ValueError(f"Block lạ: {block_type}")
+
+
+def _images(context: Mapping[str, Any], images: Any, spec: str) -> list[dict[str, Any]]:
+    return [d for image in images if (d := image_data(context, image, spec)) is not None]
+
+
+def _capacity(value: StructValue, context: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        "items": [
+            {
+                **{k: _text(i, k) for k in ("value", "label", "desc")},
+                "since_year": i.get("since_year"),
+            }
+            for i in value["items"]
+        ]
+    }
+
+
+def _workshops(value: StructValue, context: Mapping[str, Any]) -> dict[str, Any]:
+    keys = ("receives", "name", "summary", "handover_to", "handover_state")
+    return {
+        "kicker": _text(value, "kicker"),
+        "title": _text(value, "title"),
+        "items": [
+            {
+                **{k: _text(w, k) for k in keys},
+                "ops": _lines(w["ops"]),
+                "images": _images(context, w["images"], RENDITION_FEATURE),
+            }
+            for w in value["items"]
+        ],
+    }
+
+
+def _surface(value: StructValue, context: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        **{k: _text(value, k) for k in ("kicker", "title", "result", "image_caption")},
+        "stages": [{k: _text(st, k) for k in ("name", "desc")} for st in value["stages"]],
+        "image": image_data(context, value.get("image"), RENDITION_FEATURE),
+    }
+
+
+def _quality(value: StructValue, context: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        "kicker": _text(value, "kicker"),
+        "title": _text(value, "title"),
+        "chips": _lines(value["chips"]),
+        "items": [
+            {
+                "name": _text(i, "name"),
+                "desc": _text(i, "desc"),
+                "image": image_data(context, i.get("image"), RENDITION_FEATURE),
+            }
+            for i in value["items"]
+        ],
+    }
+
+
+def _certifications(value: StructValue, context: Mapping[str, Any]) -> dict[str, Any]:
+    return {k: _text(value, k) for k in ("kicker", "title")}
+
+
+def _oem(value: StructValue, context: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        **{k: _text(value, k) for k in ("kicker", "title", "button_label")},
+        "phases": [
+            {
+                "name": _text(ph, "name"),
+                "image": image_data(context, ph.get("image"), RENDITION_FEATURE),
+                "steps": [
+                    {
+                        "name": _text(st, "name"),
+                        "desc": _text(st, "desc"),
+                        "owner": _text(st, "owner") or "bfc",
+                    }
+                    for st in ph["steps"]
+                ],
+            }
+            for ph in value["phases"]
+        ],
+    }
+
+
+# Block trang Năng lực (2026-11-11)
+CAPABILITY_BLOCKS: dict[str, Callable[[StructValue, Mapping[str, Any]], dict[str, Any]]] = {
+    "capacity": _capacity,
+    "workshops": _workshops,
+    "surface": _surface,
+    "quality": _quality,
+    "certifications": _certifications,
+    "oem": _oem,
+}
 
 
 def section_data(section: SharedSection, context: Mapping[str, Any]) -> list[dict[str, Any]]:
@@ -184,6 +332,12 @@ class ExportStatSerializer(serializers.Serializer[object]):
     label = serializers.CharField()  # type: ignore[assignment]
 
 
+class ExportSlideSerializer(serializers.Serializer[object]):
+    image = ImageDataSerializer()
+    title = serializers.CharField()
+    description = serializers.CharField()
+
+
 class ExportMarketSerializer(serializers.Serializer[object]):
     code = serializers.ChoiceField(
         choices=[code for code, _ in export_country_choices()], help_text="Mã ISO3"
@@ -196,6 +350,9 @@ class ExportMarketSerializer(serializers.Serializer[object]):
         help_text="Vị trí cờ [x, y] theo đơn vị bản đồ; null = ngay tại nước",
     )
     side = serializers.ChoiceField(choices=[key for key, _ in LABEL_SIDES])
+    slides = ExportSlideSerializer(
+        many=True, help_text="Khung giới thiệu khi rê vào cờ; rỗng = chỉ tên nước"
+    )
 
 
 class ExportValueSerializer(serializers.Serializer[object]):
@@ -239,6 +396,128 @@ class SectionValueSerializer(serializers.Serializer[object]):
     section = serializers.ChoiceField(choices=[key for key, _ in CODED_SECTIONS])
 
 
+class BannerValueSerializer(serializers.Serializer[object]):
+    image = ImageDataSerializer(allow_null=True)
+
+
+class FactSerializer(serializers.Serializer[object]):
+    label = serializers.CharField()  # type: ignore[assignment]
+    value = serializers.CharField()
+
+
+class StoryValueSerializer(serializers.Serializer[object]):
+    kicker = serializers.CharField()
+    title = serializers.CharField()
+    lead = serializers.CharField()
+    paragraphs = serializers.ListField(child=serializers.CharField())
+    facts = FactSerializer(many=True)
+
+
+class HistoryItemSerializer(serializers.Serializer[object]):
+    year = serializers.CharField()
+    title = serializers.CharField()
+    desc = serializers.CharField()
+    image = ImageDataSerializer(allow_null=True)
+
+
+class HistoryValueSerializer(serializers.Serializer[object]):
+    kicker = serializers.CharField()
+    title = serializers.CharField()
+    items = HistoryItemSerializer(many=True)
+
+
+class FeatureValueSerializer(serializers.Serializer[object]):
+    kicker = serializers.CharField()
+    title = serializers.CharField()
+    paragraphs = serializers.ListField(child=serializers.CharField())
+    image = ImageDataSerializer(allow_null=True)
+    image_side = serializers.ChoiceField(choices=[key for key, _ in IMAGE_SIDES])
+    button_target = serializers.ChoiceField(
+        choices=[key for key, _ in LINK_TARGETS], help_text="Rỗng = không có nút"
+    )
+    button_label = serializers.CharField(help_text="Rỗng = nhãn mặc định trong messages")
+
+
+class CapacityItemSerializer(serializers.Serializer[object]):
+    value = serializers.CharField()
+    since_year = serializers.IntegerField(
+        allow_null=True, help_text="Có năm thì số = số năm tới nay, value là phần sau số"
+    )
+    label = serializers.CharField()  # type: ignore[assignment]
+    desc = serializers.CharField()
+
+
+class CapacityValueSerializer(serializers.Serializer[object]):
+    items = CapacityItemSerializer(many=True)
+
+
+class WorkshopSerializer(serializers.Serializer[object]):
+    receives = serializers.CharField()
+    name = serializers.CharField()
+    summary = serializers.CharField()
+    ops = serializers.ListField(child=serializers.CharField())
+    images = ImageDataSerializer(many=True)
+    handover_to = serializers.CharField()
+    handover_state = serializers.CharField()
+
+
+class WorkshopsValueSerializer(serializers.Serializer[object]):
+    kicker = serializers.CharField()
+    title = serializers.CharField()
+    items = WorkshopSerializer(many=True)
+
+
+class StageSerializer(serializers.Serializer[object]):
+    name = serializers.CharField()
+    desc = serializers.CharField()
+
+
+class SurfaceValueSerializer(serializers.Serializer[object]):
+    kicker = serializers.CharField()
+    title = serializers.CharField()
+    stages = StageSerializer(many=True)
+    result = serializers.CharField()
+    image = ImageDataSerializer(allow_null=True)
+    image_caption = serializers.CharField()
+
+
+class QualityCheckSerializer(serializers.Serializer[object]):
+    name = serializers.CharField()
+    desc = serializers.CharField()
+    image = ImageDataSerializer(allow_null=True)
+
+
+class QualityValueSerializer(serializers.Serializer[object]):
+    kicker = serializers.CharField()
+    title = serializers.CharField()
+    chips = serializers.ListField(child=serializers.CharField())
+    items = QualityCheckSerializer(many=True)
+
+
+class CertificationsValueSerializer(serializers.Serializer[object]):
+    kicker = serializers.CharField()
+    title = serializers.CharField()
+
+
+class OemStepSerializer(serializers.Serializer[object]):
+    name = serializers.CharField()
+    desc = serializers.CharField()
+    owner = serializers.ChoiceField(choices=[key for key, _ in OWNERS])
+
+
+class OemPhaseSerializer(serializers.Serializer[object]):
+    name = serializers.CharField()
+    image = ImageDataSerializer(allow_null=True)
+    steps = OemStepSerializer(many=True)
+
+
+class OemValueSerializer(serializers.Serializer[object]):
+    kicker = serializers.CharField()
+    title = serializers.CharField()
+    button_label = serializers.CharField(help_text="Rỗng = nhãn mặc định trong messages")
+    phases = OemPhaseSerializer(many=True)
+
+
 def _block_serializer(name: str, value: serializers.Serializer[object]) -> type:
     return type(
         f"{name.capitalize()}PageBlockSerializer",
@@ -263,6 +542,16 @@ PAGE_BLOCK = PolymorphicProxySerializer(
         "faq": _block_serializer("faq", FaqValueSerializer()),
         "section": _block_serializer("section", SectionValueSerializer()),
         "legal": _block_serializer("legal", LegalValueSerializer()),
+        "banner": _block_serializer("banner", BannerValueSerializer()),
+        "story": _block_serializer("story", StoryValueSerializer()),
+        "history": _block_serializer("history", HistoryValueSerializer()),
+        "feature": _block_serializer("feature", FeatureValueSerializer()),
+        "capacity": _block_serializer("capacity", CapacityValueSerializer()),
+        "workshops": _block_serializer("workshops", WorkshopsValueSerializer()),
+        "surface": _block_serializer("surface", SurfaceValueSerializer()),
+        "quality": _block_serializer("quality", QualityValueSerializer()),
+        "certifications": _block_serializer("certifications", CertificationsValueSerializer()),
+        "oem": _block_serializer("oem", OemValueSerializer()),
     },
     many=True,
 )
@@ -277,8 +566,19 @@ class ContentPageSeoSerializer(serializers.Serializer[object]):
     og_image = serializers.CharField(allow_null=True)
 
 
+class VisitSerializer(serializers.Serializer[object]):
+    """Ô thăm nhà máy cạnh form liên hệ. Chuỗi rỗng = chữ mặc định trong messages."""
+
+    kicker = serializers.CharField()
+    body = serializers.CharField()
+    button_label = serializers.CharField()
+
+
 class ContentPageSerializer(serializers.Serializer[ContentPage]):
     title = serializers.CharField()
+    kicker = serializers.SerializerMethodField()
+    lede = serializers.SerializerMethodField()
+    visit = serializers.SerializerMethodField()
     is_fallback = serializers.SerializerMethodField()
     updated_on = serializers.SerializerMethodField()
     seo = serializers.SerializerMethodField()
@@ -286,6 +586,25 @@ class ContentPageSerializer(serializers.Serializer[ContentPage]):
 
     def get_is_fallback(self, obj: ContentPage) -> bool:
         return bool(self.context.get("is_fallback"))
+
+    def get_kicker(self, obj: ContentPage) -> str:
+        """Dòng nhỏ trên tên trang (trang con); rỗng nếu không có."""
+        return str(getattr(obj, "kicker", ""))
+
+    def get_lede(self, obj: ContentPage) -> str:
+        """Đoạn dẫn dưới tên trang (trang con); rỗng nếu không có."""
+        return str(getattr(obj, "lede", ""))
+
+    @extend_schema_field(VisitSerializer(allow_null=True))
+    def get_visit(self, obj: ContentPage) -> dict[str, str] | None:
+        """Chỉ trang Liên hệ có."""
+        if not isinstance(obj, ContactPage):
+            return None
+        return {
+            "kicker": obj.visit_kicker,
+            "body": obj.visit_body,
+            "button_label": obj.visit_button,
+        }
 
     @extend_schema_field(serializers.DateField(allow_null=True))
     def get_updated_on(self, obj: ContentPage) -> str | None:

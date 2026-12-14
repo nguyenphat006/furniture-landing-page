@@ -236,6 +236,8 @@ SPECTACULAR_SETTINGS = {
     "ENUM_NAME_OVERRIDES": {
         "NewsKindEnum": "apps.news.models.NewsPost.Kind",
         "PreviewKindEnum": ["page", "product", "news"],
+        # Vị trí ảnh trái / phải: dùng chung cho khối Ảnh + chữ của tin tức và trang con
+        "ImageSideEnum": ["left", "right"],
     },
 }
 

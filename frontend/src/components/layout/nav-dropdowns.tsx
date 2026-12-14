@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowRight, ChevronDown } from "lucide-react";
-import { navHref, type NavKey } from "@/config/navigation";
+import { aboutPages, navHref, type NavKey } from "@/config/navigation";
 import { useSite } from "@/components/providers/site-provider";
 import type { NavEntry } from "@/data/site/types";
 import { Link } from "@/i18n/navigation";
@@ -21,11 +21,13 @@ import { LanguageList } from "./language-switcher";
  * Khác hai site: có nút mũi tên riêng cạnh mục cha để mở bằng bàn phím/cảm ứng,
  * Esc để đóng; mobile dùng panel thả xuống dưới header (không phải dialog fullscreen).
  * Nội dung menu con lấy từ CMS (site.submenus): Sản phẩm = nhóm → loại, Vật liệu = Menu vật liệu.
+ * (2026-11-11) Về chúng tôi: Câu chuyện, Nguồn gốc & bền vững, Thị trường xuất khẩu (cố định, config/navigation),
+ * chỉ 3 trang nên là menu nhỏ thả ngay dưới mục (AboutDropdown), không dùng panel full-width, không mô tả.
  */
 
 /** Các mục menu có dropdown */
-export type DropdownKey = Extract<NavKey, "products" | "materials">;
-export const dropdownKeys: DropdownKey[] = ["materials", "products"];
+export type DropdownKey = Extract<NavKey, "about" | "products" | "materials">;
+export const dropdownKeys: DropdownKey[] = ["about", "materials", "products"];
 export const isDropdownKey = (key: NavKey): key is DropdownKey =>
   (dropdownKeys as NavKey[]).includes(key);
 
@@ -36,8 +38,11 @@ const groupLabel =
 
 /* ---------------------------------- Desktop --------------------------------- */
 
+/** Mục mở mega panel full-width (Về chúng tôi chỉ có vài trang nên dùng menu nhỏ AboutDropdown) */
+export type MegaKey = Exclude<DropdownKey, "about">;
+
 type DesktopPanelProps = {
-  menu: DropdownKey;
+  menu: MegaKey;
   id: string;
   onNavigate: () => void;
 };
@@ -118,25 +123,60 @@ export function DesktopDropdownPanel({
       )}
 
       {/* Link "xem tất cả" ngăn bằng divider, kiểu Gloster */}
-      <div className="border-line mt-10 border-t pt-6">
-        <Link
-          href={navHref[menu]}
-          onClick={onNavigate}
-          className="group/all text-ink inline-flex items-center gap-2 text-[13px] font-semibold tracking-[.14em] uppercase hover:no-underline"
-        >
-          {t(
-            menu === "products"
-              ? "menu.viewAllProducts"
-              : "menu.viewAllMaterials",
-          )}
-          <ArrowRight
-            aria-hidden="true"
-            strokeWidth={2.5}
-            className="ease-out-soft size-4 transition-transform duration-(--duration-base) group-hover/all:translate-x-1"
-          />
-        </Link>
-      </div>
+      {
+        <div className="border-line mt-10 border-t pt-6">
+          <Link
+            href={navHref[menu]}
+            onClick={onNavigate}
+            className="group/all text-ink inline-flex items-center gap-2 text-[13px] font-semibold tracking-[.14em] uppercase hover:no-underline"
+          >
+            {t(
+              menu === "products"
+                ? "menu.viewAllProducts"
+                : "menu.viewAllMaterials",
+            )}
+            <ArrowRight
+              aria-hidden="true"
+              strokeWidth={2.5}
+              className="ease-out-soft size-4 transition-transform duration-(--duration-base) group-hover/all:translate-x-1"
+            />
+          </Link>
+        </div>
+      }
     </Container>
+  );
+}
+
+/** Menu nhỏ của Về chúng tôi: khung trắng ngay dưới mục, mép trên trùng đáy header, chỉ tên trang */
+export function AboutDropdown({
+  onNavigate,
+  onKeyDown,
+}: {
+  onNavigate: () => void;
+  onKeyDown: (e: React.KeyboardEvent<HTMLDivElement>) => void;
+}) {
+  const t = useTranslations("Common");
+  return (
+    <div
+      id="dd-about"
+      onKeyDown={onKeyDown}
+      // Mục menu cao 36px nằm giữa header 80px: cách đáy header 22px
+      className="border-line absolute top-[calc(100%+22px)] left-1/2 min-w-60 -translate-x-1/2 border border-t-0 bg-white py-3 shadow-[0_18px_40px_-24px_rgba(0,0,0,.25)]"
+    >
+      <ul>
+        {aboutPages.map((page) => (
+          <li key={page.key}>
+            <Link
+              href={page.href}
+              onClick={onNavigate}
+              className={cn(panelLink, "block px-6 py-2.5 whitespace-nowrap")}
+            >
+              {t(`menu.about.${page.key}`)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -154,11 +194,18 @@ export function MobileNavPanel({ nav, onNavigate }: MobilePanelProps) {
   const [expanded, setExpanded] = useState<DropdownKey | null>(null);
 
   const children = (key: DropdownKey) =>
-    // Mobile giữ như trước: Sản phẩm chỉ liệt kê nhóm, Vật liệu có thêm mục con
-    submenus[key].map((g) => ({
-      ...g,
-      sub: key === "materials" ? g.items : [],
-    }));
+    key === "about"
+      ? aboutPages.map((p) => ({
+          key: p.key,
+          href: p.href,
+          label: t(`menu.about.${p.key}`),
+          sub: [],
+        }))
+      : // Mobile giữ như trước: Sản phẩm chỉ liệt kê nhóm, Vật liệu có thêm mục con
+        submenus[key].map((g) => ({
+          ...g,
+          sub: key === "materials" ? g.items : [],
+        }));
 
   return (
     <div className="px-gutter max-h-[calc(100svh-72px)] overflow-y-auto pt-2 pb-8">

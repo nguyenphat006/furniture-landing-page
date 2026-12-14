@@ -26,7 +26,7 @@ import type { FactoryContent } from "@/data/pages/types";
 const BLEED_LEFT =
   "max(var(--spacing-gutter), calc((100vw - var(--container-content)) / 2))";
 
-/** Nội dung từ CMS (block Nhà máy) hoặc mock dựng từ messages (data/pages/home.ts) */
+/** Nội dung từ CMS (block Nhà máy) hoặc mock dựng từ messages (features/home/data/page.ts) */
 export function FactorySection({ content }: { content: FactoryContent }) {
   const t = useTranslations("HomePage.factory");
 

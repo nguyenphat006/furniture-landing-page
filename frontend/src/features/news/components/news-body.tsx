@@ -6,7 +6,7 @@ import {
   buttonLinkClass,
 } from "@/components/shared/button-link";
 import type { NewsBlock } from "@/data/news/types";
-import { WorkshopGallery } from "@/features/capabilities/components/workshop-gallery";
+import { WorkshopGallery } from "@/features/capabilities";
 import { cn } from "@/lib/utils";
 import { ArticleGallery, ArticleImage, ArticleVideo } from "./news-media";
 

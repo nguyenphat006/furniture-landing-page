@@ -36,10 +36,13 @@ jobs:
       - name: Kiểu dữ liệu API khớp backend/openapi.yaml
         run: |
           npm run cms:types
-          git diff --exit-code -- src/lib/cms/schema.d.ts
+          git diff --exit-code -- src/types/cms-schema.d.ts
 
+      # PageProps / LayoutProps là kiểu Next sinh vào .next/types (máy dev có sẵn, CI phải sinh trước)
       - name: Type check
-        run: npx tsc --noEmit
+        run: |
+          npx next typegen
+          npx tsc --noEmit
 
       - name: Lint
         run: npx eslint src
@@ -52,6 +55,25 @@ jobs:
         run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
+
+      # Test khói Playwright trên bản vừa build (next start cổng 3100, dữ liệu mẫu): trang chính,
+      # đổi ngôn ngữ, tìm kiếm, trang chi tiết, form liên hệ, alt ảnh, JSON-LD
+      - name: Cài Chromium cho Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Test khói (Playwright)
+        run: npx playwright test
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          E2E_NO_CMS: "1"
+
+      - name: Lưu kết quả test khi lỗi
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-results
+          path: frontend/test-results
+          retention-days: 7
 
       - name: Lỗ hổng thư viện (bản chạy production)
         run: npm audit --omit=dev --audit-level=high

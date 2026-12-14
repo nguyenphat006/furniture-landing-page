@@ -29,6 +29,10 @@ const socialNames = {
   tiktok: "TikTok",
   pinterest: "Pinterest",
 } as const;
+
+// Dải chứng nhận ở dòng cuối footer: tạm ẩn (13/11/2026, theo yêu cầu). Đặt true để hiện lại
+const SHOW_FOOTER_CERTS = false;
+
 export function SiteFooter({
   crossKeys = ["materials", "products", "contact"],
 }: SiteFooterProps) {
@@ -152,7 +156,7 @@ export function SiteFooter({
                 © {new Date().getFullYear()} {site.name}
               </span>
               {/* Dải chứng nhận nhỏ: chỉ mục đã xác nhận, bấm để xem chi tiết ở trang Năng lực */}
-              {confirmedCertifications.length > 0 ? (
+              {SHOW_FOOTER_CERTS && confirmedCertifications.length > 0 ? (
                 <div className="flex items-center gap-3">
                   <span className="text-[11px] tracking-[.14em] text-white/65 uppercase">
                     {tf("certsLabel")}

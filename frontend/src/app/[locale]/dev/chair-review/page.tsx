@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { ChairReviewCanvas } from "@/features/capabilities/components/chair-review-canvas";
+import { ChairReviewCanvas } from "@/features/capabilities/dev";
 
 /** Trang chụp render cho vòng review img2threejs — chỉ có ở môi trường dev. */
 export default async function ChairReviewPage({

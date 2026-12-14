@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useReducedMotion } from "motion/react";
 import { ImagePlaceholder } from "@/components/shared/image-placeholder";
 import { cn } from "@/lib/utils";
-import { workshopDefs } from "@/features/capabilities/data";
+import { workshopDefs } from "@/features/capabilities/data/structure";
 
 /**
  * Dòng chảy 6 xưởng: đường dọc màu vàng chạy tiến độ theo scroll, từng khối

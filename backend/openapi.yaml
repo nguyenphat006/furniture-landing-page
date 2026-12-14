@@ -331,8 +331,14 @@ paths:
         schema:
           type: string
           enum:
+          - about
+          - capabilities
+          - contact
           - home
+          - materials
+          - news
           - privacy
+          - products
           - terms
         required: true
       - in: query
@@ -456,6 +462,36 @@ components:
       enum:
       - kd
       - fa
+    BannerPageBlock:
+      type: object
+      properties:
+        value:
+          $ref: '#/components/schemas/BannerValue'
+        type:
+          $ref: '#/components/schemas/BannerPageBlockTypeEnum'
+        id:
+          type: string
+      required:
+      - id
+      - type
+      - value
+    BannerPageBlockTypeEnum:
+      enum:
+      - banner
+      type: string
+      description: '* `banner` - banner'
+    BannerValue:
+      type: object
+      properties:
+        image:
+          allOf:
+          - $ref: '#/components/schemas/ImageData'
+          nullable: true
+      required:
+      - image
+    BlankEnum:
+      enum:
+      - ''
     Branding:
       type: object
       description: URL ảnh; null = chưa đặt, frontend dùng ảnh có sẵn.
@@ -499,6 +535,18 @@ components:
       - button
       type: string
       description: '* `button` - button'
+    ButtonTargetEnum:
+      enum:
+      - products
+      - materials
+      - capabilities
+      - about
+      - news
+      - contact
+      type: string
+      description: "* `` - \n* `products` - products\n* `materials` - materials\n*
+        `capabilities` - capabilities\n* `about` - about\n* `news` - news\n* `contact`
+        - contact"
     ButtonValue:
       type: object
       properties:
@@ -509,6 +557,51 @@ components:
       required:
       - label
       - url
+    CapacityItem:
+      type: object
+      properties:
+        value:
+          type: string
+        since_year:
+          type: integer
+          nullable: true
+          description: Có năm thì số = số năm tới nay, value là phần sau số
+        label:
+          type: string
+        desc:
+          type: string
+      required:
+      - desc
+      - label
+      - since_year
+      - value
+    CapacityPageBlock:
+      type: object
+      properties:
+        value:
+          $ref: '#/components/schemas/CapacityValue'
+        type:
+          $ref: '#/components/schemas/CapacityPageBlockTypeEnum'
+        id:
+          type: string
+      required:
+      - id
+      - type
+      - value
+    CapacityPageBlockTypeEnum:
+      enum:
+      - capacity
+      type: string
+      description: '* `capacity` - capacity'
+    CapacityValue:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CapacityItem'
+      required:
+      - items
     Category:
       type: object
       properties:
@@ -541,6 +634,34 @@ components:
       - seo
       - slug
       - types
+    CertificationsPageBlock:
+      type: object
+      properties:
+        value:
+          $ref: '#/components/schemas/CertificationsValue'
+        type:
+          $ref: '#/components/schemas/CertificationsPageBlockTypeEnum'
+        id:
+          type: string
+      required:
+      - id
+      - type
+      - value
+    CertificationsPageBlockTypeEnum:
+      enum:
+      - certifications
+      type: string
+      description: '* `certifications` - certifications'
+    CertificationsValue:
+      type: object
+      properties:
+        kicker:
+          type: string
+        title:
+          type: string
+      required:
+      - kicker
+      - title
     CodeEnum:
       enum:
       - SAU
@@ -956,6 +1077,19 @@ components:
       properties:
         title:
           type: string
+        kicker:
+          type: string
+          description: Dòng nhỏ trên tên trang (trang con); rỗng nếu không có.
+          readOnly: true
+        lede:
+          type: string
+          description: Đoạn dẫn dưới tên trang (trang con); rỗng nếu không có.
+          readOnly: true
+        visit:
+          allOf:
+          - $ref: '#/components/schemas/Visit'
+          nullable: true
+          readOnly: true
         is_fallback:
           type: boolean
           readOnly: true
@@ -976,9 +1110,12 @@ components:
       required:
       - body
       - is_fallback
+      - kicker
+      - lede
       - seo
       - title
       - updated_on
+      - visit
     ContentPageSeo:
       type: object
       description: Rỗng = frontend tự tạo từ nội dung, rồi tới SEO mặc định (docs/adr/0012).
@@ -1250,10 +1387,16 @@ components:
           minItems: 2
         side:
           $ref: '#/components/schemas/SideEnum'
+        slides:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExportSlide'
+          description: Khung giới thiệu khi rê vào cờ; rỗng = chỉ tên nước
       required:
       - code
       - label
       - side
+      - slides
     ExportPageBlock:
       type: object
       properties:
@@ -1272,6 +1415,19 @@ components:
       - export
       type: string
       description: '* `export` - export'
+    ExportSlide:
+      type: object
+      properties:
+        image:
+          $ref: '#/components/schemas/ImageData'
+        title:
+          type: string
+        description:
+          type: string
+      required:
+      - description
+      - image
+      - title
     ExportStat:
       type: object
       properties:
@@ -1302,6 +1458,16 @@ components:
       - markets
       - stats
       - title
+    Fact:
+      type: object
+      properties:
+        label:
+          type: string
+        value:
+          type: string
+      required:
+      - label
+      - value
     FactoryPageBlock:
       type: object
       properties:
@@ -1400,6 +1566,59 @@ components:
       - items
       - kicker
       - note
+      - title
+    FeaturePageBlock:
+      type: object
+      properties:
+        value:
+          $ref: '#/components/schemas/FeatureValue'
+        type:
+          $ref: '#/components/schemas/FeaturePageBlockTypeEnum'
+        id:
+          type: string
+      required:
+      - id
+      - type
+      - value
+    FeaturePageBlockTypeEnum:
+      enum:
+      - feature
+      type: string
+      description: '* `feature` - feature'
+    FeatureValue:
+      type: object
+      properties:
+        kicker:
+          type: string
+        title:
+          type: string
+        paragraphs:
+          type: array
+          items:
+            type: string
+        image:
+          allOf:
+          - $ref: '#/components/schemas/ImageData'
+          nullable: true
+        image_side:
+          $ref: '#/components/schemas/ImageSideEnum'
+        button_target:
+          description: "Rỗng = không có nút\n\n* `` - \n* `products` - products\n*
+            `materials` - materials\n* `capabilities` - capabilities\n* `about` -
+            about\n* `news` - news\n* `contact` - contact"
+          oneOf:
+          - $ref: '#/components/schemas/ButtonTargetEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        button_label:
+          type: string
+          description: Rỗng = nhãn mặc định trong messages
+      required:
+      - button_label
+      - button_target
+      - image
+      - image_side
+      - kicker
+      - paragraphs
       - title
     FileNewsBlock:
       type: object
@@ -1579,6 +1798,57 @@ components:
       - lede
       - slides
       - title
+    HistoryItem:
+      type: object
+      properties:
+        year:
+          type: string
+        title:
+          type: string
+        desc:
+          type: string
+        image:
+          allOf:
+          - $ref: '#/components/schemas/ImageData'
+          nullable: true
+      required:
+      - desc
+      - image
+      - title
+      - year
+    HistoryPageBlock:
+      type: object
+      properties:
+        value:
+          $ref: '#/components/schemas/HistoryValue'
+        type:
+          $ref: '#/components/schemas/HistoryPageBlockTypeEnum'
+        id:
+          type: string
+      required:
+      - id
+      - type
+      - value
+    HistoryPageBlockTypeEnum:
+      enum:
+      - history
+      type: string
+      description: '* `history` - history'
+    HistoryValue:
+      type: object
+      properties:
+        kicker:
+          type: string
+        title:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/HistoryItem'
+      required:
+      - items
+      - kicker
+      - title
     Image:
       type: object
       properties:
@@ -1637,7 +1907,7 @@ components:
       - image
       type: string
       description: '* `image` - image'
-    ImagePositionEnum:
+    ImageSideEnum:
       enum:
       - left
       - right
@@ -1671,7 +1941,7 @@ components:
           - $ref: '#/components/schemas/ImageData'
           nullable: true
         image_position:
-          $ref: '#/components/schemas/ImagePositionEnum'
+          $ref: '#/components/schemas/ImageSideEnum'
         heading:
           type: string
         html:
@@ -2247,6 +2517,81 @@ components:
       - slugs
       - title
       - updated
+    OemPageBlock:
+      type: object
+      properties:
+        value:
+          $ref: '#/components/schemas/OemValue'
+        type:
+          $ref: '#/components/schemas/OemPageBlockTypeEnum'
+        id:
+          type: string
+      required:
+      - id
+      - type
+      - value
+    OemPageBlockTypeEnum:
+      enum:
+      - oem
+      type: string
+      description: '* `oem` - oem'
+    OemPhase:
+      type: object
+      properties:
+        name:
+          type: string
+        image:
+          allOf:
+          - $ref: '#/components/schemas/ImageData'
+          nullable: true
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/OemStep'
+      required:
+      - image
+      - name
+      - steps
+    OemStep:
+      type: object
+      properties:
+        name:
+          type: string
+        desc:
+          type: string
+        owner:
+          $ref: '#/components/schemas/OwnerEnum'
+      required:
+      - desc
+      - name
+      - owner
+    OemValue:
+      type: object
+      properties:
+        kicker:
+          type: string
+        title:
+          type: string
+        button_label:
+          type: string
+          description: Rỗng = nhãn mặc định trong messages
+        phases:
+          type: array
+          items:
+            $ref: '#/components/schemas/OemPhase'
+      required:
+      - button_label
+      - kicker
+      - phases
+      - title
+    OwnerEnum:
+      enum:
+      - you
+      - bfc
+      type: string
+      description: |-
+        * `you` - you
+        * `bfc` - bfc
     PageBlock:
       oneOf:
       - $ref: '#/components/schemas/HeroPageBlock'
@@ -2257,6 +2602,16 @@ components:
       - $ref: '#/components/schemas/FaqPageBlock'
       - $ref: '#/components/schemas/SectionPageBlock'
       - $ref: '#/components/schemas/LegalPageBlock'
+      - $ref: '#/components/schemas/BannerPageBlock'
+      - $ref: '#/components/schemas/StoryPageBlock'
+      - $ref: '#/components/schemas/HistoryPageBlock'
+      - $ref: '#/components/schemas/FeaturePageBlock'
+      - $ref: '#/components/schemas/CapacityPageBlock'
+      - $ref: '#/components/schemas/WorkshopsPageBlock'
+      - $ref: '#/components/schemas/SurfacePageBlock'
+      - $ref: '#/components/schemas/QualityPageBlock'
+      - $ref: '#/components/schemas/CertificationsPageBlock'
+      - $ref: '#/components/schemas/OemPageBlock'
       discriminator:
         propertyName: type
         mapping:
@@ -2268,6 +2623,16 @@ components:
           faq: '#/components/schemas/FaqPageBlock'
           section: '#/components/schemas/SectionPageBlock'
           legal: '#/components/schemas/LegalPageBlock'
+          banner: '#/components/schemas/BannerPageBlock'
+          story: '#/components/schemas/StoryPageBlock'
+          history: '#/components/schemas/HistoryPageBlock'
+          feature: '#/components/schemas/FeaturePageBlock'
+          capacity: '#/components/schemas/CapacityPageBlock'
+          workshops: '#/components/schemas/WorkshopsPageBlock'
+          surface: '#/components/schemas/SurfacePageBlock'
+          quality: '#/components/schemas/QualityPageBlock'
+          certifications: '#/components/schemas/CertificationsPageBlock'
+          oem: '#/components/schemas/OemPageBlock'
     PageSeo:
       type: object
       description: SEO riêng của trang; chuỗi rỗng = frontend tự tạo từ nội dung (docs/adr/0012).
@@ -2456,19 +2821,23 @@ components:
         loading:
           type: object
           properties:
-            20GP:
+            20DC:
               type: integer
-            40GP:
+            40DC:
               type: integer
             40HC:
+              type: integer
+            45HC:
               type: integer
           description: Số pcs mỗi container; loại nào trống thì không có
           nullable: true
           readOnly: true
-        description:
-          type: string
+        body:
+          type: array
+          items:
+            $ref: '#/components/schemas/NewsBlock'
           readOnly: true
-          description: HTML; rỗng nếu chưa có
+          description: Mô tả theo khối; rỗng nếu chưa có
         images:
           type: array
           items:
@@ -2484,10 +2853,10 @@ components:
           readOnly: true
       required:
       - assembly
+      - body
       - carton
       - category
       - code
-      - description
       - dimensions
       - features
       - images
@@ -2590,6 +2959,59 @@ components:
         * `oem` - OEM / ODM
         * `visit` - Thăm nhà máy
         * `other` - Khác
+    QualityCheck:
+      type: object
+      properties:
+        name:
+          type: string
+        desc:
+          type: string
+        image:
+          allOf:
+          - $ref: '#/components/schemas/ImageData'
+          nullable: true
+      required:
+      - desc
+      - image
+      - name
+    QualityPageBlock:
+      type: object
+      properties:
+        value:
+          $ref: '#/components/schemas/QualityValue'
+        type:
+          $ref: '#/components/schemas/QualityPageBlockTypeEnum'
+        id:
+          type: string
+      required:
+      - id
+      - type
+      - value
+    QualityPageBlockTypeEnum:
+      enum:
+      - quality
+      type: string
+      description: '* `quality` - quality'
+    QualityValue:
+      type: object
+      properties:
+        kicker:
+          type: string
+        title:
+          type: string
+        chips:
+          type: array
+          items:
+            type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/QualityCheck'
+      required:
+      - chips
+      - items
+      - kicker
+      - title
     QuoteNewsBlock:
       type: object
       properties:
@@ -2725,11 +3147,13 @@ components:
         loading:
           type: object
           properties:
-            20GP:
+            20DC:
               type: integer
-            40GP:
+            40DC:
               type: integer
             40HC:
+              type: integer
+            45HC:
               type: integer
           description: Số pcs mỗi container; loại nào trống thì không có
           nullable: true
@@ -2841,6 +3265,101 @@ components:
       required:
       - network
       - url
+    Stage:
+      type: object
+      properties:
+        name:
+          type: string
+        desc:
+          type: string
+      required:
+      - desc
+      - name
+    StoryPageBlock:
+      type: object
+      properties:
+        value:
+          $ref: '#/components/schemas/StoryValue'
+        type:
+          $ref: '#/components/schemas/StoryPageBlockTypeEnum'
+        id:
+          type: string
+      required:
+      - id
+      - type
+      - value
+    StoryPageBlockTypeEnum:
+      enum:
+      - story
+      type: string
+      description: '* `story` - story'
+    StoryValue:
+      type: object
+      properties:
+        kicker:
+          type: string
+        title:
+          type: string
+        lead:
+          type: string
+        paragraphs:
+          type: array
+          items:
+            type: string
+        facts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Fact'
+      required:
+      - facts
+      - kicker
+      - lead
+      - paragraphs
+      - title
+    SurfacePageBlock:
+      type: object
+      properties:
+        value:
+          $ref: '#/components/schemas/SurfaceValue'
+        type:
+          $ref: '#/components/schemas/SurfacePageBlockTypeEnum'
+        id:
+          type: string
+      required:
+      - id
+      - type
+      - value
+    SurfacePageBlockTypeEnum:
+      enum:
+      - surface
+      type: string
+      description: '* `surface` - surface'
+    SurfaceValue:
+      type: object
+      properties:
+        kicker:
+          type: string
+        title:
+          type: string
+        stages:
+          type: array
+          items:
+            $ref: '#/components/schemas/Stage'
+        result:
+          type: string
+        image:
+          allOf:
+          - $ref: '#/components/schemas/ImageData'
+          nullable: true
+        image_caption:
+          type: string
+      required:
+      - image
+      - image_caption
+      - kicker
+      - result
+      - stages
+      - title
     TableNewsBlock:
       type: object
       properties:
@@ -2962,3 +3481,80 @@ components:
       - size
       - src
       - video_id
+    Visit:
+      type: object
+      description: Ô thăm nhà máy cạnh form liên hệ. Chuỗi rỗng = chữ mặc định trong
+        messages.
+      properties:
+        kicker:
+          type: string
+        body:
+          type: string
+        button_label:
+          type: string
+      required:
+      - body
+      - button_label
+      - kicker
+    Workshop:
+      type: object
+      properties:
+        receives:
+          type: string
+        name:
+          type: string
+        summary:
+          type: string
+        ops:
+          type: array
+          items:
+            type: string
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/ImageData'
+        handover_to:
+          type: string
+        handover_state:
+          type: string
+      required:
+      - handover_state
+      - handover_to
+      - images
+      - name
+      - ops
+      - receives
+      - summary
+    WorkshopsPageBlock:
+      type: object
+      properties:
+        value:
+          $ref: '#/components/schemas/WorkshopsValue'
+        type:
+          $ref: '#/components/schemas/WorkshopsPageBlockTypeEnum'
+        id:
+          type: string
+      required:
+      - id
+      - type
+      - value
+    WorkshopsPageBlockTypeEnum:
+      enum:
+      - workshops
+      type: string
+      description: '* `workshops` - workshops'
+    WorkshopsValue:
+      type: object
+      properties:
+        kicker:
+          type: string
+        title:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Workshop'
+      required:
+      - items
+      - kicker
+      - title

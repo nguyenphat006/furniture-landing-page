@@ -63,12 +63,14 @@ export function MaterialDetail({
               <div className="bg-surface-stone relative aspect-[2/3] overflow-hidden">
                 <ImagePlaceholder
                   label={material.detailImage}
+                  alt={material.name}
                   sizes="(min-width: 1024px) 30vw, 50vw"
                 />
               </div>
               <div className="bg-surface-stone relative aspect-[4/3] overflow-hidden">
                 <ImagePlaceholder
                   label={material.useImage}
+                  alt={material.name}
                   sizes="(min-width: 1024px) 30vw, 50vw"
                 />
               </div>
@@ -87,6 +89,7 @@ export function MaterialDetail({
             <div className="bg-surface-stone relative aspect-[3/2] overflow-hidden lg:col-span-2">
               <ImagePlaceholder
                 label={material.craftImage}
+                alt={material.name}
                 sizes="(min-width: 1024px) 64vw, 100vw"
               />
             </div>

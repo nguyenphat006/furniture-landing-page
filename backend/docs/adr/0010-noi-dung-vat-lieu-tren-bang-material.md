@@ -23,7 +23,7 @@ của bộ lọc sản phẩm. Làm thêm một Page sẽ có hai nơi cùng gi�
 - API công khai: `GET /api/v1/catalog/materials` (thẻ: tên, mô tả ngắn, ảnh) và
   `GET /api/v1/catalog/materials/{slug}` (đủ nội dung). Không phân trang.
 - `import_mock` nhập luôn nội dung trang và ảnh từ frontend (messages/*.json, ảnh trong
-  features/materials/data.ts), qua `scripts/export_frontend_mock.mjs`.
+  data/catalog/materials.mock.ts), qua `scripts/export_frontend_mock.mjs`.
 - Frontend đọc qua `data/catalog/materials.ts`: có CMS thì gọi API, không thì dùng mock cũ.
   Ảnh CMS còn trống thì frontend hiện khung kẻ sọc ghi tên file cần chụp.
 

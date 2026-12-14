@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { pageLinks } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { PageHeader } from "@/components/shared/page-header";
-import { AboutContent } from "@/features/about";
+import { getAboutPage } from "@/features/about/server";
+import { ContentBlocks } from "@/features/content";
+import { subPageMetadata } from "@/features/content/server";
 
 /*
- * Trang Về chúng tôi /about (2026-11-05): đầu trang chung → ảnh nhà máy → câu chuyện +
- * tóm tắt → nguyên tắc → con người → xuất khẩu → footer.
+ * Trang Về chúng tôi /about (2026-11-05; nội dung từ CMS từ 2026-11-11): đầu trang chung → các section
+ * admin sắp (mặc định: ảnh nhà máy → câu chuyện + tóm tắt → lịch sử → con người → xuất khẩu) → footer.
  */
 
 export async function generateMetadata({
@@ -17,13 +18,16 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "AboutPage" });
-
-  return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-    ...(await pageLinks("/about", locale)),
-  };
+  const [page, t] = await Promise.all([
+    getAboutPage(locale),
+    getTranslations({ locale, namespace: "AboutPage" }),
+  ]);
+  return subPageMetadata(
+    page,
+    { title: t("metaTitle"), description: t("metaDescription") },
+    "/about",
+    locale,
+  );
 }
 
 export default async function AboutPage({
@@ -31,8 +35,10 @@ export default async function AboutPage({
 }: PageProps<"/[locale]/about">) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("AboutPage.hero");
-  const tc = await getTranslations("Common");
+  const [page, tc] = await Promise.all([
+    getAboutPage(locale),
+    getTranslations("Common"),
+  ]);
 
   return (
     <>
@@ -40,10 +46,11 @@ export default async function AboutPage({
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <PageHeader
           current={tc("nav.about")}
-          title={t("title")}
-          lede={t("lede")}
+          eyebrow={page.kicker || undefined}
+          title={page.title}
+          lede={page.lede || undefined}
         />
-        <AboutContent />
+        <ContentBlocks blocks={page.blocks} locale={locale} />
       </main>
       <SiteFooter crossKeys={["capabilities", "materials", "contact"]} />
     </>

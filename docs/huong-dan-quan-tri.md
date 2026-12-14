@@ -22,7 +22,7 @@ Việc của server (deploy, sao lưu, sự cố) xem [deploy/README.md](../depl
 | **Sản phẩm** | Sản phẩm, và các danh mục phân loại: Nhóm, Loại, Chất liệu, Menu vật liệu, Tính năng |
 | **Tin tức** | Bài "Cuộc sống tại BFC": tin hoạt động và thông báo, hiện ở trang chủ, `/news` và trang từng bài |
 | **Section dùng chung** | Các khối nội dung dùng lại ở nhiều trang (vd khối kêu gọi liên hệ) |
-| **Trang** | Cây trang: Trang chủ, Chính sách bảo mật, Điều khoản sử dụng |
+| **Trang** | Cây trang: Trang chủ và các trang con (Về chúng tôi, Năng lực, Liên hệ, Sản phẩm, Vật liệu, Tin tức), Chính sách bảo mật, Điều khoản sử dụng |
 | **Liên hệ** | Yêu cầu khách gửi qua form, tệp đính kèm đã quét virus |
 | **Rà soát SEO** | Chấm SEO từng trang công khai theo cả hai ngôn ngữ |
 | **Cài đặt → Thông tin chung** | Công ty, liên hệ, mạng xã hội, logo, menu chính, footer, SEO mặc định, xác minh Search Console, Google Analytics |
@@ -44,10 +44,23 @@ chuyển sản phẩm sang mục khác trước.
 **Trang chủ và trang nội dung.** Trang → chọn trang → sửa từng khối (section), kéo để đổi thứ tự. Khối dùng
 chung sửa ở Section dùng chung, sửa một lần đổi mọi trang dùng nó.
 
+**Các trang con.** Trang → Trang chủ → trang con. Mỗi trang có tên trang (tiêu đề lớn), dòng nhỏ phía trên
+(thường để trống), đoạn dẫn (cũng là mô tả Google khi tab Quảng bá để trống) và phần "Nội dung trang":
+
+| Trang | Phần cố định trên web | Section sửa được |
+| --- | --- | --- |
+| Về chúng tôi | Không | Ảnh lớn, Câu chuyện + bảng tóm tắt, Lịch sử, Ảnh + chữ (ảnh trái / phải, nút tuỳ chọn) |
+| Năng lực | Không | Dải con số, Các xưởng, Các bước + ảnh dọc, Kiểm soát chất lượng, Chứng nhận (chữ đầu section; logo và file chứng nhận nằm ở web), Quy trình OEM, FAQ (Section dùng chung) |
+| Liên hệ | Form, kênh liên hệ, bản đồ | Ô thăm nhà máy cạnh form (trống thì dùng chữ mặc định); section thêm hiện dưới form |
+| Sản phẩm, Vật liệu, Tin tức | Danh sách sản phẩm / vật liệu / bài viết | Section hiện dưới danh sách (Sản phẩm mặc định có CTA dùng chung) |
+
+Mọi trang con đều chèn được các khối chung (CTA, FAQ, Nhà máy...) và Section dùng chung. Dải con số: ô "Đếm
+số năm từ" điền năm thành lập thì số năm tự tăng hằng năm, ô Giá trị khi đó chỉ ghi phần sau số (vd "+").
+
 **Câu hỏi thường gặp (FAQ).** Section dùng chung → "Câu hỏi thường gặp": sửa nhãn, tiêu đề, dòng ghi chú, chữ
 nút và từng câu hỏi / trả lời (thêm, xoá, kéo đổi thứ tự), xuất bản rồi đồng bộ bản dịch tiếng Anh. Trang Năng
-lực hiện section chọn ở Cài đặt → Thông tin chung → Section trên trang; trống thì web dùng 4 câu mặc định.
-Trang chủ cũng chèn được FAQ này bằng khối "Section dùng chung".
+lực chèn FAQ này bằng khối "Section dùng chung" trong nội dung trang (từ 11/11); Cài đặt → Section trên trang chỉ
+còn dùng khi CMS chưa có trang Năng lực. Trang khác cũng chèn được FAQ bằng khối "Section dùng chung".
 
 **Thông tin công ty, menu, footer.** Cài đặt → Thông tin chung, từng tab. Đổi xong web đổi ở mọi trang.
 

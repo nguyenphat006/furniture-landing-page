@@ -7,6 +7,7 @@ import {
   SectionHeading,
 } from "@/components/shared/section";
 import { navHref } from "@/config/navigation";
+import type { OemContent } from "@/data/pages/types";
 import { cn } from "@/lib/utils";
 import { reveal } from "@/components/shared/reveal";
 
@@ -18,42 +19,13 @@ import { reveal } from "@/components/shared/reveal";
  *      + 2 bước bên trong, mỗi bước gắn nhãn ai thực hiện (Bạn / BFC).
  *   FAQ đã tách thành section riêng nền trắng (faq-section.tsx).
  * Ảnh tạm: Teak_8 (CNC, thẩm định kỹ thuật), 1_4_2 (phòng chụp mẫu), Teak_5 (xưởng teak).
+ * (2026-11-11) Chữ, giai đoạn, bước, ảnh từ CMS (Trang → Năng lực, khối Quy trình OEM). Số bước đánh
+ * liên tục qua các giai đoạn.
  */
 
-type Owner = "you" | "bfc";
+const pad = (n: number) => String(n).padStart(2, "0");
 
-const PHASES: {
-  key: "quote" | "sample" | "production";
-  img: string;
-  steps: { key: string; owner: Owner }[];
-}[] = [
-  {
-    key: "quote",
-    img: "Slideshow_Teak_8.JPG",
-    steps: [
-      { key: "1", owner: "you" },
-      { key: "2", owner: "bfc" },
-    ],
-  },
-  {
-    key: "sample",
-    img: "Slideshow_1_4_2.jpg",
-    steps: [
-      { key: "3", owner: "bfc" },
-      { key: "4", owner: "you" },
-    ],
-  },
-  {
-    key: "production",
-    img: "Slideshow_Teak_5.JPG",
-    steps: [
-      { key: "5", owner: "bfc" },
-      { key: "6", owner: "bfc" },
-    ],
-  },
-];
-
-export function OemProcessSection() {
+export function OemProcessSection({ content }: { content: OemContent }) {
   const t = useTranslations("CapabilitiesPage.oemProcess");
 
   return (
@@ -61,8 +33,8 @@ export function OemProcessSection() {
       <Container>
         <SectionHeading
           tone="light"
-          eyebrow={t("kicker")}
-          title={t("title")}
+          eyebrow={content.kicker}
+          title={content.title}
           action={
             <ButtonLink
               href={{
@@ -72,7 +44,7 @@ export function OemProcessSection() {
               }}
               tone="light"
             >
-              {t("cta")}
+              {content.buttonLabel || t("cta")}
             </ButtonLink>
           }
         />
@@ -81,14 +53,14 @@ export function OemProcessSection() {
           {...reveal("stagger")}
           className="grid gap-5 lg:gap-6 xl:grid-cols-3"
         >
-          {PHASES.map((phase, i) => (
+          {content.phases.map((phase, i) => (
             <li
-              key={phase.key}
+              key={`${phase.name}-${i}`}
               className="group/phase text-ink flex flex-col overflow-hidden rounded-[2px] bg-white md:max-xl:grid md:max-xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
             >
               <div className="bg-surface-stone relative aspect-[3/2] overflow-hidden md:max-xl:aspect-auto md:max-xl:min-h-full">
                 <ImagePlaceholder
-                  label={phase.img}
+                  label={phase.image ?? undefined}
                   sizes="(min-width: 1280px) 33vw, (min-width: 768px) 40vw, 100vw"
                   className="ease-out-soft transition-transform duration-(--duration-slow) group-hover/phase:scale-[1.04]"
                 />
@@ -96,26 +68,22 @@ export function OemProcessSection() {
 
               <div className="flex flex-1 flex-col p-6 lg:p-8">
                 <p className="text-gold-ink text-eyebrow font-bold uppercase">
-                  {t("phaseLabel")} 0{i + 1}
+                  {t("phaseLabel")} {pad(i + 1)}
                 </p>
-                <h3 className="text-h3 mt-2 font-bold">
-                  {t(`phases.${phase.key}`)}
-                </h3>
+                <h3 className="text-h3 mt-2 font-bold">{phase.name}</h3>
 
                 <ol className="mt-6">
-                  {phase.steps.map(({ key, owner }) => (
+                  {phase.steps.map(({ name, desc, owner }, j) => (
                     <li
-                      key={key}
+                      key={`${name}-${j}`}
                       className="border-line grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 border-t py-5 last:pb-0"
                     >
                       <span className="text-gold-ink pt-0.5 text-sm font-semibold tabular-nums">
-                        0{key}
+                        {pad(stepBase(content, i) + j + 1)}
                       </span>
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-                          <h4 className="font-bold">
-                            {t(`steps.${key}.name`)}
-                          </h4>
+                          <h4 className="font-bold">{name}</h4>
                           <span
                             title={t(`ownerAria.${owner}`)}
                             className={cn(
@@ -134,7 +102,7 @@ export function OemProcessSection() {
                           </span>
                         </div>
                         <p className="text-ink-soft mt-1.5 text-sm leading-relaxed">
-                          {t(`steps.${key}.desc`)}
+                          {desc}
                         </p>
                       </div>
                     </li>
@@ -147,4 +115,11 @@ export function OemProcessSection() {
       </Container>
     </Section>
   );
+}
+
+/** Số bước trước giai đoạn thứ i (đánh số liên tục 01-06 qua các giai đoạn) */
+function stepBase(content: OemContent, i: number) {
+  return content.phases
+    .slice(0, i)
+    .reduce((n, phase) => n + phase.steps.length, 0);
 }

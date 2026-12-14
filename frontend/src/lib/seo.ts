@@ -63,17 +63,31 @@ export function metaText(html: string, max = 160): string {
   return `${cut.slice(0, cut.lastIndexOf(" ") > 80 ? cut.lastIndexOf(" ") : cut.length)}…`;
 }
 
+/**
+ * Tiêu đề tab luôn có tên thương hiệu (13/11/2026: Sản phẩm, Tin tức, danh mục, chi tiết sản phẩm và
+ * tiêu đề nhập trong CMS từng thiếu): chưa có "BINH BFC" thì thêm " | BINH BFC" ở cuối.
+ */
+export function brandTitle(title: string): string {
+  return title.includes(siteConfig.name)
+    ? title
+    : `${title} | ${siteConfig.name}`;
+}
+
 /** SEO riêng nhập trong CMS; chuỗi rỗng = dùng giá trị tự tạo */
 export type PageSeo = { title: string; description: string; noindex: boolean };
 
-/** Ghép SEO riêng (nếu có) với giá trị tự tạo từ nội dung */
+/**
+ * Ghép SEO riêng (nếu có) với giá trị tự tạo từ nội dung. Mô tả tự tạo (lede, đoạn mở đầu) cắt còn
+ * 160 ký tự như Google hiển thị (13/11/2026: lede trang Năng lực, vật liệu dài tới 244 ký tự); mô tả
+ * nhập tay trong CMS giữ nguyên, màn Rà soát SEO đã cảnh báo khi quá dài.
+ */
 export function withSeo(
   auto: { title: string; description: string },
   seo: PageSeo | undefined,
 ): Pick<Metadata, "title" | "description" | "robots"> {
   return {
-    title: seo?.title || auto.title,
-    description: seo?.description || auto.description,
+    title: brandTitle(seo?.title || auto.title),
+    description: seo?.description || metaText(auto.description),
     ...(seo?.noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }
@@ -90,6 +104,17 @@ function usableImage(url: string | null | undefined): url is string {
 }
 
 /**
+ * Ảnh chia sẻ dùng được trên mọi app (13/11/2026). Ảnh nội dung từ CMS là WebP lớn (tới 2400px), một số
+ * app chat không đọc WebP hoặc bỏ ảnh nặng. Cho đi qua bộ tối ưu ảnh của Next: bot chia sẻ không khai
+ * báo hỗ trợ WebP / AVIF nên nhận JPEG 1200px (khoảng 50 KB); ảnh JPEG / PNG giữ nguyên (ảnh chia sẻ
+ * nhập riêng trong CMS đã là JPEG 1200×630).
+ */
+function shareImage(url: string): string {
+  if (!/\.(webp|avif)(\?|$)/i.test(url)) return url;
+  return `/_next/image?url=${encodeURIComponent(url)}&w=1200&q=75`;
+}
+
+/**
  * canonical + hreflang + Open Graph của trang (QC 07/11). Mỗi trang gọi trong generateMetadata.
  * openGraph của trang thay hẳn của layout (Next không gộp sâu), nên ghi đủ: tên site, og:url,
  * og:locale, ảnh. Ảnh: ảnh riêng của trang (sản phẩm, vật liệu, ảnh bìa nhóm, ảnh nhập ở CMS),
@@ -101,7 +126,7 @@ export async function pageLinks(
   image?: string | null,
 ): Promise<Pick<Metadata, "alternates" | "openGraph">> {
   const site = await getSite(locale);
-  const own = usableImage(image) ? image : null;
+  const own = usableImage(image) ? shareImage(image) : null;
   const fallback = usableImage(site.ogImage) ? site.ogImage : DEFAULT_OG_IMAGE;
   return {
     alternates: pageAlternates(path, locale),

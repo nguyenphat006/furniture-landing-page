@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { ButtonLink } from "@/components/shared/button-link";
 import { ImagePlaceholder } from "@/components/shared/image-placeholder";
 import { PageHeader } from "@/components/shared/page-header";
-import { Container, EYEBROW, Section } from "@/components/shared/section";
+import { Container, Section } from "@/components/shared/section";
 import { navHref } from "@/config/navigation";
 import {
   getAllNews,
@@ -15,10 +15,9 @@ import {
   newsSlugs,
   type NewsPost,
 } from "@/data/news";
-import { NewsBody, NewsCard, NewsMeta, newsHref } from "@/features/news";
+import { MoreNews, NewsBody, NewsMeta, newsHref } from "@/features/news";
 import { routing } from "@/i18n/routing";
 import { localePath, pageLinks, siteUrl, withSeo } from "@/lib/seo";
-import { cn } from "@/lib/utils";
 
 /*
  * Trang bài viết /news/<slug> (2026-11-09): đầu trang chung (breadcrumb Trang chủ / Tin tức / <tên>,
@@ -117,11 +116,14 @@ export default async function NewsArticlePage({ params }: Props) {
 
         <Section spacing="none" className="pb-section">
           <Container>
-            <div className="grid gap-16 lg:grid-cols-12 lg:gap-10 xl:gap-16">
-              <div className="min-w-0 lg:col-span-7 xl:col-span-8">
+            {/* Cột "Tin khác" rộng cố định, hẹp hơn bản 5/12 · 4/12 cũ; khoảng cách giữa hai cột rộng hơn để nội dung bài
+                không quá dài dòng (14/11/2026) */}
+            <div className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_21rem] xl:gap-28">
+              <div className="min-w-0">
                 <div className="bg-surface-stone relative aspect-[3/2] overflow-hidden">
                   <ImagePlaceholder
                     label={post.cover}
+                    alt={post.title}
                     sizes="(min-width: 1440px) 860px, (min-width: 1024px) 58vw, 100vw"
                     priority
                   />
@@ -137,23 +139,9 @@ export default async function NewsArticlePage({ params }: Props) {
               {more.length ? (
                 <aside
                   aria-labelledby="more-news"
-                  className="lg:sticky lg:top-[calc(72px+2rem)] lg:col-span-5 lg:self-start xl:top-[calc(80px+2rem)] xl:col-span-4"
+                  className="lg:sticky lg:top-[calc(72px+2rem)] lg:self-start xl:top-[calc(80px+2rem)]"
                 >
-                  <div className="bg-surface-stone p-6 sm:p-8">
-                    <h2
-                      id="more-news"
-                      className={cn(EYEBROW, "text-forest mb-6")}
-                    >
-                      {t("more")}
-                    </h2>
-                    <ul className="divide-line grid divide-y">
-                      {more.map((p) => (
-                        <li key={p.slug} className="py-5 first:pt-0 last:pb-0">
-                          <NewsCard post={p} variant="compact" />
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <MoreNews posts={more} />
                 </aside>
               ) : null}
             </div>

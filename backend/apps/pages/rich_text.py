@@ -12,10 +12,26 @@ from django.utils.html import escape
 from wagtail.models import Page
 from wagtail.rich_text.pages import PageLinkHandler
 
-from .models import HomePage, PrivacyPage, TermsPage
+from .models import (
+    AboutPage,
+    CapabilitiesPage,
+    ContactPage,
+    HomePage,
+    MaterialsPage,
+    NewsIndexPage,
+    PrivacyPage,
+    ProductsPage,
+    TermsPage,
+)
 
 FRONTEND_PATHS: dict[type[Page], str] = {
     HomePage: "/",
+    AboutPage: "/about",
+    CapabilitiesPage: "/capabilities",
+    ContactPage: "/contact",
+    ProductsPage: "/products",
+    MaterialsPage: "/materials",
+    NewsIndexPage: "/news",
     PrivacyPage: "/privacy",
     TermsPage: "/terms",
 }

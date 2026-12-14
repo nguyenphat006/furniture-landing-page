@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { routing } from "@/i18n/routing";
 import { cmsEnabled } from "@/lib/cms/client";
-import { fetchNews, fetchNewsArticle } from "@/lib/cms/news";
+import { fetchNews, fetchNewsArticle } from "@/data/news/cms";
 import {
   mockBlocks,
   mockPosts,

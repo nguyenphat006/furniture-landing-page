@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
-import { stageKeys } from "@/features/capabilities/data";
+import { stageKeys } from "@/features/capabilities/data/structure";
 
 export function SurfaceSection() {
   const t = useTranslations("CapabilitiesPage.surface");

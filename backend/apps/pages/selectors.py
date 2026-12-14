@@ -6,11 +6,29 @@ from dataclasses import dataclass
 
 from wagtail.models import Locale
 
-from .models import ContentPage, HomePage, PrivacyPage, SharedSection, TermsPage
+from .models import (
+    AboutPage,
+    CapabilitiesPage,
+    ContactPage,
+    ContentPage,
+    HomePage,
+    MaterialsPage,
+    NewsIndexPage,
+    PrivacyPage,
+    ProductsPage,
+    SharedSection,
+    TermsPage,
+)
 
 # Khoá trong URL /api/v1/pages/<key> → loại trang (mỗi ngôn ngữ một trang)
 PAGE_MODELS: dict[str, type[ContentPage]] = {
     "home": HomePage,
+    "about": AboutPage,
+    "capabilities": CapabilitiesPage,
+    "contact": ContactPage,
+    "products": ProductsPage,
+    "materials": MaterialsPage,
+    "news": NewsIndexPage,
     "privacy": PrivacyPage,
     "terms": TermsPage,
 }

@@ -47,6 +47,7 @@ function Picture({
     >
       <ImagePlaceholder
         label={image.src}
+        alt={image.alt}
         sizes={sizes}
         className="transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
       />

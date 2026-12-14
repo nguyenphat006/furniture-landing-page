@@ -9,7 +9,7 @@ Quy ước:
   để lại một dòng ghi chú trong page. Không xoá.
 - Dùng lại = import thẳng từ `@/components/archive/<trang>/<file>` hoặc chuyển file về lại feature.
 - File trong đây vẫn được tsc/eslint kiểm tra, nên phải luôn build được. Dữ liệu và messages vẫn
-  nằm ở feature gốc (`@/features/home/data`, `@/features/capabilities/data`, messages/*.json).
+  nằm ở feature gốc (`@/features/home/data/structure`, `@/features/capabilities/data/structure`, messages/*.json).
 
 ## home (trước ở features/home/components)
 

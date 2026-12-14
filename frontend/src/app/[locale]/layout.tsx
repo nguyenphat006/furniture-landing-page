@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Geist_Mono, Inter } from "next/font/google";
+import { Geist_Mono, Montserrat } from "next/font/google";
 import { notFound } from "next/navigation";
 import { SiteProvider } from "@/components/providers/site-provider";
 import { FloatingActions } from "@/components/layout/floating-actions";
@@ -9,20 +9,23 @@ import { GoogleAnalytics } from "@/components/shared/google-analytics";
 import { RevealScript } from "@/components/shared/reveal-script";
 import { SearchDialog } from "@/features/search";
 import { ScrollToTop } from "@/components/shared/scroll-to-top";
-import { PreviewBanner } from "@/features/preview/preview-banner";
+import { PreviewBanner } from "@/features/preview";
 import { getSite } from "@/data/site";
 import { DEFAULT_OG_IMAGE, siteUrl } from "@/lib/seo";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
-const inter = Inter({
+// Montserrat (dùng tạm từ 13/11/2026 thay Inter): hình học, rộng, có bộ dấu tiếng Việt; bản variable
+const sans = Montserrat({
   variable: "--font-sans",
   subsets: ["latin", "vietnamese"],
 });
 
+// Chỉ dùng ở trang báo lỗi (mã lỗi): không tải trước trên mọi trang, tiết kiệm khoảng 30 KB (13/11/2026)
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin", "vietnamese"],
+  preload: false,
 });
 
 export function generateStaticParams() {
@@ -81,7 +84,7 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       // html có scroll-smooth (globals.css): báo Next tắt cuộn mượt lúc chuyển trang, khỏi cảnh báo console
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${sans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <RevealScript />

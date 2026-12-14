@@ -12,7 +12,7 @@ const fe = join(root, "frontend");
 const taxonomy = await import(pathToFileURL(join(fe, "src/data/catalog/taxonomy.ts")).href);
 const mock = await import(pathToFileURL(join(fe, "src/data/catalog/products.mock.ts")).href);
 const covers = await import(pathToFileURL(join(fe, "src/data/catalog/covers.ts")).href);
-const materialPages = await import(pathToFileURL(join(fe, "src/features/materials/data.ts")).href);
+const materialPages = await import(pathToFileURL(join(fe, "src/data/catalog/materials.mock.ts")).href);
 const messages = (lang) => JSON.parse(readFileSync(join(fe, `messages/${lang}.json`), "utf8"));
 const viAll = messages("vi");
 const enAll = messages("en");
@@ -125,8 +125,9 @@ console.log(`Đã ghi thông tin chung vào ${siteFile}`);
 
 // Nội dung trang (apps/pages, `manage.py import_pages`): bố cục trang chủ và chữ trong messages.
 // Hai bản vi / en cùng cấu trúc để ghép chuỗi dịch (wagtail-localize).
-const content = await import(pathToFileURL(join(fe, "src/features/home/page-content.ts")).href);
-const markets = await import(pathToFileURL(join(fe, "src/features/home/export-markets.ts")).href);
+const content = await import(pathToFileURL(join(fe, "src/features/home/data/defaults.ts")).href);
+const markets = await import(pathToFileURL(join(fe, "src/features/home/data/export-markets.ts")).href);
+const pageTypes = await import(pathToFileURL(join(fe, "src/data/pages/types.ts")).href);
 const homeBlocks = (all) => {
   const h = all.HomePage;
   const value = {
@@ -160,7 +161,7 @@ const homeBlocks = (all) => {
   };
   return content.homeLayout.map((type) => {
     if (type === "cta") return { type: "shared", value: "cta" };
-    if (content.codedSections.includes(type)) return { type: "section", value: { section: type } };
+    if (pageTypes.codedSections.includes(type)) return { type: "section", value: { section: type } };
     return { type, value: value[type] };
   });
 };
@@ -200,6 +201,100 @@ const pages = {
     vi: { body: homeBlocks(viAll) },
     en: { body: homeBlocks(enAll) },
   },
+};
+// Trang con (2026-11-11): đầu trang, ô thăm nhà máy (Liên hệ) và section của Về chúng tôi
+const about = await import(pathToFileURL(join(fe, "src/features/about/data/defaults.ts")).href);
+const aboutBody = (all) => {
+  const a = all.AboutPage;
+  return [
+    { type: "banner", value: { image: about.aboutImages.banner } },
+    {
+      type: "story",
+      value: {
+        kicker: a.story.kicker,
+        title: a.story.title,
+        lead: a.story.lead,
+        paragraphs: a.story.paragraphs,
+        facts: about.aboutFacts.map((k) => a.story.facts[k]),
+      },
+    },
+    {
+      type: "history",
+      value: {
+        kicker: a.history.kicker,
+        title: a.history.title,
+        items: a.history.items.map((m, i) => ({ ...m, image: about.aboutImages.history[i] ?? null })),
+      },
+    },
+    {
+      type: "feature",
+      value: {
+        kicker: a.people.kicker,
+        title: a.people.title,
+        paragraphs: a.people.body,
+        image: about.aboutImages.people,
+        image_side: "left",
+        button_target: "",
+        button_label: "",
+      },
+    },
+    {
+      type: "feature",
+      value: {
+        kicker: a.export.kicker,
+        title: a.export.title,
+        paragraphs: a.export.body,
+        image: about.aboutImages.export,
+        image_side: "right",
+        button_target: "capabilities",
+        button_label: a.export.cta,
+      },
+    },
+  ];
+};
+// Trang Năng lực: section dựng sẵn ở frontend (features/capabilities/data/defaults.ts, dạng camelCase của
+// web) → đổi khoá sang snake_case của CMS; FAQ là Section dùng chung "faq"
+const capabilities = await import(pathToFileURL(join(fe, "src/features/capabilities/data/defaults.ts")).href);
+const snake = (v) =>
+  Array.isArray(v)
+    ? v.map(snake)
+    : v && typeof v === "object"
+      ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`), snake(x)]))
+      : v;
+const capabilitiesBody = (all, locale) => [
+  ...capabilities.capabilitiesBlocks(all.CapabilitiesPage, locale).map((b) => ({ type: b.type, value: snake(b.value) })),
+  { type: "shared", value: "faq" },
+];
+const subpage = (title, titleEn, build) => ({ title, title_en: titleEn, vi: build(viAll), en: build(enAll) });
+pages.subpages = {
+  about: subpage(viAll.AboutPage.hero.title, enAll.AboutPage.hero.title, (all) => ({
+    kicker: "",
+    lede: all.AboutPage.hero.lede,
+    body: aboutBody(all),
+  })),
+  capabilities: {
+    title: viAll.CapabilitiesPage.hero.title,
+    title_en: enAll.CapabilitiesPage.hero.title,
+    vi: { kicker: "", lede: viAll.CapabilitiesPage.hero.lede, body: capabilitiesBody(viAll, "vi") },
+    en: { kicker: "", lede: enAll.CapabilitiesPage.hero.lede, body: capabilitiesBody(enAll, "en") },
+  },
+  contact: subpage(viAll.ContactPage.hero.title, enAll.ContactPage.hero.title, (all) => ({
+    kicker: "",
+    lede: all.ContactPage.hero.lede,
+    visit: { kicker: all.ContactPage.visit.kicker, body: all.ContactPage.visit.body, button_label: all.ContactPage.visit.cta },
+    body: [],
+  })),
+  products: subpage(viAll.ProductsPage.hero.title, enAll.ProductsPage.hero.title, (all) => ({
+    kicker: "",
+    lede: all.ProductsPage.hero.lede,
+    body: [{ type: "shared", value: "cta" }],
+  })),
+  materials: subpage(viAll.MaterialsPage.hero.title, enAll.MaterialsPage.hero.title, (all) => ({
+    kicker: "",
+    lede: all.MaterialsPage.hero.lede,
+    body: [],
+  })),
+  news: subpage(viAll.News.title, enAll.News.title, (all) => ({ kicker: "", lede: all.News.lede, body: [] })),
 };
 const pagesFile = join(root, "backend/apps/pages/fixtures/pages.json");
 writeFileSync(pagesFile, JSON.stringify(pages, null, 2) + "\n");

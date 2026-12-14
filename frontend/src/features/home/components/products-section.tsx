@@ -86,6 +86,7 @@ function BentoTile({
         <div className="absolute inset-0">
           <ImagePlaceholder
             label={category.cover}
+            alt={tc(category.slug)}
             sizes={
               featured
                 ? "(max-width: 1024px) 100vw, 66vw"
@@ -130,7 +131,11 @@ function BentoTile({
             </p>
           </div>
 
-          <CardAction label={t("viewMore")} />
+          {/* Ô nhỏ trên tablet và laptop hẹp: chỉ còn mũi tên để tên nhóm không bị ép xuống 2 dòng (13/11/2026) */}
+          <CardAction
+            label={t("viewMore")}
+            labelClassName={featured ? undefined : "sm:max-xl:sr-only"}
+          />
         </div>
       </Link>
     </li>

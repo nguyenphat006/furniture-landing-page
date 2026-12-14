@@ -22,7 +22,29 @@ from wagtail_localize.models import Translation, TranslationSource
 from apps.catalog.services import get_or_create_image
 from apps.core.services import ensure_locales
 
-from .models import HomePage, PrivacyPage, SharedSection, TermsPage
+from .models import (
+    AboutPage,
+    CapabilitiesPage,
+    ContactPage,
+    HomePage,
+    MaterialsPage,
+    NewsIndexPage,
+    PrivacyPage,
+    ProductsPage,
+    SharedSection,
+    SubPage,
+    TermsPage,
+)
+
+# Trang con (2026-11-11): khoá trong pages.json → model, slug mặc định
+SUBPAGES: dict[str, tuple[type[SubPage], str]] = {
+    "about": (AboutPage, "ve-chung-toi"),
+    "capabilities": (CapabilitiesPage, "nang-luc"),
+    "contact": (ContactPage, "lien-he"),
+    "products": (ProductsPage, "san-pham"),
+    "materials": (MaterialsPage, "vat-lieu"),
+    "news": (NewsIndexPage, "tin-tuc"),
+}
 
 ImageRef = Callable[[str | None], int | None]
 
@@ -39,6 +61,41 @@ def _list(items: list[Any]) -> list[dict[str, Any]]:
     return [{"type": "item", "value": item, "id": str(uuid.uuid4())} for item in items]
 
 
+# Block trang Năng lực: đường dẫn tới các ListBlock (lồng nhau bằng "."), trường ảnh có hậu tố "*"
+NESTED_LISTS: dict[str, tuple[str, ...]] = {
+    "capacity": ("items",),
+    "workshops": ("items", "items.ops", "items.images*"),
+    "surface": ("stages", "image*"),
+    "quality": ("chips", "items", "items.image*"),
+    "certifications": (),
+    "oem": ("phases", "phases.image*", "phases.steps"),
+}
+
+
+def _nested(value: dict[str, Any], paths: tuple[str, ...], image: ImageRef) -> dict[str, Any]:
+    """Đổi giá trị thô theo `paths`: list → ListBlock có id, đường dẫn ảnh → id ảnh."""
+    out = dict(value)
+    children: dict[str, list[str]] = {}
+    for path in paths:
+        head, _, rest = path.partition(".")
+        if rest:
+            children.setdefault(head, []).append(rest)
+    for path in paths:
+        if "." in path:
+            continue
+        is_image = path.endswith("*")
+        key = path.rstrip("*")
+        item = out.get(key)
+        if is_image and isinstance(item, list):
+            out[key] = _list([i for i in (image(ref) for ref in item) if i is not None])
+        elif is_image:
+            out[key] = image(item)
+        else:
+            sub = tuple(children.get(key, ()))
+            out[key] = _list([_nested(i, sub, image) if sub else i for i in item or []])
+    return out
+
+
 def _raw_value(block_type: str, value: Any, image: ImageRef, shared: dict[str, int]) -> Any:
     if block_type == "hero":
         slides = [i for i in (image(ref) for ref in value.get("slides", [])) if i is not None]
@@ -46,7 +103,17 @@ def _raw_value(block_type: str, value: Any, image: ImageRef, shared: dict[str, i
     if block_type == "export":
         return {
             **value,
-            "markets": _list(value.get("markets", [])),
+            "markets": _list(
+                [
+                    {
+                        **m,
+                        "slides": _list(
+                            [{**s, "image": image(s.get("image"))} for s in m.get("slides", [])]
+                        ),
+                    }
+                    for m in value.get("markets", [])
+                ]
+            ),
             "stats": _list(value.get("stats", [])),
         }
     if block_type == "cta":
@@ -60,6 +127,27 @@ def _raw_value(block_type: str, value: Any, image: ImageRef, shared: dict[str, i
         }
     if block_type == "faq":
         return {**value, "items": _list(value.get("items", []))}
+    if block_type == "banner":
+        return {"image": image(value.get("image"))}
+    if block_type == "story":
+        return {
+            **value,
+            "paragraphs": _list(value.get("paragraphs", [])),
+            "facts": _list(value.get("facts", [])),
+        }
+    if block_type == "history":
+        return {
+            **value,
+            "items": _list([{**i, "image": image(i.get("image"))} for i in value.get("items", [])]),
+        }
+    if block_type == "feature":
+        return {
+            **value,
+            "paragraphs": _list(value.get("paragraphs", [])),
+            "image": image(value.get("image")),
+        }
+    if block_type in NESTED_LISTS:
+        return _nested(value, NESTED_LISTS[block_type], image)
     if block_type == "shared":
         return shared[value]
     if block_type == "legal":
@@ -181,7 +269,45 @@ def import_pages(
     home = _import_home(data["home"], image, shared, vi, en, force, result)
     for key, item in data.get("legal", {}).items():
         _import_legal(key, item, home, en, force, result)
+    for key, item in data.get("subpages", {}).items():
+        _import_subpage(key, item, home, image, shared, en, force, result)
     return result
+
+
+def _import_subpage(
+    key: str,
+    item: dict[str, Any],
+    home: HomePage,
+    image: ImageRef,
+    shared: dict[str, int],
+    en: Locale,
+    force: bool,
+    result: PagesImportResult,
+) -> None:
+    """Trang con: đầu trang (dòng nhỏ, đoạn dẫn), ô thăm nhà máy (Liên hệ) và các section."""
+    model, slug = SUBPAGES[key]
+    page = model.objects.filter(locale=home.locale).first()
+    if page is not None and not force:
+        result.skipped.append(key)
+        return
+    if page is None:
+        page = model(title=item["title"], slug=slug, locale=home.locale)
+        home.add_child(instance=page)
+    vi = item["vi"]
+    page.title = item["title"]
+    page.kicker = vi.get("kicker", "")
+    page.lede = vi.get("lede", "")
+    if isinstance(page, ContactPage):
+        visit = vi.get("visit", {})
+        page.visit_kicker = visit.get("kicker", "")
+        page.visit_body = visit.get("body", "")
+        page.visit_button = visit.get("button_label", "")
+    page.body = _raw_body(vi.get("body", []), image, shared)
+    page.save_revision().publish()
+    pairs = string_pairs(vi, item["en"])
+    pairs[item["title"]] = item["title_en"]
+    translate(page, en, pairs)
+    result.created.append(key)
 
 
 def _assign_slots(

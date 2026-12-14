@@ -7,7 +7,7 @@ import { ChevronDown, Search } from "lucide-react";
 import { useSite } from "@/components/providers/site-provider";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { Container } from "@/components/shared/section";
-import { navHref, type NavKey } from "@/config/navigation";
+import { aboutPages, navHref, type NavKey } from "@/config/navigation";
 import type { NavEntry } from "@/data/site/types";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -16,6 +16,7 @@ import { LanguageSwitcher } from "./language-switcher";
 // Menu modal fullscreen tạm ẩn (2026-11-04), thay bằng dropdown. Giữ file, không xoá:
 // import { MenuDialog } from "./menu-dialog";
 import {
+  AboutDropdown,
   DesktopDropdownPanel,
   isDropdownKey,
   MobileNavPanel,
@@ -29,6 +30,7 @@ import {
  * Kính lúp (2026-11-09, B7) mở ô tìm nhanh SearchDialog; ẩn dưới sm (360px không đủ chỗ cạnh logo +
  * Báo giá + hamburger), ở đó thanh nút nổi dưới đáy đã có nút Tìm kiếm.
  * Vật liệu và Sản phẩm mở mega dropdown full-width khi hover, hoặc bấm nút ▾ (bàn phím, cảm ứng).
+ * Về chúng tôi (2026-11-11) chỉ 3 trang: menu nhỏ thả ngay dưới mục, cùng cách mở.
  * Dưới xl: logo trái; Báo giá + hamburger sát phải; hamburger thả panel menu xuống dưới header.
  * Mục menu, thứ tự, tên sửa ở CMS (Cài đặt → Thông tin chung → Menu); mặc định ở data/site.
  */
@@ -138,10 +140,13 @@ export function SiteHeader() {
 
   useEffect(() => cancelClose, []);
 
+  // Về chúng tôi sáng cả ở các trang con của nó (Nguồn gốc, Thị trường)
   const isActive = (key: NavKey) =>
-    pathname === navHref[key] || pathname.startsWith(`${navHref[key]}/`);
+    (key === "about" ? aboutPages.map((p) => p.href) : [navHref[key]]).some(
+      (href) => pathname === href || pathname.startsWith(`${href}/`),
+    );
 
-  // Chữ menu: 14px, weight 400, chữ in hoa giãn nhẹ (nhịp như ATC, giữ font Inter của BFC)
+  // Chữ menu: 14px, weight 400, chữ in hoa giãn nhẹ (nhịp như ATC, giữ font chung của BFC)
   const navText =
     "text-sm font-normal tracking-[.06em] whitespace-nowrap uppercase";
 
@@ -153,7 +158,7 @@ export function SiteHeader() {
     return (
       <div
         key={key ?? entry.href}
-        className="flex items-center gap-1"
+        className="relative flex items-center gap-1"
         onMouseEnter={() => {
           cancelClose();
           setOpenMenu(dropdown);
@@ -200,6 +205,21 @@ export function SiteHeader() {
             />
           </button>
         ) : null}
+        {/* Về chúng tôi: menu nhỏ ngay dưới mục (desktop) */}
+        <AnimatePresence>
+          {open && dropdown === "about" ? (
+            <motion.div
+              key="dd-about"
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="hidden xl:block"
+            >
+              <AboutDropdown onNavigate={closeAll} onKeyDown={onPanelKeyDown} />
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
       </div>
     );
   };
@@ -306,7 +326,7 @@ export function SiteHeader() {
 
         {/* Mega dropdown desktop: full-width ngay dưới header */}
         <AnimatePresence>
-          {openMenu ? (
+          {openMenu && openMenu !== "about" ? (
             <motion.div
               key="dd"
               initial={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}

@@ -24,7 +24,14 @@ from wagtail.models import (
 from wagtail.search import index
 from wagtail_localize.fields import SynchronizedField, TranslatableField
 
-from .blocks import legal_blocks, page_blocks, section_blocks
+from .blocks import (
+    about_blocks,
+    capabilities_blocks,
+    legal_blocks,
+    page_blocks,
+    section_blocks,
+    subpage_blocks,
+)
 
 
 class SharedSection(
@@ -161,7 +168,16 @@ class HomePage(ContentPage):
     """Trang chủ: một trang mỗi ngôn ngữ, nằm ngay dưới gốc."""
 
     parent_page_types = ["wagtailcore.Page"]
-    subpage_types = ["pages.PrivacyPage", "pages.TermsPage"]
+    subpage_types = [
+        "pages.AboutPage",
+        "pages.CapabilitiesPage",
+        "pages.ContactPage",
+        "pages.ProductsPage",
+        "pages.MaterialsPage",
+        "pages.NewsIndexPage",
+        "pages.PrivacyPage",
+        "pages.TermsPage",
+    ]
 
     class Meta:
         verbose_name = _("trang chủ")
@@ -203,3 +219,116 @@ class TermsPage(LegalPage):
     class Meta:
         verbose_name = _("điều khoản sử dụng")
         verbose_name_plural = _("điều khoản sử dụng")
+
+
+class SubPage(ContentPage):
+    """Trang con có đường dẫn cố định trên web (2026-11-11).
+
+    Đầu trang: tên trang (= tiêu đề), dòng nhỏ, đoạn dẫn; rồi các section sắp được. Phần chính
+    (lưới sản phẩm, form liên hệ...) nằm cố định ở web, section trong "Nội dung trang" hiện dưới.
+    """
+
+    kicker = models.CharField(
+        _("dòng nhỏ trên tiêu đề"),
+        max_length=80,
+        blank=True,
+        help_text=_("Thường để trống (trùng tên trang)."),
+    )
+    lede = models.TextField(_("đoạn dẫn"), blank=True, help_text=_("Hiện ngay dưới tên trang."))
+
+    content_panels = [
+        *Page.content_panels,
+        FieldPanel("kicker"),
+        FieldPanel("lede"),
+        FieldPanel("body"),
+    ]
+    parent_page_types = ["pages.HomePage"]
+    subpage_types: list[str] = []
+    # Mỗi ngôn ngữ một trang (vi, en)
+    max_count = 2
+
+    class Meta:
+        abstract = True
+
+
+class AboutPage(SubPage):
+    body = StreamField(about_blocks(), blank=True, verbose_name=_("nội dung trang"))
+
+    class Meta:
+        verbose_name = _("về chúng tôi")
+        verbose_name_plural = _("về chúng tôi")
+
+
+class CapabilitiesPage(SubPage):
+    body = StreamField(capabilities_blocks(), blank=True, verbose_name=_("nội dung trang"))
+
+    class Meta:
+        verbose_name = _("năng lực")
+        verbose_name_plural = _("năng lực")
+
+
+class ContactPage(SubPage):
+    body = StreamField(
+        subpage_blocks(),
+        blank=True,
+        verbose_name=_("section thêm"),
+        help_text=_("Hiện dưới form liên hệ."),
+    )
+    visit_kicker = models.CharField(_("dòng nhỏ"), max_length=80, blank=True)
+    visit_body = models.TextField(_("nội dung"), blank=True)
+    visit_button = models.CharField(_("chữ trên nút"), max_length=80, blank=True)
+
+    content_panels = [
+        *Page.content_panels,
+        FieldPanel("kicker"),
+        FieldPanel("lede"),
+        MultiFieldPanel(
+            [FieldPanel("visit_kicker"), FieldPanel("visit_body"), FieldPanel("visit_button")],
+            heading=_("Ô thăm nhà máy (cạnh form)"),
+            help_text=_("Trống thì dùng chữ mặc định của web."),
+        ),
+        FieldPanel("body"),
+    ]
+
+    class Meta:
+        verbose_name = _("liên hệ")
+        verbose_name_plural = _("liên hệ")
+
+
+class ProductsPage(SubPage):
+    body = StreamField(
+        subpage_blocks(),
+        blank=True,
+        verbose_name=_("section thêm"),
+        help_text=_("Hiện dưới lưới sản phẩm."),
+    )
+
+    class Meta:
+        verbose_name = _("trang sản phẩm")
+        verbose_name_plural = _("trang sản phẩm")
+
+
+class MaterialsPage(SubPage):
+    body = StreamField(
+        subpage_blocks(),
+        blank=True,
+        verbose_name=_("section thêm"),
+        help_text=_("Hiện dưới lưới vật liệu."),
+    )
+
+    class Meta:
+        verbose_name = _("trang vật liệu")
+        verbose_name_plural = _("trang vật liệu")
+
+
+class NewsIndexPage(SubPage):
+    body = StreamField(
+        subpage_blocks(),
+        blank=True,
+        verbose_name=_("section thêm"),
+        help_text=_("Hiện dưới danh sách tin."),
+    )
+
+    class Meta:
+        verbose_name = _("trang tin tức")
+        verbose_name_plural = _("trang tin tức")

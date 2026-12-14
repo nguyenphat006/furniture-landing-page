@@ -6,6 +6,7 @@ import {
   SectionHeading,
 } from "@/components/shared/section";
 import { certifications, type Certification } from "@/data/certifications";
+import type { CertificationsContent } from "@/data/pages/types";
 import { cn } from "@/lib/utils";
 import { reveal } from "@/components/shared/reveal";
 
@@ -14,17 +15,21 @@ import { reveal } from "@/components/shared/reveal";
  * Mỗi chứng nhận là một "tờ giấy" minh hoạ (logo + tên), dưới ghi phạm vi. Không ghi số hiệu
  * hay tên công ty để không thành giấy chứng nhận giả; khi có scan/PDF thật thì tờ giấy thành link tải.
  * Mục mẫu (ISO) có nhãn "Mẫu". Anchor #certifications (logo ở footer dẫn về đây).
+ * (2026-11-11) Chữ đầu section từ CMS (Trang → Năng lực, khối Chứng nhận); danh sách vẫn ở
+ * data/certifications.
  */
-export function CertificationsSection() {
-  const t = useTranslations("CapabilitiesPage.qc.certs");
-
+export function CertificationsSection({
+  content,
+}: {
+  content: CertificationsContent;
+}) {
   return (
     <Section id="certifications">
       <Container>
         <SectionHeading
           align="center"
-          eyebrow={t("kicker")}
-          title={t("heading")}
+          eyebrow={content.kicker}
+          title={content.title}
         />
         <ul
           {...reveal("stagger")}

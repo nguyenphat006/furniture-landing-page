@@ -76,6 +76,7 @@ export default async function MaterialDetailPage({
             <div className="bg-surface-stone relative aspect-square overflow-hidden">
               <ImagePlaceholder
                 label={material.image}
+                alt={name}
                 sizes="(min-width: 1280px) 608px, (min-width: 1024px) 448px, (min-width: 640px) 320px, 100vw"
                 priority
               />

@@ -34,6 +34,7 @@ REST_FRAMEWORK = {**REST_FRAMEWORK, "DEFAULT_THROTTLE_CLASSES": []}
 
 LOGGING = build_logging("WARNING", json=False)
 
-# App chỉ dùng cho test (model cụ thể để test base model); tạo bảng trực tiếp, không migration
+# App chỉ dùng cho test (model cụ thể để test base model). Có migration riêng phụ thuộc accounts:
+# tạo bảng trực tiếp (không migration) thì trên Postgres khoá ngoại tới accounts_user hỏng vì bảng
+# user chưa có lúc đó (SQLite không kiểm nên local không lộ)
 INSTALLED_APPS = [*INSTALLED_APPS, "apps.core.tests.support"]
-MIGRATION_MODULES = {"core_tests": None}

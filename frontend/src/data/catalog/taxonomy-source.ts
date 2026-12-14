@@ -1,7 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { cmsEnabled } from "@/lib/cms/client";
-import { fetchTaxonomy, type ApiTaxonomy } from "@/lib/cms/catalog";
+import { fetchTaxonomy, type ApiTaxonomy } from "@/data/catalog/cms";
 import { categoryCovers } from "./covers";
 import { categoryCover } from "./index";
 import {

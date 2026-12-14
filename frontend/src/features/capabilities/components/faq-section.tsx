@@ -14,7 +14,7 @@ import type { FaqContent } from "@/data/pages/types";
  * nằm giữa OEM (forest) và footer (tối).
  * Trái: tiêu đề + link liên hệ (dính khi cuộn). Phải: danh sách <details> (chạy không cần JS).
  * Chưa có số thật cho MOQ / thời gian mẫu nên câu trả lời không nêu con số; khi BFC xác nhận thì bổ sung.
- * (2026-11-09) Nội dung từ CMS: Section dùng chung loại "Câu hỏi thường gặp" (data/pages/capabilities.ts),
+ * (2026-11-09) Nội dung từ CMS: Section dùng chung loại "Câu hỏi thường gặp" (features/capabilities/data/page.ts),
  * chèn được cả ở Trang chủ; chữ nút trống thì dùng nhãn mặc định.
  */
 

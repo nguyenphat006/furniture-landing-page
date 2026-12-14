@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useMotionValueEvent, type MotionValue } from "motion/react";
 import { cn } from "@/lib/utils";
-import { chairParts } from "@/features/capabilities/data";
+import { chairParts } from "@/features/capabilities/data/structure";
 import type { ChairScene } from "@/features/capabilities/three/chair-scene";
 
 type Chair3DProps = {

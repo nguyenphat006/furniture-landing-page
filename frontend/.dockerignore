@@ -5,3 +5,7 @@ node_modules
 !.env.example
 npm-debug.log*
 *.tsbuildinfo
+# Test Playwright không cần trong image
+/e2e
+/test-results
+/playwright-report

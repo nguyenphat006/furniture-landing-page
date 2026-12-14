@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { catalogHref } from "@/data/catalog";
-import { searchSite } from "@/features/search/search";
-import type { Suggestion } from "@/features/search/types";
+import { type Suggestion } from "@/features/search";
+import { searchSite } from "@/features/search/server";
 import { routing } from "@/i18n/routing";
 
 /*

@@ -30,6 +30,7 @@ export function ProductCard({
       <div className="bg-surface-stone relative aspect-square overflow-hidden">
         <ImagePlaceholder
           label={product.images[0]}
+          alt={product.name}
           sizes={sizes}
           className="ease-out-soft transition-transform duration-(--duration-slow) group-hover/card:scale-[1.04]"
         />
@@ -78,6 +79,7 @@ export function ProductRow({ product }: { product: Product }) {
       <div className="bg-surface-stone relative aspect-[4/3] overflow-hidden">
         <ImagePlaceholder
           label={product.images[0]}
+          alt={product.name}
           sizes="(min-width: 1024px) 240px, (min-width: 640px) 208px, 120px"
           className="ease-out-soft transition-transform duration-(--duration-slow) group-hover/row:scale-[1.04]"
         />

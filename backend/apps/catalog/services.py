@@ -9,9 +9,11 @@ from typing import TYPE_CHECKING, Any
 
 from django.core.files import File
 from django.db import transaction
+from django.utils.html import escape
 from wagtail.images import get_image_model
 from wagtail.images.models import AbstractImage
 from wagtail.models import Locale
+from wagtail.rich_text import RichText
 
 from apps.core.services import ensure_locales
 
@@ -49,6 +51,15 @@ class ImportResult:
     updated: int = 0
     images: int = 0
     missing_images: list[str] = field(default_factory=list)
+
+
+def _description_blocks(text: str) -> list[tuple[str, RichText]]:
+    """Mô tả chữ thường của mock (đoạn cách nhau dòng trống) thành các khối Đoạn văn."""
+    paragraphs = [p.strip() for p in text.split("\n\n") if p.strip()]
+    if not paragraphs:
+        return []
+    html = "".join(f"<p>{escape(p)}</p>" for p in paragraphs)
+    return [("paragraph", RichText(html))]
 
 
 def _spec_values(item: dict[str, Any]) -> dict[str, Any]:
@@ -176,7 +187,7 @@ def import_catalog(
         product.name = p["name"]
         product.code = p.get("code", "")
         product.product_type = types[p["type"]]
-        product.description = p.get("description", "")
+        product.body = _description_blocks(p.get("description", ""))
         product.sort_order = order
         for name, value in _spec_values(p).items():
             setattr(product, name, value)

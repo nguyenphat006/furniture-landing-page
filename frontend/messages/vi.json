@@ -91,9 +91,15 @@
       "viewAllMaterials": "Xem trang vật liệu",
       "toggleSubmenu": "Mở danh mục {label}",
       "productsByCategory": "Theo nhóm sản phẩm",
-      "materialsIntro": "Chất liệu khung, mặt và đan mà BFC tự gia công tại xưởng."
+      "materialsIntro": "Chất liệu khung, mặt và đan mà BFC tự gia công tại xưởng.",
+      "about": {
+        "story": "Câu chuyện BFC",
+        "sustainability": "Nguồn gốc & bền vững",
+        "markets": "Thị trường xuất khẩu"
+      }
     },
-    "search": "Tìm kiếm"
+    "search": "Tìm kiếm",
+    "pending": "Chờ BFC cung cấp"
   },
   "Footer": {
     "blurb": "Nhà sản xuất nội thất ngoài trời từ năm 2010.",
@@ -384,7 +390,9 @@
         "JPN": "Nhật Bản",
         "KOR": "Hàn Quốc",
         "AUS": "Úc"
-      }
+      },
+      "close": "Đóng",
+      "slide": "Ảnh"
     },
     "news": {
       "kicker": "Tin tức",
@@ -1247,7 +1255,10 @@
       "pcsPerBoxValue": "{n} pcs / thùng",
       "carton": "Kích thước thùng",
       "loading": "Số lượng / container",
-      "loadingValue": "{n} pcs",
+      "loadingValue": {
+        "pcs": "{n} pcs",
+        "sets": "{n} sets"
+      },
       "packingBySet": "Bộ đóng nhiều thùng, quy cách đóng gói ghi theo từng món ở Thành phần bộ.",
       "packingNote": "Quy cách đóng gói và số lượng xếp container được xác nhận lại khi báo giá."
     },
@@ -1332,6 +1343,7 @@
     },
     "readMore": "Đọc tiếp",
     "count": "{count} bài viết",
+    "listHeading": "Danh sách bài viết",
     "empty": "Chưa có bài viết nào.",
     "pagination": "Phân trang",
     "prev": "Trang trước",
@@ -1351,6 +1363,141 @@
       "video": "Video",
       "download": "Tải về",
       "table": "Bảng"
+    }
+  },
+  "SustainabilityPage": {
+    "metaTitle": "Nguồn gốc & bền vững | BINH BFC",
+    "metaDescription": "Gỗ teak rừng trồng có chứng nhận FSC, nhập từ Costa Rica và Brazil, gia công trọn tại nhà máy BFC ở Đồng Nai.",
+    "title": "Nguồn gốc & bền vững",
+    "lede": "Gỗ teak rừng trồng có chứng nhận FSC, nhập từ Costa Rica và Brazil, gia công trọn tại nhà máy BFC ở Đồng Nai. Đây là nguồn gốc vật liệu của chúng tôi và những giấy tờ khách hàng nhận được.",
+    "teak": {
+      "kicker": "Gỗ teak",
+      "title": "Gỗ rừng trồng, có chứng nhận",
+      "body": [
+        "Gỗ teak BFC sử dụng là gỗ rừng trồng đạt chứng nhận FSC, nhập từ Costa Rica và Brazil.",
+        "Dầu tự nhiên trong gỗ giúp teak chịu được nắng, mưa và độ ẩm ngoài trời, nên mỗi sản phẩm dùng được lâu năm và ít phải thay mới."
+      ]
+    },
+    "chain": {
+      "kicker": "Chuỗi cung ứng",
+      "title": "Từ rừng trồng đến container",
+      "steps": [
+        {
+          "name": "Rừng trồng",
+          "desc": "Gỗ teak từ rừng trồng có chứng nhận FSC tại Costa Rica và Brazil."
+        },
+        {
+          "name": "Kiểm tra đầu vào",
+          "desc": "Gỗ được kiểm tra ngay khi về nhà máy, trước khi vào bất kỳ xưởng nào."
+        },
+        {
+          "name": "Gia công tại xưởng",
+          "desc": "Chọn vân, sấy đạt độ ẩm 8-12% và tạo hình trên CNC tại xưởng gỗ của BFC."
+        },
+        {
+          "name": "Đóng container",
+          "desc": "Kiểm tra lần cuối, đóng thùng và xếp container tại bãi riêng của nhà máy."
+        }
+      ],
+      "pending": "Mã chứng nhận FSC chuỗi hành trình (CoC), đơn vị cấp, hiệu lực và phạm vi sản phẩm áp dụng."
+    },
+    "certs": {
+      "kicker": "Chứng nhận",
+      "title": "Được kiểm chứng độc lập"
+    },
+    "documents": {
+      "kicker": "Hồ sơ đơn hàng",
+      "title": "Giấy tờ đi kèm đơn hàng",
+      "lede": "Nhà nhập khẩu tại nhiều thị trường cần chứng minh nguồn gốc gỗ hợp pháp. Đây là những giấy tờ khách hàng có thể yêu cầu khi đặt hàng.",
+      "items": [
+        "Bản sao chứng nhận FSC còn hiệu lực",
+        "Thông tin nguồn gốc gỗ phục vụ thẩm định của thị trường nhập khẩu",
+        "Kiểm định bên thứ ba theo yêu cầu của khách hàng"
+      ],
+      "pending": "Danh sách giấy tờ BFC cung cấp được cho từng đơn hàng và thời gian chuẩn bị."
+    },
+    "factory": {
+      "kicker": "Tại nhà máy",
+      "title": "Sản xuất có trách nhiệm",
+      "pending": "Các việc nhà máy đang làm thật: tận dụng gỗ vụn, xử lý bụi sơn, an toàn lao động, khám sức khỏe định kỳ, đào tạo thợ. Chỉ đưa lên những gì có số liệu hoặc hình ảnh chứng minh."
+    }
+  },
+  "MarketsPage": {
+    "metaTitle": "Thị trường xuất khẩu | BINH BFC",
+    "metaDescription": "Nội thất ngoài trời BFC xuất khẩu sang hơn 20 quốc gia. Quy định và cách giao hàng cho từng thị trường.",
+    "title": "Thị trường xuất khẩu",
+    "lede": "Nội thất ngoài trời BFC đang có mặt tại hơn 20 quốc gia. Mỗi thị trường có quy định và thói quen đặt hàng riêng, đây là những điều chúng tôi chuẩn bị cho từng nơi.",
+    "list": {
+      "kicker": "Theo thị trường",
+      "title": "Mỗi thị trường, một bộ yêu cầu riêng",
+      "rulesLabel": "Quy định khách hàng thường hỏi",
+      "note": "Tóm tắt để tham khảo, không thay cho tư vấn pháp lý.",
+      "pending": "Kinh nghiệm của BFC với thị trường này: số năm xuất hàng, loại khách hàng, sản phẩm bán chạy.",
+      "items": {
+        "usa": {
+          "name": "Mỹ",
+          "rules": [
+            {
+              "name": "Lacey Act",
+              "desc": "Cấm buôn bán gỗ khai thác trái phép. Nhà nhập khẩu khai báo loài gỗ và nước khai thác."
+            },
+            {
+              "name": "California Prop 65",
+              "desc": "Sản phẩm bán tại California phải có cảnh báo nếu chứa hoá chất thuộc danh sách của bang."
+            }
+          ]
+        },
+        "eu": {
+          "name": "Liên minh châu Âu",
+          "rules": [
+            {
+              "name": "EUDR",
+              "desc": "Quy định chống phá rừng: đồ gỗ nhập vào EU cần thông tin thẩm định nguồn gốc, gồm vị trí nơi khai thác gỗ."
+            },
+            {
+              "name": "REACH",
+              "desc": "Giới hạn hoá chất trong sản phẩm, gồm cả sơn và vải."
+            }
+          ]
+        },
+        "uk": {
+          "name": "Anh",
+          "rules": [
+            {
+              "name": "UK Timber Regulation",
+              "desc": "Cấm đưa gỗ khai thác trái phép ra thị trường Anh. Nhà nhập khẩu phải thẩm định nguồn gốc."
+            }
+          ]
+        },
+        "japan": {
+          "name": "Nhật Bản",
+          "rules": [
+            {
+              "name": "Clean Wood Act",
+              "desc": "Luật về gỗ hợp pháp: doanh nghiệp nhập khẩu xác minh tính hợp pháp của gỗ."
+            }
+          ]
+        },
+        "australia": {
+          "name": "Úc",
+          "rules": [
+            {
+              "name": "Illegal Logging Prohibition Act",
+              "desc": "Cấm nhập gỗ khai thác trái phép. Nhà nhập khẩu thẩm định nguồn gốc trước khi nhập."
+            }
+          ]
+        }
+      }
+    },
+    "shipping": {
+      "kicker": "Giao hàng",
+      "title": "Từ bãi container của nhà máy",
+      "points": [
+        "Kiểm tra lần cuối theo thông số đơn hàng trước khi đóng gói",
+        "Thùng carton sản xuất tại chỗ, bọc chống trầy xước",
+        "Đóng container tại bãi riêng trong khuôn viên nhà máy"
+      ],
+      "pending": "Cảng xuất hàng, điều kiện giao hàng (FOB, CIF...) và thời gian vận chuyển ước tính tới từng thị trường."
     }
   }
 }

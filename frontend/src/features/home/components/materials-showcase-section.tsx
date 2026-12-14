@@ -96,6 +96,7 @@ export function MaterialsShowcaseSection({
               <div className="bg-surface-stone relative aspect-[16/10] overflow-hidden">
                 <ImagePlaceholder
                   label={m.image}
+                  alt={m.name}
                   sizes="(min-width: 1024px) 60vw, 84vw"
                   className="ease-out-soft transition-[transform,filter] duration-(--duration-slow) group-hover/card:scale-[1.04] group-hover/card:contrast-[1.08]"
                 />

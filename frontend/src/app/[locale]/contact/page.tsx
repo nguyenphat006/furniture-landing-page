@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import { pageLinks } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { PageHeader } from "@/components/shared/page-header";
 import { ContactSection, isPurpose, sanitizeModel } from "@/features/contact";
+import { getContactPage } from "@/features/contact/server";
+import { ContentBlocks } from "@/features/content";
+import { subPageMetadata } from "@/features/content/server";
 
 /*
- * Trang Liên hệ (2026-11-05): đầu trang (tên trang + mô tả) → form dọc (stone)
- * → thông tin liên hệ + bản đồ + mời thăm nhà máy (trắng) → footer dùng chung (giữ nguyên, kể cả bản đồ).
+ * Trang Liên hệ (2026-11-05; chữ từ CMS từ 2026-11-11): đầu trang (tên trang + mô tả) → form dọc (stone)
+ * → thông tin liên hệ + bản đồ + mời thăm nhà máy (trắng) → section admin thêm (nếu có) → footer dùng chung.
  * ?purpose=quote|oem|visit|other chọn sẵn mục đích trong form.
  * ?model=<mã mẫu> (nút "Yêu cầu báo giá" ở trang chi tiết sản phẩm) điền sẵn ô Mã mẫu, đã làm sạch (sanitizeModel).
  */
@@ -19,13 +21,16 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "ContactPage" });
-
-  return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-    ...(await pageLinks("/contact", locale)),
-  };
+  const [page, t] = await Promise.all([
+    getContactPage(locale),
+    getTranslations({ locale, namespace: "ContactPage" }),
+  ]);
+  return subPageMetadata(
+    page,
+    { title: t("metaTitle"), description: t("metaDescription") },
+    "/contact",
+    locale,
+  );
 }
 
 export default async function ContactPage({
@@ -35,8 +40,10 @@ export default async function ContactPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const { purpose, model } = await searchParams;
-  const t = await getTranslations("ContactPage.hero");
-  const tc = await getTranslations("Common");
+  const [page, tc] = await Promise.all([
+    getContactPage(locale),
+    getTranslations("Common"),
+  ]);
 
   return (
     <>
@@ -44,13 +51,16 @@ export default async function ContactPage({
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <PageHeader
           current={tc("nav.contact")}
-          title={t("title")}
-          lede={t("lede")}
+          eyebrow={page.kicker || undefined}
+          title={page.title}
+          lede={page.lede || undefined}
         />
         <ContactSection
           defaultPurpose={isPurpose(purpose) ? purpose : "quote"}
           defaultModel={sanitizeModel(model)}
+          visit={page.visit}
         />
+        <ContentBlocks blocks={page.blocks} locale={locale} />
       </main>
       <SiteFooter crossKeys={["capabilities", "products", "materials"]} />
     </>

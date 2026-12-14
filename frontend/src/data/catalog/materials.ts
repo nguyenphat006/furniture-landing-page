@@ -1,15 +1,15 @@
 import "server-only";
 import { cache } from "react";
 import { getTranslations } from "next-intl/server";
-import { getMaterialCard, materialCards } from "@/features/materials/data";
+import { getMaterialCard, materialCards } from "./materials.mock";
 import { cmsEnabled } from "@/lib/cms/client";
-import { fetchMaterial, fetchMaterials } from "@/lib/cms/materials";
+import { fetchMaterial, fetchMaterials } from "@/data/catalog/cms-materials";
 import { materialSlugs, type MaterialSlug } from "./taxonomy";
 import type { MaterialPage, MaterialSummary } from "./types";
 
 /*
  * Đọc vật liệu (CHỈ phía server). Nguồn: CMS khi đặt CMS_API_URL, nếu không thì mock:
- * chữ ở messages/*.json (MaterialsPage.items, MaterialDetail.items), ảnh ở features/materials/data.ts.
+ * chữ ở messages/*.json (MaterialsPage.items, MaterialDetail.items), ảnh ở data/catalog/materials.mock.ts.
  * Thứ tự: CMS theo thứ tự trong admin, mock theo materialSlugs. Có CMS thì danh sách vật liệu cũng
  * theo CMS (thêm vật liệu trong admin là có trang); vật liệu mới chưa có ảnh mock thì khung trống.
  */

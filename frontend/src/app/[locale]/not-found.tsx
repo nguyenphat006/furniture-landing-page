@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ButtonLink } from "@/components/shared/button-link";
+import { DocumentTitle } from "@/components/shared/document-title";
 import { Container, SectionHeading } from "@/components/shared/section";
 import { navHref } from "@/config/navigation";
 // Section gợi ý đang ẩn: @/components/archive/not-found/suggestions-section
@@ -14,13 +15,15 @@ import { navHref } from "@/config/navigation";
 
 // Không có generateMetadata: trang này không nhận params nên lấy ngôn ngữ qua header, mà trang chi tiết
 // dựng tĩnh theo yêu cầu (dynamicParams) cấm đọc header lúc chạy, gọi notFound() sẽ thành lỗi 500
-// (QC 2026-11-07). Tiêu đề tab dùng tiêu đề mặc định của layout; Next tự chèn noindex cho trang 404.
+// (QC 2026-11-07). generateMetadata ở [...rest]/page.tsx cũng không được Next áp cho trang 404 (thử 13/11/2026),
+// nên tiêu đề tab đặt phía trình duyệt bằng DocumentTitle; Next tự chèn noindex cho trang 404.
 
 export default function NotFound() {
   const t = useTranslations("NotFound");
 
   return (
     <>
+      <DocumentTitle title={t("metaTitle")} />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         {/* Không dùng PageHeader chung vì trang này không nằm trong cây điều hướng.

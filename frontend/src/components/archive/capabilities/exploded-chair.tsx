@@ -9,7 +9,7 @@ import {
   useTransform,
 } from "motion/react";
 import { cn } from "@/lib/utils";
-import { chairParts } from "@/features/capabilities/data";
+import { chairParts } from "@/features/capabilities/data/structure";
 import { Chair3D } from "./chair-3d";
 
 /**

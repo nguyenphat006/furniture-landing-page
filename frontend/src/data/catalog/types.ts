@@ -1,3 +1,4 @@
+import type { NewsBlock } from "@/data/news/types";
 import type { PageSeo } from "@/lib/seo";
 import type {
   CategorySlug,
@@ -8,7 +9,7 @@ import type {
 
 /*
  * Kiểu dữ liệu sản phẩm dùng chung cho UI. Nguồn dữ liệu là CMS (khi đặt CMS_API_URL) hoặc mock
- * (products.mock.ts); src/lib/cms/catalog.ts đổi dữ liệu API sang đúng kiểu này.
+ * (products.mock.ts); src/data/catalog/cms.ts đổi dữ liệu API sang đúng kiểu này.
  */
 
 /** Kích thước cm: dài, rộng, cao, đường kính (bàn tròn); trường nào thiếu thì bỏ */
@@ -21,9 +22,10 @@ export type Dimensions = {
 
 export type Assembly = "kd" | "fa";
 
-/** Số pcs mỗi container theo loại container */
-export const containerTypes = ["20GP", "40GP", "40HC"] as const;
-export type Loading = Partial<Record<(typeof containerTypes)[number], number>>;
+/** Số lượng xếp mỗi container theo loại container (2026-11-11: 20DC, 40DC, 40HC, 45HC) */
+export const containerTypes = ["20DC", "40DC", "40HC", "45HC"] as const;
+export type ContainerType = (typeof containerTypes)[number];
+export type Loading = Partial<Record<ContainerType, number>>;
 
 export type SetItem = {
   type: ProductTypeSlug;
@@ -52,8 +54,13 @@ export type Product = {
   dimensions?: Dimensions;
   /** Mô tả sản phẩm (tab Mô tả); chưa có thì trang dùng đoạn giới thiệu OEM chung. ERP chỉ có mô tả nội bộ nên để trống */
   description?: string;
-  /** Mô tả dạng HTML từ CMS (rich text Wagtail đã lọc thẻ); có thì dùng thay `description` */
+  /**
+   * Chữ của các khối Đoạn văn trong mô tả CMS (HTML), dùng cho meta description / sitemap. Trang hiện
+   * `blocks` (2026-11-11 mô tả theo khối như bài tin tức)
+   */
   descriptionHtml?: string;
+  /** Mô tả CMS theo khối (đoạn văn, ảnh, gallery, video...); có thì dùng thay `description` */
+  blocks?: NewsBlock[];
   /** CMS chưa có bản dịch ở ngôn ngữ đang xem, đây là bản gốc: trang đặt noindex */
   isFallback?: boolean;
   /** Quản trị viên ẩn trang khỏi Google (sitemap bỏ qua) */

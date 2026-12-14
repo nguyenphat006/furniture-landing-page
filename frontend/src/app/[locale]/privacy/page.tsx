@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LegalPage, legalMetadata } from "@/features/legal/legal-page";
+import { LegalPage, legalMetadata } from "@/features/legal";
 
 /* Chính sách bảo mật /privacy (2026-11-07): nội dung trong CMS, xem features/legal/legal-page.tsx */
 

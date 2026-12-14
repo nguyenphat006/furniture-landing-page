@@ -9,7 +9,7 @@ import {
   type MaterialNavItem,
 } from "@/data/catalog";
 import { cmsGet } from "@/lib/cms/client";
-import type { components } from "@/lib/cms/schema";
+import type { components } from "@/types/cms-schema";
 import type { SubmenuGroup, Submenus } from "./types";
 
 /*

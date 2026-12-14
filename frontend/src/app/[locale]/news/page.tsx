@@ -8,15 +8,18 @@ import { reveal } from "@/components/shared/reveal";
 import { Container, Section } from "@/components/shared/section";
 import { navHref } from "@/config/navigation";
 import { getNewsPage, newsKinds, type NewsKind } from "@/data/news";
+import { ContentBlocks } from "@/features/content";
+import { subPageMetadata } from "@/features/content/server";
 import { NewsCard } from "@/features/news";
+import { getNewsListPage } from "@/features/news/server";
 import { Link } from "@/i18n/navigation";
-import { pageLinks } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 /*
  * Trang /news "Cuộc sống tại BFC" (2026-11-09): đầu trang chung + chip lọc Tất cả / Tin tức / Thông báo
  * (link ?kind=, chạy cả khi chưa có JS) → lưới thẻ 3 cột, 9 bài mỗi trang (?page=), mới nhất trước.
  * Trang lọc / trang 2 trở đi trỏ canonical về /news để Google chỉ lập chỉ mục một trang danh sách.
+ * Chữ đầu trang + SEO + section thêm dưới danh sách từ CMS (Trang → Tin tức) từ 2026-11-11.
  */
 
 type Props = {
@@ -46,19 +49,24 @@ const hrefFor = (kind: NewsKind | null, page = 1) => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "News" });
-  return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-    ...(await pageLinks(navHref.news, locale)),
-  };
+  const [page, t] = await Promise.all([
+    getNewsListPage(locale),
+    getTranslations({ locale, namespace: "News" }),
+  ]);
+  return subPageMetadata(
+    page,
+    { title: t("metaTitle"), description: t("metaDescription") },
+    navHref.news,
+    locale,
+  );
 }
 
 export default async function NewsListPage({ params, searchParams }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const { kind, page } = readParams(await searchParams);
-  const [t, tc, data] = await Promise.all([
+  const [cmsPage, t, tc, data] = await Promise.all([
+    getNewsListPage(locale),
     getTranslations("News"),
     getTranslations("Common"),
     getNewsPage(locale, kind, page),
@@ -74,8 +82,9 @@ export default async function NewsListPage({ params, searchParams }: Props) {
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <PageHeader
           current={tc("nav.news")}
-          title={t("title")}
-          lede={t("lede")}
+          eyebrow={cmsPage.kicker || undefined}
+          title={cmsPage.title}
+          lede={cmsPage.lede || undefined}
         >
           <nav aria-label={t("filterLabel")}>
             <ul className="flex flex-wrap gap-3">
@@ -107,6 +116,8 @@ export default async function NewsListPage({ params, searchParams }: Props) {
             <p className="text-ink-soft mb-8 text-sm" role="status">
               {data.total ? t("count", { count: data.total }) : t("empty")}
             </p>
+            {/* h2 ẩn để thứ tự tiêu đề h1 → h2 → h3 (thẻ tin) đúng chuẩn, 14/11/2026 */}
+            <h2 className="sr-only">{t("listHeading")}</h2>
             <ul
               {...reveal("stagger")}
               className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"
@@ -155,6 +166,7 @@ export default async function NewsListPage({ params, searchParams }: Props) {
             ) : null}
           </Container>
         </Section>
+        <ContentBlocks blocks={cmsPage.blocks} locale={locale} />
       </main>
       <SiteFooter crossKeys={["about", "capabilities", "contact"]} />
     </>

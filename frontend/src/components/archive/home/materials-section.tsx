@@ -5,7 +5,10 @@ import { useTranslations } from "next-intl";
 import { ArrowLink } from "@/components/shared/arrow-link";
 import { ImagePlaceholder } from "@/components/shared/image-placeholder";
 import { cn } from "@/lib/utils";
-import { materialBands, type MaterialBand } from "@/features/home/data";
+import {
+  materialBands,
+  type MaterialBand,
+} from "@/features/home/data/structure";
 
 export function MaterialsSection() {
   return (

@@ -6,6 +6,7 @@ from typing import Any
 import pytest
 from rest_framework.test import APIClient
 from wagtail.models import Locale
+from wagtail.rich_text import RichText
 
 from apps.catalog.models import Product
 from apps.catalog.services import ImportResult
@@ -26,7 +27,7 @@ def _slugs(data: dict[str, Any]) -> list[str]:
 def translate(product: Product, language: str, description: str) -> Product:
     """Tạo + xuất bản bản dịch như wagtail-localize: bản sao đồng bộ, chỉ đổi phần cần dịch."""
     translated: Product = product.copy_for_translation(Locale.objects.get(language_code=language))
-    translated.description = description
+    translated.body = [("paragraph", RichText(description))]
     translated.save()
     translated.save_revision().publish()
     return translated
@@ -127,14 +128,14 @@ def test_english_falls_back_to_source_until_translated(api_client: APIClient) ->
     assert before["is_fallback"] is True
 
     source = Product.objects.get(slug="atlas-sunlounger")
-    source.description = "<p>Ghế tắm nắng</p>"
+    source.body = [("paragraph", RichText("<p>Ghế tắm nắng</p>"))]
     source.save_revision().publish()
     translate(source, "en", "<p>Sun lounger</p>")
 
     after = _get(api_client, url, locale="en")
     assert after["is_fallback"] is False
-    assert after["description"] == "<p>Sun lounger</p>"
-    assert _get(api_client, url)["description"] == "<p>Ghế tắm nắng</p>"
+    assert after["body"][0]["value"] == {"html": "<p>Sun lounger</p>"}
+    assert _get(api_client, url)["body"][0]["value"] == {"html": "<p>Ghế tắm nắng</p>"}
     # Không bị trùng: bản gốc không xuất hiện thêm trong danh sách tiếng Anh
     en_list = _get(api_client, "/api/v1/catalog/products", locale="en")
     assert en_list["count"] == 3

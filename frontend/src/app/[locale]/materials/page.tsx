@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
-import { pageLinks } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { PageHeader } from "@/components/shared/page-header";
 import { getMaterials } from "@/data/catalog/materials";
+import { ContentBlocks } from "@/features/content";
+import { subPageMetadata } from "@/features/content/server";
 import { MaterialsGrid } from "@/features/materials";
+import { getMaterialsPage } from "@/features/materials/server";
 
 /*
- * Trang Vật liệu (2026-11-05): đầu trang (tên trang + mô tả) → lưới thẻ vật liệu (stone) → footer.
+ * Trang Vật liệu (2026-11-05): đầu trang (tên trang + mô tả) → lưới thẻ vật liệu (stone) → section admin
+ * thêm trong CMS (nếu có) → footer. Chữ đầu trang + SEO từ CMS (Trang → Vật liệu) từ 2026-11-11.
  * Nội dung vật liệu đọc từ CMS (mock khi chưa nối), xem data/catalog/materials.ts.
  */
 
@@ -18,13 +21,16 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "MaterialsPage" });
-
-  return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-    ...(await pageLinks("/materials", locale)),
-  };
+  const [page, t] = await Promise.all([
+    getMaterialsPage(locale),
+    getTranslations({ locale, namespace: "MaterialsPage" }),
+  ]);
+  return subPageMetadata(
+    page,
+    { title: t("metaTitle"), description: t("metaDescription") },
+    "/materials",
+    locale,
+  );
 }
 
 export default async function MaterialsPage({
@@ -32,9 +38,11 @@ export default async function MaterialsPage({
 }: PageProps<"/[locale]/materials">) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("MaterialsPage.hero");
-  const tc = await getTranslations("Common");
-  const materials = await getMaterials(locale);
+  const [page, tc, materials] = await Promise.all([
+    getMaterialsPage(locale),
+    getTranslations("Common"),
+    getMaterials(locale),
+  ]);
 
   return (
     <>
@@ -42,10 +50,12 @@ export default async function MaterialsPage({
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <PageHeader
           current={tc("nav.materials")}
-          title={t("title")}
-          lede={t("lede")}
+          eyebrow={page.kicker || undefined}
+          title={page.title}
+          lede={page.lede || undefined}
         />
         <MaterialsGrid materials={materials} />
+        <ContentBlocks blocks={page.blocks} locale={locale} />
       </main>
       <SiteFooter crossKeys={["capabilities", "products", "contact"]} />
     </>

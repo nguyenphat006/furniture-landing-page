@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { ArrowLink } from "@/components/shared/arrow-link";
 import { cn } from "@/lib/utils";
-import { certifications } from "@/features/home/data";
+import { certifications } from "@/features/home/data/structure";
 
 export function CertificationsSection() {
   const t = useTranslations("HomePage.certifications");

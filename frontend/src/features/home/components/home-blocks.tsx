@@ -1,9 +1,9 @@
 import type { CategoryEntry, MaterialSummary } from "@/data/catalog";
 import type { NewsPost } from "@/data/news/types";
 import type { PageBlock } from "@/data/pages/types";
-import { FaqSection } from "@/features/capabilities/components/faq-section";
-import { NewsSection } from "@/features/news/components/news-section";
-import type { CodedSection } from "../page-content";
+import { FaqSection } from "@/features/capabilities";
+import { NewsSection } from "@/features/news";
+import type { CodedSection } from "@/data/pages/types";
 import { CtaSection } from "./cta-section";
 import { ExportSection } from "./export-section";
 import { FactorySection } from "./factory-section";

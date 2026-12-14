@@ -14,7 +14,7 @@ import { legalHref } from "@/config/navigation";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { submitInquiry } from "../actions";
-import type { CountryOptions } from "../countries";
+import type { CountryOptions } from "../data/countries";
 import {
   FILE_EXTENSIONS,
   MODEL_MAX,
@@ -23,7 +23,7 @@ import {
   isPurpose,
   type InquiryState,
   type Purpose,
-} from "../inquiry";
+} from "../lib/inquiry";
 import { Turnstile } from "./turnstile";
 
 /*

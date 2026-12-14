@@ -41,8 +41,16 @@ const nextConfig: NextConfig = {
   // WebP 31 KB). Chép cả thư mục @img (Linux trong Docker là sharp-linux-x64 + sharp-libvips-linux-x64)
   outputFileTracingIncludes: { "/*": ["./node_modules/@img/**/*"] },
   images: {
-    // Chất lượng nén được phép: 75 mặc định, 60 cho ảnh hero, 50 cho ảnh nền mờ (QC 07/11)
-    qualities: [50, 60, 75],
+    // Chất lượng nén được phép: 85 mặc định của ImagePlaceholder (ảnh sản phẩm, vật liệu: giữ vân mây đan,
+    // thớ gỗ; AVIF 85 vẫn nhẹ khoảng một nửa WebP 75 cũ, 13/11/2026), 75 mặc định của next/image, 60 cho
+    // ảnh hero, 50 cho ảnh nền mờ (QC 07/11)
+    qualities: [50, 60, 75, 85],
+    // AVIF trước (nét hơn WebP ở cùng dung lượng, nhẹ hơn khoảng 20-30%), trình duyệt cũ nhận WebP.
+    // Ảnh nguồn từ CMS đã để chất lượng cao, nên đây là lần nén mạnh duy nhất (13/11/2026)
+    formats: ["image/avif", "image/webp"],
+    // Ảnh đã tối ưu giữ trong cache 30 ngày: URL ảnh CMS đổi khi ảnh đổi nên không lo ảnh cũ, ảnh
+    // trong public/ thì cache mất khi deploy lại (container mới); AVIF mã hoá chậm hơn WebP nên tránh tạo lại thường xuyên
+    minimumCacheTTL: 2592000,
     // CMS ở máy local: cho cả localhost và 127.0.0.1, vì bản xem trước dựng URL ảnh theo host
     // mà admin đang mở, có thể khác host trong CMS_API_URL
     remotePatterns: cmsApi

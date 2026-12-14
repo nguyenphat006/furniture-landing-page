@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 from django.test import Client
 from wagtail.models import Locale
+from wagtail.rich_text import RichText
 
 from apps.catalog.models import Category, Material, Product
 from apps.catalog.services import ImportResult
@@ -29,7 +30,7 @@ def _texts(row: seo_audit.SeoRow) -> str:
 def test_product_rules(catalog: ImportResult) -> None:
     product = Product.objects.filter(locale=Locale.get_default(), live=True).first()
     assert product is not None
-    product.description = ""
+    product.body = []
     product.seo_title = ""
     product.seo_description = ""
     product.save()
@@ -40,7 +41,9 @@ def test_product_rules(catalog: ImportResult) -> None:
     assert "câu chung" in _texts(rows["vi"])
     assert rows["en"].path.startswith("/en/products/")
 
-    product.description = "<p>" + "Ghế ngoài trời khung nhôm sơn tĩnh điện. " * 2 + "</p>"
+    product.body = [
+        ("paragraph", RichText("<p>" + "Ghế ngoài trời khung nhôm sơn tĩnh điện. " * 2 + "</p>"))
+    ]
     product.seo_title = "x" * 80
     product.save()
     rows = _rows("Sản phẩm", product.name)

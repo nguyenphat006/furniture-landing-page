@@ -4,22 +4,22 @@ import { headers } from "next/headers";
 import { getLocale } from "next-intl/server";
 import { z } from "zod";
 import { CmsError, cmsEnabled, cmsPostForm } from "@/lib/cms/client";
-import { verifyCaptcha } from "./captcha";
-import { isCountryCode } from "./countries";
+import { verifyCaptcha } from "./lib/captcha";
+import { isCountryCode } from "./data/countries";
 import {
   MODEL_MAX,
   isPurpose,
   type InquiryField,
   type InquiryState,
   type InquiryValues,
-} from "./inquiry";
+} from "./lib/inquiry";
 import {
   checkAttachment,
   cleanText,
   clientIp,
   rateLimited,
   submittedTooFast,
-} from "./security";
+} from "./lib/security";
 
 /*
  * Nhận form Liên hệ (2026-11-05). Trang công khai, không đăng nhập, nên mọi dữ liệu là

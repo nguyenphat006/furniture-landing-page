@@ -42,7 +42,8 @@ jobs:
       DATABASE_URL: postgres://bfc:bfc@localhost:5432/bfc_cms
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      # setup-uv không còn tag gộp v10, phải ghi đúng bản
+      - uses: astral-sh/setup-uv@v10.3.2
         with:
           version: ${{ env.UV_VERSION }}
           python-version: "3.12"

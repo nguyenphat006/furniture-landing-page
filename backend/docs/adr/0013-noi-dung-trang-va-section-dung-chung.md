@@ -17,7 +17,7 @@ cho nhiều trang (sửa một lần, mọi trang đổi theo).
   - `export`: tiêu đề, số liệu và danh sách nước. Mỗi nước chọn trong 177 nước của bản đồ chấm, đặt
     vị trí cờ bằng cách bấm lên bản đồ trong admin (trống = cờ ngay trên nước, có que nối khi đặt chỗ
     khác) và chọn cờ nằm trái / giữa / phải điểm. Bản đồ, toạ độ từng nước, cờ sinh một lần từ
-    dotted-map 2.2.3 và country-flag-icons 1.6.20: `frontend/src/features/home/world-dots.ts`,
+    dotted-map 2.2.3 và country-flag-icons 1.6.20: `frontend/src/features/home/data/world-dots.ts`,
     `backend/apps/pages/static/pages/export-countries.json`, `export-map.svg`, `public/flags`. Vị trí
     không dịch (wagtail-localize bỏ qua), màu chấm theo khu vực tự tính. Tên nước: messages nếu có
     (Mỹ, Anh...), còn lại `Intl.DisplayNames`.
@@ -44,7 +44,7 @@ cho nhiều trang (sửa một lần, mọi trang đổi theo).
   liên hệ, có trong sitemap. Nội dung ban đầu `fixtures/legal.json` viết theo đúng cách site xử lý
   dữ liệu, chỗ chưa quyết (nơi đặt máy chủ, thời hạn lưu) để "NULL"; BFC phải duyệt trước PROD.
   Không có CMS thì 2 trang trả 404 (không giữ bản mock).
-- Frontend: `getHomePage` (CMS, hoặc mock từ `features/home/page-content.ts` + messages khi chưa
+- Frontend: `getHomePage` (CMS, hoặc mock từ `features/home/data/defaults.ts` + messages khi chưa
   có CMS), `HomeBlocks` vẽ block, chấm điều hướng và nút cuộn của hero tính theo thứ tự block.
 
 - FAQ (09/11/2026): block `faq` (nhãn, tiêu đề, dòng ghi chú, chữ nút, danh sách hỏi / đáp) dùng được

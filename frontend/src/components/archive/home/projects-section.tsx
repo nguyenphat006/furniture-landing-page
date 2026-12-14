@@ -13,7 +13,7 @@ import {
 import { navHref } from "@/config/navigation";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { projectPlaceholders } from "@/features/home/data";
+import { projectPlaceholders } from "@/features/home/data/structure";
 
 /*
  * Dự án (2026-11-04), bố cục theo section "Our Projects" của ATC:

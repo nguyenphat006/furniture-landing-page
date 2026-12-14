@@ -27,8 +27,10 @@ type ImagePlaceholderProps = {
   sizes?: string;
   /** Ảnh lớn nhất phía trên màn hình (LCP): tải ngay, ưu tiên cao thay vì tải lười */
   priority?: boolean;
-  /** Chất lượng nén next/image (có trong images.qualities của next.config.ts) */
+  /** Chất lượng nén next/image (có trong images.qualities của next.config.ts), mặc định 85 */
   quality?: number;
+  /** Mô tả ảnh (tên sản phẩm, vật liệu...). Bỏ trống khi ảnh chỉ trang trí hoặc chữ bên cạnh đã nói rõ */
+  alt?: string;
 };
 
 /**
@@ -44,7 +46,8 @@ export function ImagePlaceholder({
   labelPosition = "center",
   sizes = "(max-width: 1024px) 100vw, 50vw",
   priority = false,
-  quality,
+  quality = 85,
+  alt = "",
 }: ImagePlaceholderProps) {
   const src = resolveAsset(label);
 
@@ -57,7 +60,7 @@ export function ImagePlaceholder({
       >
         <Image
           src={src}
-          alt=""
+          alt={alt}
           fill
           sizes={sizes}
           quality={quality}

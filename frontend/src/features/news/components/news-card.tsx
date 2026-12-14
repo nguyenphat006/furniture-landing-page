@@ -43,7 +43,7 @@ export function NewsMeta({
           "rounded-[2px] px-2 py-0.5",
           post.kind === "notice"
             ? "bg-gold text-ink"
-            : "bg-forest/10 text-forest",
+            : "bg-surface-forest text-forest",
         )}
       >
         {t(`kinds.${post.kind}`)}
@@ -97,6 +97,7 @@ export function NewsCard({
         <div className="bg-surface-stone relative aspect-[4/3] overflow-hidden">
           <ImagePlaceholder
             label={post.cover}
+            alt={post.title}
             sizes={sizes ?? "144px"}
             className={IMG_HOVER}
           />
@@ -125,6 +126,7 @@ export function NewsCard({
         <div className="bg-surface-stone relative aspect-[4/3] overflow-hidden">
           <ImagePlaceholder
             label={post.cover}
+            alt={post.title}
             sizes={sizes ?? "(min-width: 640px) 224px, 128px"}
             className={IMG_HOVER}
           />
@@ -160,6 +162,7 @@ export function NewsCard({
       >
         <ImagePlaceholder
           label={post.cover}
+          alt={post.title}
           sizes={
             sizes ??
             (feature

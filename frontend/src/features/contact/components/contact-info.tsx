@@ -1,5 +1,6 @@
 "use client";
 
+import type { VisitContent } from "@/data/pages/types";
 import { useTranslations } from "next-intl";
 import { useSite } from "@/components/providers/site-provider";
 import { ButtonLink } from "@/components/shared/button-link";
@@ -15,7 +16,8 @@ import { navHref } from "@/config/navigation";
 
 type Channel = { key: string; label: string; value: string; href?: string };
 
-export function ContactInfo() {
+/** visit: chữ ô thăm nhà máy từ CMS (Trang → Liên hệ); chuỗi rỗng / không có = chữ trong messages */
+export function ContactInfo({ visit }: { visit?: VisitContent | null }) {
   const t = useTranslations("ContactPage");
   const site = useSite();
 
@@ -112,10 +114,10 @@ export function ContactInfo() {
         {/* Lời mời thăm nhà máy */}
         <div className="mt-6">
           <p className="text-eyebrow text-forest font-bold uppercase">
-            {t("visit.kicker")}
+            {visit?.kicker || t("visit.kicker")}
           </p>
           <p className="text-ink-soft mt-2 text-sm leading-relaxed">
-            {t("visit.body")}
+            {visit?.body || t("visit.body")}
           </p>
           <ButtonLink
             href={{
@@ -125,7 +127,7 @@ export function ContactInfo() {
             }}
             className="mt-5 max-sm:h-auto max-sm:min-h-12 max-sm:w-full max-sm:justify-between max-sm:px-5 max-sm:py-3 max-sm:text-left max-sm:whitespace-normal"
           >
-            {t("visit.cta")}
+            {visit?.buttonLabel || t("visit.cta")}
           </ButtonLink>
         </div>
       </div>

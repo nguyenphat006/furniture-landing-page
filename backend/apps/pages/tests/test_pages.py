@@ -140,10 +140,12 @@ def test_home_api_in_both_languages(api_client: APIClient) -> None:
     assert en["body"][2]["value"] == {"section": "products"}
     export = en["body"][3]["value"]
     # Vị trí trống hoặc ngoài bản đồ = cờ ngay tại nước (null); nước ngoài 8 nước cũ chọn được
+    # Khung giới thiệu (12/11): chưa nhập slide nào thì danh sách rỗng
+    intro: dict[str, list[object]] = {"slides": []}
     assert export["markets"] == [
-        {"code": "USA", "label": [28.0, 36.0], "side": "L"},
-        {"code": "JPN", "label": None, "side": "C"},
-        {"code": "BRA", "label": None, "side": "R"},
+        {"code": "USA", "label": [28.0, 36.0], "side": "L", **intro},
+        {"code": "JPN", "label": None, "side": "C", **intro},
+        {"code": "BRA", "label": None, "side": "R", **intro},
     ]
     assert export["stats"] == [{"value": "20+", "label": "Countries"}]
     factory = en["body"][4]["value"]
@@ -228,7 +230,18 @@ def test_import_pages_command(assets: Path, tmp_path: Path) -> None:
 def test_frontend_fixture_imports(assets: Path) -> None:
     fixture = Path(__file__).resolve().parents[1] / "fixtures" / "pages.json"
     result = import_pages(json.loads(fixture.read_text("utf-8")), assets_dir=assets)
-    assert result.created == ["shared:cta", "shared:faq", "slot:capabilities_faq", "home"]
+    assert result.created == [
+        "shared:cta",
+        "shared:faq",
+        "slot:capabilities_faq",
+        "home",
+        "about",
+        "capabilities",
+        "contact",
+        "products",
+        "materials",
+        "news",
+    ]
 
 
 @pytest.mark.usefixtures("imported")
@@ -279,9 +292,9 @@ def test_legal_pages(api_client: APIClient, admin_client: Client, assets: Path) 
     data = json.loads((fixtures / "pages.json").read_text("utf-8"))
     data["legal"] = json.loads((fixtures / "legal.json").read_text("utf-8"))
     result = import_pages(data, assets_dir=assets)
-    assert result.created[-2:] == ["privacy", "terms"]
+    assert {"privacy", "terms"} <= set(result.created)
     # Chạy lại không ghi đè nội dung admin đã sửa
-    assert import_pages(data, assets_dir=assets).skipped[-2:] == ["privacy", "terms"]
+    assert {"privacy", "terms"} <= set(import_pages(data, assets_dir=assets).skipped)
 
     page = PrivacyPage.objects.get(locale=Locale.get_default())
     page.updated_on = date(2026, 11, 7)

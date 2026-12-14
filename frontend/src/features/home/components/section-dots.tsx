@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import type { sectionAnchors } from "../data";
+import type { sectionAnchors } from "../data/structure";
 
 export type SectionAnchor = (typeof sectionAnchors)[number];
 

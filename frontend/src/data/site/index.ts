@@ -5,7 +5,7 @@ import { defaultLanguages } from "@/config/languages";
 import { navHref, type NavKey } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { cmsEnabled } from "@/lib/cms/client";
-import { fetchSite } from "@/lib/cms/site";
+import { fetchSite } from "@/data/site/cms";
 import { getTaxonomy } from "@/data/catalog/taxonomy-source";
 import { cmsSubmenus, mockSubmenus } from "./submenus";
 import type { Site } from "./types";

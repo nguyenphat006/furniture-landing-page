@@ -1,7 +1,8 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Container, Section } from "@/components/shared/section";
-import { countryOptions } from "../countries";
-import type { Purpose } from "../inquiry";
+import { countryOptions } from "../data/countries";
+import type { VisitContent } from "@/data/pages/types";
+import type { Purpose } from "../lib/inquiry";
 import { ContactForm } from "./contact-form";
 import { ContactInfo } from "./contact-info";
 
@@ -17,9 +18,12 @@ import { ContactInfo } from "./contact-info";
 export function ContactSection({
   defaultPurpose,
   defaultModel,
+  visit,
 }: {
   defaultPurpose: Purpose;
   defaultModel?: string;
+  /** Chữ ô thăm nhà máy từ CMS */
+  visit?: VisitContent | null;
 }) {
   const t = useTranslations("ContactPage.form");
   const locale = useLocale();
@@ -39,7 +43,7 @@ export function ContactSection({
             />
           </div>
           <div className="xl:sticky xl:top-[calc(80px+1.5rem)] xl:order-1 xl:col-span-5">
-            <ContactInfo />
+            <ContactInfo visit={visit} />
           </div>
         </div>
       </Container>

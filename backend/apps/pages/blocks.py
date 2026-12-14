@@ -80,7 +80,7 @@ class CtaBlock(blocks.StructBlock):
         label = _("Kêu gọi liên hệ (CTA)")
 
 
-# Nước vẽ được trên bản đồ xuất khẩu: sinh cùng frontend/src/features/home/world-dots.ts
+# Nước vẽ được trên bản đồ xuất khẩu: sinh cùng frontend/src/features/home/data/world-dots.ts
 # (toạ độ chấm nước, kích thước bản đồ), dùng cho danh sách chọn và bộ chọn vị trí trong admin.
 EXPORT_COUNTRIES_FILE = Path(__file__).parent / "static" / "pages" / "export-countries.json"
 
@@ -139,6 +139,18 @@ class MapPositionBlock(blocks.FieldBlock):
 LABEL_SIDES = [("C", _("Giữa điểm")), ("L", _("Bên trái điểm")), ("R", _("Bên phải điểm"))]
 
 
+class ExportSlideBlock(blocks.StructBlock):
+    """Một slide trong khung giới thiệu của cờ: ảnh + chữ đi theo ảnh đó."""
+
+    image = ImageChooserBlock(label=_("Ảnh"), help_text=_("Ảnh ngang 4:3."))
+    title = blocks.CharBlock(label=_("Tiêu đề"), max_length=80)
+    description = LineTextBlock(label=_("Mô tả ngắn"), required=False, default="")
+
+    class Meta:
+        icon = "image"
+        label = _("Slide")
+
+
 class ExportMarketBlock(blocks.StructBlock):
     country = blocks.ChoiceBlock(choices=export_country_choices, label=_("Nước"))
     position = MapPositionBlock(
@@ -150,6 +162,15 @@ class ExportMarketBlock(blocks.StructBlock):
     )
     side = blocks.ChoiceBlock(
         choices=LABEL_SIDES, default="C", label=_("Cờ nằm ở"), help_text=_("So với điểm vừa bấm.")
+    )
+    # (12/11) Khung giới thiệu khi rê chuột / bấm vào cờ: dự án hay sản phẩm đã xuất sang nước này.
+    # Mỗi slide một ảnh kèm tiêu đề + mô tả riêng; trống thì cờ chỉ hiện tên nước như trước.
+    slides = blocks.ListBlock(
+        ExportSlideBlock(),
+        min_num=0,
+        default=[],
+        label=_("Giới thiệu khi rê vào cờ"),
+        help_text=_("Dự án / sản phẩm đã xuất sang nước này. Nhiều slide thì tự chạy."),
     )
 
     class Meta:
@@ -258,6 +279,300 @@ class CodedSectionBlock(blocks.StructBlock):
         help_text = _("Nội dung lấy từ Sản phẩm hoặc Tin tức; ở đây chỉ chọn vị trí trên trang.")
 
 
+# --- Block của các trang con (2026-11-11): Về chúng tôi, Liên hệ, Sản phẩm, Vật liệu, Tin tức ---
+
+# Trang đích của nút trong block (đường dẫn cố định của web, admin chỉ chọn)
+LINK_TARGETS = [
+    ("", _("Không có nút")),
+    ("products", _("Sản phẩm")),
+    ("materials", _("Vật liệu")),
+    ("capabilities", _("Năng lực")),
+    ("about", _("Về chúng tôi")),
+    ("news", _("Tin tức")),
+    ("contact", _("Liên hệ")),
+]
+
+IMAGE_SIDES = [("left", _("Ảnh bên trái")), ("right", _("Ảnh bên phải"))]
+
+
+def _paragraphs(label: Any = None) -> blocks.ListBlock:
+    return blocks.ListBlock(
+        LineTextBlock(), min_num=1, label=label or _("Đoạn văn"), help_text=_("Mỗi ô một đoạn.")
+    )
+
+
+class BannerBlock(blocks.StructBlock):
+    image = ImageChooserBlock(
+        label=_("Ảnh"), help_text=_("Ảnh ngang lớn, nên từ 2000px chiều rộng.")
+    )
+
+    class Meta:
+        icon = "image"
+        label = _("Ảnh lớn hết khung")
+
+
+class FactBlock(blocks.StructBlock):
+    label = blocks.CharBlock(label=_("Nhãn"), max_length=60)
+    value = blocks.CharBlock(
+        label=_("Giá trị"),
+        max_length=40,
+        help_text=_("Ví dụ: 2010, 28.000 m². Số sẽ chạy đếm lên."),
+    )
+
+    class Meta:
+        icon = "list-ul"
+        label = _("Dòng tóm tắt")
+
+
+class StoryBlock(blocks.StructBlock):
+    kicker = blocks.CharBlock(label=_("Dòng nhỏ phía trên"))
+    title = blocks.CharBlock(label=_("Tiêu đề"))
+    lead = LineTextBlock(label=_("Đoạn dẫn"), help_text=_("Chữ đậm, lớn hơn các đoạn sau."))
+    paragraphs = _paragraphs()
+    facts = blocks.ListBlock(
+        FactBlock(), max_num=8, label=_("Bảng tóm tắt"), help_text=_("Cột phải, dính khi cuộn.")
+    )
+
+    class Meta:
+        icon = "doc-full"
+        label = _("Câu chuyện + bảng tóm tắt")
+
+
+class HistoryItemBlock(blocks.StructBlock):
+    year = blocks.CharBlock(label=_("Năm"), max_length=12)
+    title = blocks.CharBlock(label=_("Tiêu đề"))
+    desc = LineTextBlock(label=_("Mô tả"))
+    image = ImageChooserBlock(
+        required=False,
+        label=_("Ảnh"),
+        help_text=_("Tuỳ chọn. Ảnh xưởng hoặc tư liệu của mốc, hiện cạnh nội dung trên máy tính."),
+    )
+
+    class Meta:
+        icon = "date"
+        label = _("Mốc")
+
+
+class HistoryBlock(blocks.StructBlock):
+    kicker = blocks.CharBlock(label=_("Dòng nhỏ phía trên"))
+    title = blocks.CharBlock(label=_("Tiêu đề"))
+    items = blocks.ListBlock(HistoryItemBlock(), min_num=1, label=_("Các mốc"))
+
+    class Meta:
+        icon = "time"
+        label = _("Lịch sử (timeline theo năm)")
+
+
+class FeatureBlock(blocks.StructBlock):
+    kicker = blocks.CharBlock(label=_("Dòng nhỏ phía trên"))
+    title = blocks.CharBlock(label=_("Tiêu đề"))
+    paragraphs = _paragraphs()
+    image = ImageChooserBlock(label=_("Ảnh"), required=False)
+    image_side = blocks.ChoiceBlock(choices=IMAGE_SIDES, default="left", label=_("Vị trí ảnh"))
+    button_target = blocks.ChoiceBlock(choices=LINK_TARGETS, required=False, label=_("Nút dẫn tới"))
+    button_label = blocks.CharBlock(label=_("Chữ trên nút"), required=False)
+
+    class Meta:
+        icon = "image"
+        label = _("Ảnh + chữ")
+
+
+# ------------------------------------------------------------------ trang Năng lực (2026-11-11)
+class CapacityItemBlock(blocks.StructBlock):
+    value = blocks.CharBlock(
+        label=_("Giá trị"),
+        max_length=40,
+        help_text=_("Ví dụ: 28.000 m², 100+. Số sẽ chạy đếm lên."),
+    )
+    since_year = blocks.IntegerBlock(
+        label=_("Đếm số năm từ"),
+        required=False,
+        min_value=1900,
+        max_value=2100,
+        help_text=_(
+            "Điền năm thành lập thì số năm tự tăng hằng năm; "
+            "ô Giá trị khi đó là phần sau số, ví dụ +."
+        ),
+    )
+    label = blocks.CharBlock(label=_("Nhãn"), max_length=60)
+    desc = LineTextBlock(label=_("Mô tả"), required=False)
+
+    class Meta:
+        icon = "order"
+        label = _("Con số")
+
+
+class CapacityBlock(blocks.StructBlock):
+    items = blocks.ListBlock(CapacityItemBlock(), min_num=1, max_num=8, label=_("Con số"))
+
+    class Meta:
+        icon = "order"
+        label = _("Dải con số (nền xanh)")
+
+
+class WorkshopBlock(blocks.StructBlock):
+    receives = blocks.CharBlock(
+        label=_("Nhận từ"), required=False, help_text=_("Xưởng / nguồn giao vật tư vào.")
+    )
+    name = blocks.CharBlock(label=_("Tên xưởng"))
+    summary = LineTextBlock(label=_("Tóm tắt"))
+    ops = blocks.ListBlock(
+        blocks.CharBlock(),
+        min_num=1,
+        label=_("Công đoạn bên trong"),
+        help_text=_("Mỗi ô một bước."),
+    )
+    images = blocks.ListBlock(
+        ImageChooserBlock(),
+        max_num=6,
+        label=_("Ảnh"),
+        help_text=_("Ảnh ngang 4:3. Từ 2 ảnh thì tự chuyển."),
+    )
+    handover_to = blocks.CharBlock(label=_("Bàn giao cho"), required=False)
+    handover_state = LineTextBlock(label=_("Tình trạng khi bàn giao"), required=False)
+
+    class Meta:
+        icon = "cogs"
+        label = _("Xưởng")
+
+
+class WorkshopsBlock(blocks.StructBlock):
+    kicker = blocks.CharBlock(label=_("Dòng nhỏ phía trên"))
+    title = blocks.CharBlock(label=_("Tiêu đề"))
+    items = blocks.ListBlock(WorkshopBlock(), min_num=1, label=_("Các xưởng"))
+
+    class Meta:
+        icon = "cogs"
+        label = _("Các xưởng (timeline cuộn)")
+
+
+class StageBlock(blocks.StructBlock):
+    name = blocks.CharBlock(label=_("Tên bước"))
+    desc = LineTextBlock(label=_("Mô tả"), required=False)
+
+    class Meta:
+        icon = "list-ol"
+        label = _("Bước")
+
+
+class SurfaceBlock(blocks.StructBlock):
+    kicker = blocks.CharBlock(label=_("Dòng nhỏ phía trên"))
+    title = blocks.CharBlock(label=_("Tiêu đề"))
+    stages = blocks.ListBlock(StageBlock(), min_num=1, label=_("Các bước"))
+    result = LineTextBlock(label=_("Câu kết"), required=False)
+    image = ImageChooserBlock(label=_("Ảnh"), required=False, help_text=_("Ảnh dọc 4:5."))
+    image_caption = blocks.CharBlock(label=_("Chú thích ảnh"), required=False)
+
+    class Meta:
+        icon = "list-ol"
+        label = _("Các bước + ảnh dọc")
+
+
+class QualityCheckBlock(blocks.StructBlock):
+    name = blocks.CharBlock(label=_("Tên"))
+    desc = LineTextBlock(label=_("Mô tả"))
+    image = ImageChooserBlock(label=_("Ảnh"), required=False, help_text=_("Ảnh ngang 4:3."))
+
+    class Meta:
+        icon = "tick-inverse"
+        label = _("Khâu kiểm tra")
+
+
+class QualityBlock(blocks.StructBlock):
+    kicker = blocks.CharBlock(label=_("Dòng nhỏ phía trên"))
+    title = blocks.CharBlock(label=_("Tiêu đề"))
+    chips = blocks.ListBlock(
+        blocks.CharBlock(),
+        max_num=4,
+        label=_("Cam kết"),
+        help_text=_("Dòng có dấu tích dưới tiêu đề."),
+    )
+    items = blocks.ListBlock(QualityCheckBlock(), min_num=1, label=_("Các khâu"))
+
+    class Meta:
+        icon = "tick-inverse"
+        label = _("Kiểm soát chất lượng")
+
+
+class CertificationsBlock(blocks.StructBlock):
+    """Danh sách chứng nhận nằm ở web (logo, file PDF); ở đây chỉ chữ đầu section."""
+
+    kicker = blocks.CharBlock(label=_("Dòng nhỏ phía trên"))
+    title = blocks.CharBlock(label=_("Tiêu đề"))
+
+    class Meta:
+        icon = "pick"
+        label = _("Chứng nhận")
+
+
+OWNERS = [("you", _("Khách hàng")), ("bfc", _("BFC"))]
+
+
+class OemStepBlock(blocks.StructBlock):
+    name = blocks.CharBlock(label=_("Tên bước"))
+    desc = LineTextBlock(label=_("Mô tả"))
+    owner = blocks.ChoiceBlock(choices=OWNERS, default="bfc", label=_("Ai thực hiện"))
+
+    class Meta:
+        icon = "list-ol"
+        label = _("Bước")
+
+
+class OemPhaseBlock(blocks.StructBlock):
+    name = blocks.CharBlock(label=_("Tên giai đoạn"))
+    image = ImageChooserBlock(label=_("Ảnh"), required=False, help_text=_("Ảnh ngang 3:2."))
+    steps = blocks.ListBlock(OemStepBlock(), min_num=1, label=_("Các bước"))
+
+    class Meta:
+        icon = "folder-open-inverse"
+        label = _("Giai đoạn")
+
+
+class OemBlock(blocks.StructBlock):
+    kicker = blocks.CharBlock(label=_("Dòng nhỏ phía trên"))
+    title = blocks.CharBlock(label=_("Tiêu đề"))
+    button_label = blocks.CharBlock(
+        label=_("Chữ trên nút (dẫn tới form làm mẫu)"), required=False, help_text=BUTTON_HELP
+    )
+    phases = blocks.ListBlock(OemPhaseBlock(), min_num=1, label=_("Giai đoạn"))
+
+    class Meta:
+        icon = "folder-open-inverse"
+        label = _("Quy trình OEM (nền xanh)")
+
+
+def page_blocks_with(*extra: tuple[str, blocks.Block]) -> list[tuple[str, blocks.Block]]:
+    """Block riêng của trang + block dùng chung (CTA, FAQ...) + chèn Section dùng chung."""
+    return [*extra, *section_blocks(), ("shared", _shared_block())]
+
+
+def about_blocks() -> list[tuple[str, blocks.Block]]:
+    return page_blocks_with(
+        ("banner", BannerBlock()),
+        ("story", StoryBlock()),
+        ("history", HistoryBlock()),
+        ("feature", FeatureBlock()),
+    )
+
+
+def capabilities_blocks() -> list[tuple[str, blocks.Block]]:
+    return page_blocks_with(
+        ("capacity", CapacityBlock()),
+        ("workshops", WorkshopsBlock()),
+        ("surface", SurfaceBlock()),
+        ("quality", QualityBlock()),
+        ("certifications", CertificationsBlock()),
+        ("oem", OemBlock()),
+        ("banner", BannerBlock()),
+        ("feature", FeatureBlock()),
+    )
+
+
+def subpage_blocks() -> list[tuple[str, blocks.Block]]:
+    """Trang Sản phẩm / Vật liệu / Tin tức / Liên hệ: section thêm dưới nội dung chính."""
+    return page_blocks_with(("banner", BannerBlock()), ("feature", FeatureBlock()))
+
+
 def section_blocks() -> list[tuple[str, blocks.Block]]:
     """Block dùng được cả trong trang lẫn trong Section dùng chung."""
     return [
@@ -270,17 +585,14 @@ def section_blocks() -> list[tuple[str, blocks.Block]]:
     ]
 
 
+def _shared_block() -> SnippetChooserBlock:
+    return SnippetChooserBlock(
+        "pages.SharedSection",
+        icon="link",
+        label=_("Section dùng chung"),
+        help_text=_("Sửa ở Nội dung → Section dùng chung: mọi trang đang chèn đều đổi."),
+    )
+
+
 def page_blocks() -> list[tuple[str, blocks.Block]]:
-    return [
-        ("hero", HeroBlock()),
-        *section_blocks(),
-        (
-            "shared",
-            SnippetChooserBlock(
-                "pages.SharedSection",
-                icon="link",
-                label=_("Section dùng chung"),
-                help_text=_("Sửa ở Nội dung → Section dùng chung: mọi trang đang chèn đều đổi."),
-            ),
-        ),
-    ]
+    return [("hero", HeroBlock()), *section_blocks(), ("shared", _shared_block())]

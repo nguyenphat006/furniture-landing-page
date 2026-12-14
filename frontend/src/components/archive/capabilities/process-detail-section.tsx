@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { processStepDefs } from "@/features/capabilities/data";
+import { processStepDefs } from "@/features/capabilities/data/structure";
 
 export function ProcessDetailSection() {
   const t = useTranslations("CapabilitiesPage.process");

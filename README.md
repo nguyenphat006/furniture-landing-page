@@ -32,7 +32,7 @@ Quản trị ──► Nginx ─────────────────
 - Xuất bản trong admin thì CMS gọi webhook ký HMAC, web làm mới đúng trang liên quan; sửa nội dung không cần
   deploy.
 - Kiểu dữ liệu API: backend sinh `backend/openapi.yaml` (`poe schema`), frontend sinh
-  `frontend/src/lib/cms/schema.d.ts` (`npm run cms:types`). CI báo lỗi khi hai bên lệch nhau.
+  `frontend/src/types/cms-schema.d.ts` (`npm run cms:types`). CI báo lỗi khi hai bên lệch nhau.
 
 ## Chạy trên máy dev
 

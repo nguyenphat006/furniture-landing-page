@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 const SLIDE_MS = 6500;
 
-/** Nội dung (ảnh, tiêu đề, mô tả, chữ nút) do CMS hoặc mock truyền vào (data/pages/home.ts) */
+/** Nội dung (ảnh, tiêu đề, mô tả, chữ nút) do CMS hoặc mock truyền vào (features/home/data/page.ts) */
 export function HeroSection({
   content,
   nextId,
@@ -106,7 +106,13 @@ export function HeroSection({
           {/* Ngắt dòng cố định sau dấu phẩy ở sm+, mobile tự xuống dòng */}
           {titleLines.map((line, i) => (
             <Fragment key={i}>
-              {i > 0 ? <br className="max-sm:hidden" /> : null}
+              {/* Khoảng trắng để mobile (ẩn <br>) không dính "đan,làm" */}
+              {i > 0 ? (
+                <>
+                  {" "}
+                  <br className="max-sm:hidden" />
+                </>
+              ) : null}
               {line}
             </Fragment>
           ))}

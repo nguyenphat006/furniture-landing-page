@@ -91,9 +91,15 @@
       "viewAllMaterials": "Explore materials",
       "toggleSubmenu": "Open {label} submenu",
       "productsByCategory": "By product family",
-      "materialsIntro": "Frame, top and weave materials BFC works in house."
+      "materialsIntro": "Frame, top and weave materials BFC works in house.",
+      "about": {
+        "story": "Our story",
+        "sustainability": "Sourcing & sustainability",
+        "markets": "Export markets"
+      }
     },
-    "search": "Search"
+    "search": "Search",
+    "pending": "Awaiting BFC input"
   },
   "Footer": {
     "blurb": "Outdoor furniture manufacturer since 2010.",
@@ -384,7 +390,9 @@
         "JPN": "Japan",
         "KOR": "South Korea",
         "AUS": "Australia"
-      }
+      },
+      "close": "Close",
+      "slide": "Image"
     },
     "news": {
       "kicker": "News",
@@ -1247,7 +1255,10 @@
       "pcsPerBoxValue": "{n} pcs / carton",
       "carton": "Carton dimensions",
       "loading": "Quantity / container",
-      "loadingValue": "{n} pcs",
+      "loadingValue": {
+        "pcs": "{n} pcs",
+        "sets": "{n} sets"
+      },
       "packingBySet": "The set ships in several cartons; packing is listed per piece under Set components.",
       "packingNote": "Packing and container loading are confirmed again with the quote."
     },
@@ -1332,6 +1343,7 @@
     },
     "readMore": "Read more",
     "count": "{count, plural, one {# article} other {# articles}}",
+    "listHeading": "Article list",
     "empty": "No articles yet.",
     "pagination": "Pagination",
     "prev": "Previous page",
@@ -1351,6 +1363,141 @@
       "video": "Video",
       "download": "Download",
       "table": "Table"
+    }
+  },
+  "SustainabilityPage": {
+    "metaTitle": "Sourcing & sustainability | BINH BFC",
+    "metaDescription": "FSC certified plantation teak from Costa Rica and Brazil, made entirely at the BFC factory in Dong Nai, Vietnam.",
+    "title": "Sourcing & sustainability",
+    "lede": "FSC certified plantation teak from Costa Rica and Brazil, made entirely at the BFC factory in Dong Nai. Here is where our materials come from and the documents our customers receive.",
+    "teak": {
+      "kicker": "Teak",
+      "title": "Plantation grown, certified",
+      "body": [
+        "The teak BFC uses is FSC certified plantation timber imported from Costa Rica and Brazil.",
+        "Its natural oils let teak stand up to sun, rain and humidity outdoors, so every piece lasts for years and rarely needs replacing."
+      ]
+    },
+    "chain": {
+      "kicker": "Supply chain",
+      "title": "From plantation to container",
+      "steps": [
+        {
+          "name": "Plantation",
+          "desc": "Teak from FSC certified plantations in Costa Rica and Brazil."
+        },
+        {
+          "name": "Incoming inspection",
+          "desc": "Timber is checked on arrival at the factory, before it enters any workshop."
+        },
+        {
+          "name": "Made in our workshops",
+          "desc": "Grain selection, kiln drying to 8-12% moisture and CNC shaping in the BFC woodworking shop."
+        },
+        {
+          "name": "Container loading",
+          "desc": "Final inspection, packing and loading at the factory's own container yard."
+        }
+      ],
+      "pending": "FSC chain of custody (CoC) code, issuing body, validity and product scope."
+    },
+    "certs": {
+      "kicker": "Certifications",
+      "title": "Independently verified"
+    },
+    "documents": {
+      "kicker": "Order documents",
+      "title": "Documents that come with your order",
+      "lede": "Importers in many markets must show their timber is legally sourced. These are the documents you can request when you order.",
+      "items": [
+        "A copy of our valid FSC certificate",
+        "Timber origin information for your market's due diligence",
+        "Third-party inspection on request"
+      ],
+      "pending": "The documents BFC can provide for each order and how long they take to prepare."
+    },
+    "factory": {
+      "kicker": "At the factory",
+      "title": "Responsible production",
+      "pending": "What the factory actually does: reusing wood offcuts, paint dust treatment, workplace safety, regular health checks, worker training. Only publish what figures or photos can back up."
+    }
+  },
+  "MarketsPage": {
+    "metaTitle": "Export markets | BINH BFC",
+    "metaDescription": "BFC outdoor furniture ships to more than 20 countries. Regulations and shipping for each market.",
+    "title": "Export markets",
+    "lede": "BFC outdoor furniture is sold in more than 20 countries. Every market has its own rules and buying habits, and this is what we prepare for each one.",
+    "list": {
+      "kicker": "By market",
+      "title": "Every market has its own requirements",
+      "rulesLabel": "Regulations buyers ask about",
+      "note": "A summary for reference, not legal advice.",
+      "pending": "BFC's experience in this market: years shipping, customer types, best selling products.",
+      "items": {
+        "usa": {
+          "name": "United States",
+          "rules": [
+            {
+              "name": "Lacey Act",
+              "desc": "Bans trade in illegally harvested timber. Importers declare the species and country of harvest."
+            },
+            {
+              "name": "California Prop 65",
+              "desc": "Products sold in California need a warning if they contain chemicals on the state's list."
+            }
+          ]
+        },
+        "eu": {
+          "name": "European Union",
+          "rules": [
+            {
+              "name": "EUDR",
+              "desc": "The deforestation regulation: wood furniture entering the EU needs due diligence information, including where the timber was harvested."
+            },
+            {
+              "name": "REACH",
+              "desc": "Limits chemicals in products, including paints and fabrics."
+            }
+          ]
+        },
+        "uk": {
+          "name": "United Kingdom",
+          "rules": [
+            {
+              "name": "UK Timber Regulation",
+              "desc": "Bans placing illegally harvested timber on the UK market. Importers must carry out due diligence."
+            }
+          ]
+        },
+        "japan": {
+          "name": "Japan",
+          "rules": [
+            {
+              "name": "Clean Wood Act",
+              "desc": "The legal timber act: importers verify that the wood was legally harvested."
+            }
+          ]
+        },
+        "australia": {
+          "name": "Australia",
+          "rules": [
+            {
+              "name": "Illegal Logging Prohibition Act",
+              "desc": "Bans importing illegally logged timber. Importers carry out due diligence before import."
+            }
+          ]
+        }
+      }
+    },
+    "shipping": {
+      "kicker": "Shipping",
+      "title": "Straight from our own container yard",
+      "points": [
+        "Final inspection against the order specification before packing",
+        "Cartons made on site, with scratch protection",
+        "Containers loaded at the yard inside the factory grounds"
+      ],
+      "pending": "Port of loading, delivery terms (FOB, CIF...) and estimated transit times to each market."
     }
   }
 }

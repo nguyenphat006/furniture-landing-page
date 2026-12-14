@@ -32,6 +32,7 @@ COPY --chown=app:app . .
 # collectstatic cần settings prod nạp được: dùng giá trị giả CHỈ trong bước build, không lưu vào image
 RUN DJANGO_SECRET_KEY=build-only-collectstatic-key-not-used-at-runtime-xxxxxxxxxxxx \
     DJANGO_ALLOWED_HOSTS=localhost \
+    CLAMAV_URL=tcp://clamav:3310 \
     DATABASE_URL=sqlite:////tmp/build.sqlite3 \
     python manage.py collectstatic --noinput \
     && mkdir -p /app/media /app/private \

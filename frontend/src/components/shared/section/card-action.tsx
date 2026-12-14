@@ -11,9 +11,12 @@ import { cn } from "@/lib/utils";
 export function CardAction({
   label,
   className,
+  labelClassName,
 }: {
   label: string;
   className?: string;
+  /** Ẩn chữ (vd "max-xl:sr-only") khi thẻ hẹp, chỉ còn mũi tên; chữ vẫn đọc được bằng trình đọc màn hình */
+  labelClassName?: string;
 }) {
   return (
     <span
@@ -24,7 +27,7 @@ export function CardAction({
         className,
       )}
     >
-      {label}
+      <span className={labelClassName}>{label}</span>
       <ArrowRight
         aria-hidden="true"
         strokeWidth={2.75}

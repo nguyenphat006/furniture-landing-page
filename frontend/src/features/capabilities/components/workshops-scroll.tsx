@@ -11,7 +11,7 @@ import {
   SectionHeading,
 } from "@/components/shared/section";
 import { cn } from "@/lib/utils";
-import { workshopDefs } from "../data";
+import type { WorkshopsContent } from "@/data/pages/types";
 import { WorkshopGallery } from "./workshop-gallery";
 
 /*
@@ -23,11 +23,13 @@ import { WorkshopGallery } from "./workshop-gallery";
  *   gallery ảnh 4:3 (từ 2 ảnh thì tự chuyển, WorkshopGallery) → dải "Bàn giao cho" (đúng tiêu đề section: mỗi xưởng giao gì cho xưởng sau).
  * - Vàng chỉ còn ở timeline và số đã cuộn tới để làm điểm nhấn; còn lại forest / mực.
  * - Nền stone; ảnh và dải bàn giao nền trắng. Anchor #ws-1 … #ws-6 giữ nguyên.
+ * (2026-11-11) Chữ, công đoạn, ảnh từng xưởng từ CMS (Trang → Năng lực, khối Các xưởng). Ô trống
+ * (Nhận từ, Bàn giao) thì ẩn dòng đó.
  */
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-export function WorkshopsScroll() {
+export function WorkshopsScroll({ content }: { content: WorkshopsContent }) {
   const t = useTranslations("CapabilitiesPage.workshops");
   const trackRef = useRef<HTMLOListElement>(null);
   const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
@@ -66,8 +68,8 @@ export function WorkshopsScroll() {
     <Section id="workshops" tone="stone">
       <Container>
         <SectionHeading
-          eyebrow={t("kicker")}
-          title={t("title")}
+          eyebrow={content.kicker}
+          title={content.title}
           className="lg:mb-20"
         />
 
@@ -83,13 +85,12 @@ export function WorkshopsScroll() {
             style={{ height: `${progress * 100}%` }}
           />
 
-          {workshopDefs.map((w, i) => {
+          {content.items.map((w, i) => {
             const on = reached > i;
-            const ops = t.raw(`items.${w.key}.ops`) as string[];
-            const name = t(`items.${w.key}.name`);
+            const name = w.name;
             return (
               <li
-                key={w.key}
+                key={`${w.name}-${i}`}
                 id={`ws-${i + 1}`}
                 ref={(el) => {
                   stepRefs.current[i] = el;
@@ -108,28 +109,29 @@ export function WorkshopsScroll() {
                           : "bg-surface-stone ring-ink/10",
                       )}
                     />
+                    {/* Số trang trí, cố ý mờ khi chưa tới xưởng: vẽ bằng ::before (data-num) để công cụ đo
+                        tương phản không tính là chữ thiếu tương phản (Lighthouse a11y 97, 14/11/2026) */}
                     <span
                       aria-hidden="true"
+                      data-num={pad(i + 1)}
                       className={cn(
-                        "block text-[clamp(3rem,6vw,5.5rem)] leading-[0.85] font-bold tracking-[-0.04em] tabular-nums transition-colors duration-(--duration-slow)",
+                        "block text-[clamp(3rem,6vw,5.5rem)] leading-[0.85] font-bold tracking-[-0.04em] tabular-nums transition-colors duration-(--duration-slow) before:content-[attr(data-num)]",
                         on ? "text-gold" : "text-ink/15",
                       )}
-                    >
-                      {pad(i + 1)}
-                    </span>
+                    />
                   </div>
                 </div>
 
                 {/* Phải: nội dung */}
                 <div className="min-w-0 lg:col-span-10 xl:col-span-9">
-                  {w.hasReceives ? (
+                  {w.receives ? (
                     <p className={cn(EYEBROW, "text-ink mb-4")}>
                       <span>
                         {t("receivesLabel")}
                         <span aria-hidden="true" className="mx-2">
                           ·
                         </span>
-                        {t(`items.${w.key}.receives`)}
+                        {w.receives}
                       </span>
                     </p>
                   ) : null}
@@ -141,7 +143,7 @@ export function WorkshopsScroll() {
 
                   <div className="border-line mt-5 border-b pb-8">
                     <p className="text-ink-soft text-lede max-w-[62ch] lg:text-lg lg:leading-relaxed">
-                      {t(`items.${w.key}.summary`)}
+                      {w.summary}
                     </p>
                   </div>
 
@@ -152,7 +154,7 @@ export function WorkshopsScroll() {
                         {t("insideLabel")}
                       </p>
                       <ol {...reveal("stagger")}>
-                        {ops.map((op, j) => (
+                        {w.ops.map((op, j) => (
                           <li
                             key={op}
                             className="group/op border-line hover:border-forest flex items-baseline gap-5 border-b py-4 transition-colors duration-(--duration-base)"
@@ -168,31 +170,35 @@ export function WorkshopsScroll() {
                       </ol>
                     </div>
 
-                    <WorkshopGallery images={w.imgs} name={name} />
+                    {w.images.length ? (
+                      <WorkshopGallery images={w.images} name={name} />
+                    ) : null}
                   </div>
 
                   {/* Bàn giao cho xưởng sau */}
-                  <div className="border-forest mt-8 flex flex-col gap-x-6 gap-y-2 rounded-[2px] border-l-2 bg-white px-6 py-5 sm:flex-row sm:items-center">
-                    <p className="text-forest flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold">
-                      <span className="basis-full text-xs tracking-[.16em] uppercase sm:basis-auto">
-                        {t("handsOverLabel")}
-                      </span>
-                      <span className="inline-flex items-start gap-2">
-                        <ArrowRight
-                          className="mt-0.5 size-4 shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>{t(`items.${w.key}.handoverTo`)}</span>
-                      </span>
-                    </p>
-                    <span
-                      aria-hidden="true"
-                      className="bg-line hidden h-5 w-px sm:block"
-                    />
-                    <p className="text-ink-soft text-[15px] leading-snug">
-                      {t(`items.${w.key}.handoverState`)}
-                    </p>
-                  </div>
+                  {w.handoverTo || w.handoverState ? (
+                    <div className="border-forest mt-8 flex flex-col gap-x-6 gap-y-2 rounded-[2px] border-l-2 bg-white px-6 py-5 sm:flex-row sm:items-center">
+                      <p className="text-forest flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold">
+                        <span className="basis-full text-xs tracking-[.16em] uppercase sm:basis-auto">
+                          {t("handsOverLabel")}
+                        </span>
+                        <span className="inline-flex items-start gap-2">
+                          <ArrowRight
+                            className="mt-0.5 size-4 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>{w.handoverTo}</span>
+                        </span>
+                      </p>
+                      <span
+                        aria-hidden="true"
+                        className="bg-line hidden h-5 w-px sm:block"
+                      />
+                      <p className="text-ink-soft text-[15px] leading-snug">
+                        {w.handoverState}
+                      </p>
+                    </div>
+                  ) : null}
                 </div>
               </li>
             );

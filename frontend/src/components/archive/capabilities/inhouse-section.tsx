@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { boughtInItems } from "@/features/capabilities/data";
+import { boughtInItems } from "@/features/capabilities/data/structure";
 
 export function InhouseSection() {
   const t = useTranslations("CapabilitiesPage.inhouse");

@@ -3,7 +3,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { cache } from "react";
 import { cookies, draftMode } from "next/headers";
 import { cmsEnabled, cmsGetSigned, cmsSharedSecret } from "./client";
-import type { components } from "./schema";
+import type { components } from "@/types/cms-schema";
 
 /*
  * Xem trước bản nháp (docs/adr/0014 bên backend). Admin bấm Xem trước → CMS lưu bản đang sửa,

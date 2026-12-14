@@ -4,7 +4,7 @@ import { pageLinks, withSeo } from "@/lib/seo";
 import { getMaterials } from "@/data/catalog/materials";
 import { getTaxonomy } from "@/data/catalog/taxonomy-source";
 import { getLatestNews } from "@/data/news";
-import { getHomePage } from "@/data/pages/home";
+import { getHomePage } from "@/features/home/server";
 import { getSite } from "@/data/site";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -14,8 +14,8 @@ import { HomeBlocks, homeAnchors, SectionDots } from "@/features/home";
 
 /*
  * Trang chủ: thân trang là danh sách block do CMS quyết định (Trang → Trang chủ: thứ tự, chữ, ảnh,
- * bỏ section; CTA cuối trang là Section dùng chung), xem data/pages/home.ts. Chưa có CMS thì dùng
- * bố cục mặc định ở features/home/page-content.ts với chữ trong messages.
+ * bỏ section; CTA cuối trang là Section dùng chung), xem features/home/data/page.ts. Chưa có CMS thì dùng
+ * bố cục mặc định ở features/home/data/defaults.ts với chữ trong messages.
  * Các section đã ẩn trước đây (dải số liệu, Dự án, Về chúng tôi, Năng lực...) vẫn ở archive.
  */
 

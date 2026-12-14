@@ -64,6 +64,11 @@ def _plain(html: str) -> str:
     return " ".join(normalize_newlines(strip_tags(html or "")).split())
 
 
+def _body_text(obj: Any) -> str:
+    """Chữ thuần của các khối Đoạn văn trong mô tả sản phẩm (2026-11-11 mô tả theo khối)."""
+    return " ".join(_plain(str(b.value)) for b in obj.body if b.block_type == "paragraph").strip()
+
+
 def _prefix(language: str) -> str:
     return "" if language == settings.LANGUAGE_CODE else f"/{language}"
 
@@ -117,7 +122,7 @@ def _snippet_edit(obj: Any) -> str:
 def _page_rows(site_description: dict[str, str], site_has_image: bool) -> Iterable[SeoRow]:
     from wagtail.models import Locale
 
-    from apps.pages.models import HomePage
+    from apps.pages.models import HomePage, SubPage
     from apps.pages.rich_text import frontend_path
     from apps.pages.selectors import PAGE_MODELS
 
@@ -152,6 +157,10 @@ def _page_rows(site_description: dict[str, str], site_has_image: bool) -> Iterab
             if isinstance(page, HomePage):
                 auto_description = site_description.get(language, "")
                 missing = _("Thiếu mô tả: nhập ở tab Quảng bá hoặc SEO mặc định ở Cài đặt.")
+            elif isinstance(page, SubPage):
+                # Web lấy đoạn dẫn đầu trang làm mô tả khi chưa nhập SEO riêng
+                auto_description = page.lede
+                missing = _("Thiếu mô tả: nhập đoạn dẫn hoặc tab Quảng bá.")
             else:
                 first = next(iter(page.body), None)
                 auto_description = _plain(str(first.value["body"])) if first else ""
@@ -208,7 +217,7 @@ def _product_rows() -> Iterable[SeoRow]:
             if product is None:
                 # Như frontend: chưa dịch mà bản gốc có chữ cần dịch thì trang tiếng khác bị ẩn khỏi
                 # Google; chưa có chữ nào (tên, nhãn dùng chung) thì chấm luôn trên bản gốc
-                if _plain(source.description) or source.seo_title or source.seo_description:
+                if _body_text(source) or source.seo_title or source.seo_description:
                     row.error(_("Chưa có bản dịch đã xuất bản: trang đang ẩn khỏi Google."))
                     yield row
                     continue
@@ -218,7 +227,7 @@ def _product_rows() -> Iterable[SeoRow]:
                 seo_title=product.seo_title,
                 auto_title=f"{source.name} | {source.product_type.label(language)}",
                 seo_description=product.seo_description,
-                auto_description=_plain(product.description)[:DESCRIPTION_MAX],
+                auto_description=_body_text(product)[:DESCRIPTION_MAX],
                 missing_description=_(
                     "Thiếu mô tả: web dùng một câu chung giống mọi sản phẩm. "
                     "Nhập mô tả hoặc mô tả SEO."

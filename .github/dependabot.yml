@@ -1,0 +1,74 @@
+# Dependabot: tự mở PR nâng phiên bản thư viện, CHỈ cho frontend/ (npm) và backend/ (uv).
+# PR mở ra sẽ chạy CI sẵn có (frontend.yml / backend.yml) vì đổi file trong thư mục đó.
+#
+# - Mỗi thứ Hai, giờ Việt Nam. Tối đa 5 PR mỗi bên để không ngập.
+# - cooldown 14 ngày: chỉ đề xuất bản đã phát hành ít nhất 2 tuần (backend/docs/adr/0001).
+#   PR vá lỗ hổng bảo mật không bị chờ (Dependabot security updates bỏ qua cooldown).
+# - Nhóm "framework": Next/React hoặc Django/Wagtail nâng cùng một PR (bản minor + patch).
+#   Bản major luôn là PR riêng từng thư viện để xem kỹ breaking change.
+# - Thư viện còn lại gộp một PR cho minor + patch.
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+      timezone: Asia/Ho_Chi_Minh
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 5
+    # Luôn nâng số phiên bản ghi trong package.json (không chỉ sửa lockfile)
+    versioning-strategy: increase
+    commit-message:
+      prefix: "chore(frontend)"
+    groups:
+      framework:
+        patterns:
+          - next
+          - eslint-config-next
+          - react
+          - react-dom
+          - "@types/react"
+          - "@types/react-dom"
+          - next-intl
+          - tailwindcss
+          - "@tailwindcss/postcss"
+          - typescript
+        update-types: [minor, patch]
+      others:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      # Node chạy bản 20 (CI, Dockerfile): kiểu của Node giữ dòng 20
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: uv
+    directory: /backend
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+      timezone: Asia/Ho_Chi_Minh
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(backend)"
+    groups:
+      framework:
+        patterns:
+          - django
+          - wagtail
+          - wagtail-localize
+          - djangorestframework
+          - drf-spectacular
+          - django-stubs
+          - djangorestframework-stubs
+        update-types: [minor, patch]
+      others:
+        patterns: ["*"]
+        update-types: [minor, patch]

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { ArrowLink } from "@/components/shared/arrow-link";
 import { ImagePlaceholder } from "@/components/shared/image-placeholder";
 import { cn } from "@/lib/utils";
-import { workshops } from "@/features/home/data";
+import { workshops } from "@/features/home/data/structure";
 
 const creamTone = { base: "#f2eddf", stripeA: "#ece5d3", stripeB: "#f6f1e4" };
 

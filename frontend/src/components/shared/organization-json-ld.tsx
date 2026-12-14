@@ -1,4 +1,5 @@
 import type { Site } from "@/data/site/types";
+import { compact, JsonLd, type Json } from "@/lib/json-ld";
 import { localePath, siteUrl } from "@/lib/seo";
 
 /*
@@ -7,21 +8,6 @@ import { localePath, siteUrl } from "@/lib/seo";
  * Google hiện đúng tên, logo, liên hệ của BFC. Trường trống thì bỏ, không tự đặt giá trị.
  * Kiểm tra: https://search.google.com/test/rich-results
  */
-
-type Json = Record<string, unknown>;
-
-/** Bỏ trường rỗng (chuỗi trống, mảng trống, undefined) */
-function compact(obj: Json): Json {
-  return Object.fromEntries(
-    Object.entries(obj).filter(
-      ([, v]) =>
-        v !== undefined &&
-        v !== null &&
-        v !== "" &&
-        !(Array.isArray(v) && v.length === 0),
-    ),
-  );
-}
 
 export function organizationJsonLd(site: Site, locale: string): Json {
   const base = siteUrl();
@@ -68,16 +54,5 @@ export function OrganizationJsonLd({
   site: Site;
   locale: string;
 }) {
-  return (
-    <script
-      type="application/ld+json"
-      // Chặn chèn thẻ HTML qua dữ liệu (khuyến nghị của Next): đổi "<" thành <
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(organizationJsonLd(site, locale)).replace(
-          /</g,
-          "\\u003c",
-        ),
-      }}
-    />
-  );
+  return <JsonLd data={organizationJsonLd(site, locale)} />;
 }

@@ -1,2 +1,3 @@
-export { SearchDialog } from "./search-dialog";
-export { SearchTrigger } from "./search-trigger";
+export { SearchDialog } from "./components/search-dialog";
+export { SearchTrigger } from "./components/search-trigger";
+export type { Suggestion } from "./types";

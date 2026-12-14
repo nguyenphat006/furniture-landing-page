@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { metaText, pageLinks, withSeo } from "@/lib/seo";
+import { compact, JsonLd } from "@/lib/json-ld";
+import { localePath, metaText, pageLinks, siteUrl, withSeo } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import type { Product } from "@/data/catalog";
 import { getMaterials } from "@/data/catalog/materials";
+import { getSite } from "@/data/site";
 import {
   getProduct,
   getProducts,
@@ -108,8 +110,49 @@ export default async function ProductDetailPage({
     product.materials.includes(m.slug),
   );
 
+  const [tc, site] = await Promise.all([
+    getTranslations("Common"),
+    getSite(locale),
+  ]);
+  const base = siteUrl();
+  // Kích thước lưu theo cm (ProductsPage.detail.unit); dài → depth theo cách gọi của schema.org
+  const size = (value: number | undefined) =>
+    value
+      ? { "@type": "QuantitativeValue", value, unitCode: "CMT" }
+      : undefined;
+  // JSON-LD Product (13/11/2026): tên, ảnh, mã mẫu, loại, chất liệu, kích thước. BFC làm OEM, không
+  // công bố giá nên không có offers; Google vẫn đọc được sản phẩm nhưng không hiện ô giá / sao.
+  const jsonLd = compact({
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    url: new URL(
+      localePath(`/products/${category}/${product.slug}`, locale),
+      base,
+    ).toString(),
+    image: product.images.map((src) => new URL(src, base).toString()),
+    description: product.descriptionHtml
+      ? metaText(product.descriptionHtml, 300)
+      : undefined,
+    sku: product.code,
+    mpn: product.code,
+    category: tc(`productTypes.${product.type}`),
+    material: product.materials.map((m) => tc(`materials.${m}`)).join(", "),
+    width: size(product.dimensions?.width),
+    height: size(product.dimensions?.height),
+    depth: size(product.dimensions?.length),
+    manufacturer: {
+      "@type": "Organization",
+      "@id": `${base.origin}/#organization`,
+      name: site.name,
+      url: `${base.origin}/`,
+    },
+    inLanguage: product.isFallback ? routing.defaultLocale : locale,
+  });
+
   return (
     <>
+      <JsonLd data={jsonLd} />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <ProductHero product={product} />

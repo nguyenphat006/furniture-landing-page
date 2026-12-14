@@ -34,8 +34,8 @@ lại phần mới cùng vòng staging:
 | Bước | Nội dung |
 | --- | --- |
 | B0 | Chính sách bảo mật, Điều khoản sử dụng (/privacy, /terms, sửa trong CMS), link thật ở footer và form liên hệ; BFC duyệt nội dung trước PROD. **Xong** (4ded033) |
-| B1 | Trang Năng lực (G5.2): các section tĩnh thành block sửa trong trang. **Tạm gác**: bố cục section chưa chốt với sếp |
-| B2 | Về chúng tôi, Liên hệ, đầu trang Sản phẩm / Vật liệu (G5.3); CTA trang Sản phẩm dùng Section dùng chung. **Tạm gác** như B1 |
+| B1 | Trang Năng lực (G5.2): các section tĩnh thành block sửa trong trang. **Xong 11/11**: dải con số, xưởng, bề mặt, QC, chứng nhận (chữ đầu section), quy trình OEM, FAQ dùng chung; danh sách chứng nhận vẫn ở web |
+| B2 | Về chúng tôi, Liên hệ, đầu trang Sản phẩm / Vật liệu (G5.3); CTA trang Sản phẩm dùng Section dùng chung. **Xong 11/11**, thêm cả trang danh sách Tin tức; form, danh sách sản phẩm / vật liệu / bài viết vẫn cố định ở web |
 | B3 | Xem trước bản nháp bằng draft mode (G5.4): trang nội dung, Section dùng chung, Sản phẩm (ADR 0014). **Xong** |
 | B4 | Bảng điều khiển SEO, rà SEO mọi trang (G5.5): màn Rà soát SEO trong admin, ảnh chia sẻ riêng từng trang (ADR 0015). **Xong** phần công cụ; hết mục Lỗi cần nội dung ở B5 |
 | B5 | Dọn nội dung: 14 chỗ "NULL" mỗi ngôn ngữ, ảnh tạm, duyệt 50 mẫu mock |

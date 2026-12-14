@@ -22,6 +22,7 @@ import {
   type SetItem,
 } from "@/data/catalog";
 import { Link } from "@/i18n/navigation";
+import { NewsBody } from "@/features/news";
 import { ProductCarousel } from "./product-carousel";
 import { ProductGallery } from "./product-gallery";
 import { reveal } from "@/components/shared/reveal";
@@ -33,7 +34,7 @@ import { reveal } from "@/components/shared/reveal";
  *      (loại, tên H1, mã mẫu, đoạn OEM, bảng thông số ngắn, nút "Yêu cầu báo giá" + ghi chú). Cột phải dính
  *      (sticky) khi cuộn ở lg.
  *   2. ProductDetail (2026-11-06 chia 2 tab theo yêu cầu):
- *      - Mô tả: HTML từ CMS (descriptionHtml) hoặc chữ thường (description), chưa có thì dùng mô tả nhóm
+ *      - Mô tả: các khối từ CMS (blocks, như bài tin tức) hoặc chữ thường (description), chưa có thì dùng mô tả nhóm
  *        + đoạn OEM;
  *      - Thông số kỹ thuật: khối mở/đóng kiểu Gloster (details/summary): Thành phần bộ (chỉ bộ: quy cách
  *        từng món), Kích thước (sản phẩm lẻ), Đóng gói và xếp container (KD/FA, pcs/thùng, carton và
@@ -63,12 +64,27 @@ function dimText(t: T, d?: Dimensions) {
     : null;
 }
 
-/** "20GP 120 pcs · 40HC 300 pcs", null nếu chưa có */
-function loadingText(t: T, l?: Loading) {
-  const parts = containerTypes
-    .filter((c) => l?.[c])
-    .map((c) => `${c} ${t("loadingValue", { n: l![c]! })}`);
-  return parts.length ? parts.join(" · ") : null;
+/**
+ * Mỗi loại container một dòng: "20DC ... 15 pcs" (2026-11-11). Sản phẩm bộ tính theo sets, sản phẩm đơn
+ * và từng món trong bộ tính theo pcs. null nếu chưa có.
+ */
+function loadingList(t: T, l: Loading | undefined, unit: "pcs" | "sets") {
+  const types = containerTypes.filter((c) => l?.[c]);
+  if (!types.length) return null;
+  return (
+    <ul className="space-y-1.5">
+      {types.map((c) => (
+        <li key={c} className="flex items-baseline gap-4">
+          <span className="text-ink-mute w-12 shrink-0 text-sm font-semibold">
+            {c}
+          </span>
+          <span className="tabular-nums">
+            {t(`loadingValue.${unit}`, { n: l![c]! })}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 type Row = { label: string; value: ReactNode };
@@ -81,7 +97,10 @@ function packingRows(
     carton?: Dimensions;
     loading?: Loading;
   },
-  { loadingFallback }: { loadingFallback: boolean },
+  {
+    loadingFallback,
+    unit = "pcs",
+  }: { loadingFallback: boolean; unit?: "pcs" | "sets" },
 ): Row[] {
   const rows: Row[] = [];
   if (p.assembly)
@@ -96,7 +115,7 @@ function packingRows(
     });
   const carton = dimText(t, p.carton);
   if (carton) rows.push({ label: t("carton"), value: carton });
-  const loading = loadingText(t, p.loading);
+  const loading = loadingList(t, p.loading, unit);
   if (loading || loadingFallback)
     rows.push({ label: t("loading"), value: loading ?? t("none") });
   return rows;
@@ -296,6 +315,7 @@ function SetItemCard({ item }: { item: SetItem }) {
         <div className="relative aspect-[3/2] overflow-hidden">
           <ImagePlaceholder
             label={item.image}
+            alt={tc(`productTypes.${item.type}`)}
             sizes="(min-width: 1280px) 30vw, (min-width: 640px) 50vw, 100vw"
             className="[&_img]:object-contain"
           />
@@ -334,7 +354,11 @@ export function ProductDetail({
   const customize = t.raw("customizeItems") as string[];
   const isSet = Boolean(product.setItems?.length);
   const packing = isSet
-    ? packingRows(t, { loading: product.loading }, { loadingFallback: true })
+    ? packingRows(
+        t,
+        { loading: product.loading },
+        { loadingFallback: true, unit: "sets" },
+      )
     : packingRows(t, product, { loadingFallback: true });
   const description = product.description
     ? product.description.split(/\n{2,}/)
@@ -355,11 +379,12 @@ export function ProductDetail({
             </TabsList>
 
             <TabsContent value="description" className="pt-8 lg:pt-10">
-              {product.descriptionHtml ? (
-                // Rich text của CMS: Wagtail chỉ lưu các thẻ đã cho phép (đậm, nghiêng, danh sách, link)
-                <div
-                  className="text-ink-soft [&_a]:text-forest max-w-3xl space-y-5 text-[17px] leading-relaxed [&_a]:underline [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6"
-                  dangerouslySetInnerHTML={{ __html: product.descriptionHtml }}
+              {product.blocks ? (
+                // Mô tả theo khối như bài tin tức (2026-11-11): đoạn văn, ảnh, gallery, video...
+                <NewsBody
+                  blocks={product.blocks}
+                  title={product.name}
+                  className="max-w-3xl"
                 />
               ) : (
                 <div className="text-ink-soft max-w-3xl space-y-5 text-[17px] leading-relaxed">
@@ -436,6 +461,7 @@ export function ProductDetail({
                             <div className="bg-surface-stone relative aspect-[4/3] overflow-hidden">
                               <ImagePlaceholder
                                 label={m.image}
+                                alt={tc(`materials.${m.slug}`)}
                                 sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
                                 className="ease-out-soft transition-transform duration-(--duration-slow) group-hover/mat:scale-[1.04]"
                               />

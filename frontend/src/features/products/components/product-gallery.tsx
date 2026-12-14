@@ -44,6 +44,7 @@ export function ProductGallery({
         <ImagePlaceholder
           key={images[active]}
           label={images[active]}
+          alt={name}
           sizes="(min-width: 1024px) 58vw, 100vw"
           priority={active === 0}
           className="ease-out-soft transition-transform duration-(--duration-slow) group-hover/zoom:scale-[1.02] [&_img]:object-contain"
@@ -66,7 +67,7 @@ export function ProductGallery({
                     : "hover:border-line border-transparent",
                 )}
               >
-                <ImagePlaceholder label={img} sizes="120px" />
+                <ImagePlaceholder label={img} alt={name} sizes="120px" />
               </button>
             </li>
           ))}

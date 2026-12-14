@@ -32,7 +32,7 @@ from wagtail.admin.panels import (
     ObjectList,
     TabbedInterface,
 )
-from wagtail.fields import RichTextField
+from wagtail.fields import StreamField
 from wagtail.models import (
     DraftStateMixin,
     Orderable,
@@ -44,6 +44,7 @@ from wagtail.search import index
 from wagtail_localize.fields import SynchronizedField, TranslatableField
 
 from apps.core.models import TimeStampedModel
+from apps.news.blocks import news_blocks
 
 from .seo import SeoFields
 from .taxonomy import slug_validator
@@ -53,7 +54,8 @@ if TYPE_CHECKING:
 
 DIMENSION_FIELDS = ("length", "width", "height", "diameter")
 CARTON_FIELDS = tuple(f"carton_{f}" for f in DIMENSION_FIELDS)
-CONTAINER_TYPES = ("20GP", "40GP", "40HC")
+# 2026-11-11: đổi 20GP/40GP thành 20DC/40DC, thêm 45HC theo yêu cầu
+CONTAINER_TYPES = ("20DC", "40DC", "40HC", "45HC")
 LOADING_FIELDS = tuple(f"loading_{c.lower()}" for c in CONTAINER_TYPES)
 
 
@@ -87,9 +89,10 @@ class SpecFields(models.Model):
     carton_height = _cm(_("carton cao"))
     carton_diameter = _cm(_("carton đường kính"))
 
-    loading_20gp = _pcs(_("pcs / 20GP"))
-    loading_40gp = _pcs(_("pcs / 40GP"))
-    loading_40hc = _pcs(_("pcs / 40HC"))
+    loading_20dc = _pcs(_("số lượng / 20DC"))
+    loading_40dc = _pcs(_("số lượng / 40DC"))
+    loading_40hc = _pcs(_("số lượng / 40HC"))
+    loading_45hc = _pcs(_("số lượng / 45HC"))
 
     class Meta:
         abstract = True
@@ -107,7 +110,8 @@ class SpecFields(models.Model):
                     FieldRowPanel([FieldPanel(f) for f in CARTON_FIELDS]),
                     FieldRowPanel([FieldPanel(f) for f in LOADING_FIELDS]),
                 ],
-                heading=_("Đóng gói, carton (cm) và số pcs mỗi container"),
+                # Site hiện số lượng theo sets với sản phẩm bộ, pcs với sản phẩm đơn và món trong bộ
+                heading=_("Đóng gói, carton (cm) và số lượng mỗi container"),
             ),
         ]
 
@@ -165,11 +169,15 @@ class Product(
     features = ParentalManyToManyField(
         "catalog.Feature", verbose_name=_("tính năng"), blank=True, related_name="products"
     )
-    description = RichTextField(
-        _("mô tả"),
+    # 2026-11-11: xếp từ khối như bài tin tức (thay ô rich text cũ)
+    body = StreamField(
+        news_blocks(),
         blank=True,
-        features=["bold", "italic", "ol", "ul", "link"],
-        help_text=_("Tab Mô tả trên web. Để trống thì web dùng đoạn giới thiệu OEM chung."),
+        verbose_name=_("mô tả"),
+        help_text=_(
+            "Tab Mô tả trên web, xếp từ các khối như bài tin tức: đoạn văn, ảnh, gallery, video, "
+            "ảnh + chữ, trích dẫn, bảng, nút, tệp. Để trống thì web dùng đoạn giới thiệu OEM chung."
+        ),
     )
     sort_order = models.PositiveIntegerField(_("thứ tự"), default=0, db_index=True)
     erp_variant_id = models.PositiveIntegerField(
@@ -185,7 +193,7 @@ class Product(
 
     # Chỉ mô tả cần dịch; các trường còn lại đồng bộ nguyên từ bản gốc
     translatable_fields = [
-        TranslatableField("description"),
+        TranslatableField("body"),
         TranslatableField("seo_title"),
         TranslatableField("seo_description"),
         SynchronizedField("noindex"),
@@ -223,7 +231,7 @@ class Product(
                     MultipleChooserPanel(
                         "images", chooser_field_name="image", heading=_("Ảnh"), label=_("ảnh")
                     ),
-                    FieldPanel("description"),
+                    FieldPanel("body"),
                 ],
                 heading=_("Chung"),
             ),

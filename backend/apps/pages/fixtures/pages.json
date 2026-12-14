@@ -343,5 +343,881 @@
         }
       ]
     }
+  },
+  "subpages": {
+    "about": {
+      "title": "Về BINH BFC",
+      "title_en": "About BINH BFC",
+      "vi": {
+        "kicker": "",
+        "lede": "Nhà sản xuất nội thất ngoài trời tại Đồng Nai từ năm 2010. Chúng tôi làm hàng theo bản vẽ và cùng phát triển mẫu cho khách sạn, khu nghỉ dưỡng và thương hiệu nội thất.",
+        "body": [
+          {
+            "type": "banner",
+            "value": {
+              "image": "/Assets/Slideshow_1_1.png"
+            }
+          },
+          {
+            "type": "story",
+            "value": {
+              "kicker": "Từ năm 2010",
+              "title": "Câu chuyện của chúng tôi",
+              "lead": "Một món nội thất ngoài trời bền đẹp được làm nên từ từng mối hàn, từng thớ gỗ và từng sợi đan. BINH BFC ra đời để làm trọn những công đoạn đó dưới một mái nhà.",
+              "paragraphs": [
+                "Thành lập năm 2010 tại Đồng Nai, BINH BFC bắt đầu với một mục tiêu rõ ràng: tạo ra nội thất ngoài trời vừa đẹp vừa chịu được nắng, mưa và độ ẩm quanh năm. Từ đó đến nay, khách hàng của chúng tôi là các khu nghỉ dưỡng, khách sạn, nhà phân phối và thương hiệu nội thất cần một xưởng làm đúng bản vẽ, đúng tiến độ.",
+                "Thế mạnh của chúng tôi là phối hợp nhiều chất liệu trong cùng một sản phẩm: gỗ teak, nhôm, thép, mây nhựa, dây đan và vải ngoài trời. Mỗi chất liệu có một xưởng riêng trong cùng khuôn viên, nên một chiếc ghế có thể đi từ khung nhôm, qua sơn tĩnh điện, sang bàn đan rồi tới xưởng may nệm mà không rời nhà máy.",
+                "Làm trọn tại xưởng giúp chúng tôi nhìn thấy sản phẩm ở mọi bước. Khi có vấn đề, người thợ ở công đoạn trước và công đoạn sau cùng đứng tại một chỗ để xử lý, thay vì chờ phản hồi qua nhiều nhà cung cấp.",
+                "Ngày nay, nhà máy 28.000 m² cùng 370 nhân sự vẫn giữ cách làm đó: thợ mộc, thợ hàn, thợ đan và thợ may làm việc trực tiếp trên sản phẩm của từng khách hàng, từ mẫu thử đầu tiên đến container cuối cùng."
+              ],
+              "facts": [
+                {
+                  "label": "Thành lập",
+                  "value": "2010"
+                },
+                {
+                  "label": "Nhà máy",
+                  "value": "Đồng Nai, Việt Nam"
+                },
+                {
+                  "label": "Diện tích",
+                  "value": "28.000 m²"
+                },
+                {
+                  "label": "Nhân sự",
+                  "value": "370"
+                },
+                {
+                  "label": "Xưởng nội bộ",
+                  "value": "6"
+                }
+              ]
+            }
+          },
+          {
+            "type": "history",
+            "value": {
+              "kicker": "Lịch sử",
+              "title": "Hành trình phát triển",
+              "items": [
+                {
+                  "year": "2010",
+                  "title": "Thành lập tại Đồng Nai",
+                  "desc": "BINH BFC bắt đầu sản xuất nội thất ngoài trời cho thị trường xuất khẩu.",
+                  "image": "/Assets/Company_Gate.png"
+                },
+                {
+                  "year": "2016",
+                  "title": "Mở rộng xưởng kim loại",
+                  "desc": "Đầu tư xưởng hàn và gia công khung nhôm, thép ngay trong nhà máy.",
+                  "image": "/Assets/Slideshow_Alu_6.jpg"
+                },
+                {
+                  "year": "2019",
+                  "title": "Dây chuyền sơn tĩnh điện",
+                  "desc": "Đưa vào vận hành dây chuyền sơn tĩnh điện, chủ động hoàn thiện bề mặt khung.",
+                  "image": "/Assets/Slideshow_Alu_3.JPG"
+                },
+                {
+                  "year": "now",
+                  "title": "Nhà máy 28.000 m²",
+                  "desc": "370 nhân sự, 6 xưởng sản xuất, phục vụ thương hiệu nội thất ngoài trời trên nhiều thị trường.",
+                  "image": "/Assets/Landing.jpg"
+                }
+              ]
+            }
+          },
+          {
+            "type": "feature",
+            "value": {
+              "kicker": "Đội ngũ",
+              "title": "Con người tại xưởng",
+              "paragraphs": [
+                "Phía sau mỗi sản phẩm là đội ngũ 370 người, phần lớn làm việc trực tiếp tại xưởng. Nhiều công đoạn như đan dây, đan mây nhựa hay hoàn thiện gỗ vẫn cần đôi tay và con mắt của người thợ lành nghề.",
+                "Chúng tôi đầu tư máy móc ở những khâu cần độ chính xác lặp lại, như CNC 5 trục cho gỗ hay cắt laser và hàn robot cho kim loại, để người thợ dồn thời gian cho những chi tiết máy không làm thay được."
+              ],
+              "image": "/Assets/Slideshow_1_3.jpg",
+              "image_side": "left",
+              "button_target": "",
+              "button_label": ""
+            }
+          },
+          {
+            "type": "feature",
+            "value": {
+              "kicker": "Xuất khẩu",
+              "title": "Từ Đồng Nai đến công trình của bạn",
+              "paragraphs": [
+                "Nhà máy có bãi container riêng ngay trong khuôn viên. Hàng được kiểm tra, đóng gói và đóng container tại chỗ, nên chúng tôi kiểm soát được cả khâu cuối trước khi hàng rời xưởng.",
+                "Mỗi đơn hàng có một đầu mối theo sát từ bản vẽ đầu tiên đến ngày xuất hàng, để bạn luôn biết sản phẩm của mình đang ở công đoạn nào."
+              ],
+              "image": "/Assets/Landing.jpg",
+              "image_side": "right",
+              "button_target": "capabilities",
+              "button_label": "Xem năng lực sản xuất"
+            }
+          }
+        ]
+      },
+      "en": {
+        "kicker": "",
+        "lede": "An outdoor furniture manufacturer in Dong Nai, Vietnam since 2010. We build to your drawings and co-develop designs for hotels, resorts and furniture brands.",
+        "body": [
+          {
+            "type": "banner",
+            "value": {
+              "image": "/Assets/Slideshow_1_1.png"
+            }
+          },
+          {
+            "type": "story",
+            "value": {
+              "kicker": "Since 2010",
+              "title": "Our story",
+              "lead": "Lasting outdoor furniture is made of every weld, every grain of wood and every strand of weave. BINH BFC was founded to do all of that under one roof.",
+              "paragraphs": [
+                "Founded in 2010 in Dong Nai, BINH BFC started with a clear aim: outdoor furniture that looks good and stands up to sun, rain and humidity all year round. Since then our clients have been resorts, hotels, distributors and furniture brands that need a factory to build exactly to drawing and on schedule.",
+                "Our strength is combining materials in a single piece: teak, aluminum, steel, resin wicker, rope and outdoor fabric. Each material has its own workshop on the same site, so a chair can move from aluminum frame to powder coating, to the weaving floor and on to upholstery without leaving the factory.",
+                "Working in house means we see the product at every step. When something needs fixing, the people before and after that step stand in the same place to solve it, instead of waiting on feedback across several suppliers.",
+                "Today our 28,000 m² factory and 370 people keep that way of working: carpenters, welders, weavers and upholsterers work directly on each client's product, from the first prototype to the last container."
+              ],
+              "facts": [
+                {
+                  "label": "Founded",
+                  "value": "2010"
+                },
+                {
+                  "label": "Factory",
+                  "value": "Dong Nai, Vietnam"
+                },
+                {
+                  "label": "Site area",
+                  "value": "28,000 m²"
+                },
+                {
+                  "label": "People",
+                  "value": "370"
+                },
+                {
+                  "label": "In-house workshops",
+                  "value": "6"
+                }
+              ]
+            }
+          },
+          {
+            "type": "history",
+            "value": {
+              "kicker": "History",
+              "title": "Our journey",
+              "items": [
+                {
+                  "year": "2010",
+                  "title": "Founded in Dong Nai",
+                  "desc": "BINH BFC starts making outdoor furniture for export markets.",
+                  "image": "/Assets/Company_Gate.png"
+                },
+                {
+                  "year": "2016",
+                  "title": "Metal workshop expansion",
+                  "desc": "Investment in welding and aluminium and steel frame fabrication in house.",
+                  "image": "/Assets/Slideshow_Alu_6.jpg"
+                },
+                {
+                  "year": "2019",
+                  "title": "Powder coating line",
+                  "desc": "A powder coating line comes online, bringing frame finishing in house.",
+                  "image": "/Assets/Slideshow_Alu_3.JPG"
+                },
+                {
+                  "year": "now",
+                  "title": "A 28,000 m² factory",
+                  "desc": "370 people and 6 workshops serving outdoor furniture brands across many markets.",
+                  "image": "/Assets/Landing.jpg"
+                }
+              ]
+            }
+          },
+          {
+            "type": "feature",
+            "value": {
+              "kicker": "Our team",
+              "title": "The people in our workshops",
+              "paragraphs": [
+                "Behind every piece is a team of 370, most of them working on the factory floor. Many steps, such as rope weaving, wicker weaving and wood finishing, still need the hands and eye of a skilled maker.",
+                "We invest in machines where precision must repeat, such as 5-axis CNC for wood and laser cutting and robotic welding for metal, so our makers can spend their time on the details machines cannot do."
+              ],
+              "image": "/Assets/Slideshow_1_3.jpg",
+              "image_side": "left",
+              "button_target": "",
+              "button_label": ""
+            }
+          },
+          {
+            "type": "feature",
+            "value": {
+              "kicker": "Export",
+              "title": "From Dong Nai to your project",
+              "paragraphs": [
+                "The factory has its own container yard on site. Goods are inspected, packed and loaded right here, so we control the last step before anything leaves the factory.",
+                "Every order has one contact who follows it from the first drawing to shipping day, so you always know which stage your products are at."
+              ],
+              "image": "/Assets/Landing.jpg",
+              "image_side": "right",
+              "button_target": "capabilities",
+              "button_label": "See our capabilities"
+            }
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "title": "Năng lực sản xuất",
+      "title_en": "Manufacturing capabilities",
+      "vi": {
+        "kicker": "",
+        "lede": "Gỗ, nhôm, đan dây, sơn tĩnh điện, may nệm và đóng gói đều làm tại sáu xưởng của BFC. Quy trình khép kín giúp chúng tôi giữ chất lượng đồng đều và chủ động tiến độ cho từng đơn hàng.",
+        "body": [
+          {
+            "type": "capacity",
+            "value": {
+              "items": [
+                {
+                  "value": "+",
+                  "since_year": 2010,
+                  "label": "Năm kinh nghiệm",
+                  "desc": "Sản xuất nội thất ngoài trời cho thị trường xuất khẩu từ năm 2010."
+                },
+                {
+                  "value": "28.000 m²",
+                  "since_year": null,
+                  "label": "Diện tích nhà máy",
+                  "desc": "Sáu xưởng chung một khuôn viên tại Đồng Nai, từ phôi gỗ đến bãi container."
+                },
+                {
+                  "value": "370",
+                  "since_year": null,
+                  "label": "Nhân sự",
+                  "desc": "Thợ mộc, thợ hàn, thợ đan và thợ may nệm làm việc trực tiếp tại nhà máy."
+                },
+                {
+                  "value": "100+",
+                  "since_year": null,
+                  "label": "Container mỗi tháng",
+                  "desc": "Công suất xuất hàng trung bình, đóng tại bãi container riêng của nhà máy."
+                }
+              ]
+            }
+          },
+          {
+            "type": "workshops",
+            "value": {
+              "kicker": "Xưởng sản xuất",
+              "title": "Điều gì diễn ra bên trong, và mỗi xưởng bàn giao những gì",
+              "items": [
+                {
+                  "receives": "Gỗ teak nhập khẩu (Costa Rica & Brazil)",
+                  "name": "Gia công gỗ",
+                  "summary": "Phôi gỗ được chọn vân, sấy đạt độ ẩm và tạo hình trên CNC trước khi thành khung mộc.",
+                  "ops": [
+                    "Tuyển chọn và ghép vân phôi gỗ",
+                    "Xẻ theo kích thước",
+                    "Kiểm tra độ ẩm 8-12%",
+                    "Tạo hình trên CNC 5 trục",
+                    "Cắt và lắp mộng",
+                    "Chà nhám từ thô đến mịn"
+                  ],
+                  "images": [
+                    "/Assets/Slideshow_Teak_8.JPG",
+                    "/Assets/Slideshow_Teak_7.JPG"
+                  ],
+                  "handover_to": "May nệm / hoàn thiện",
+                  "handover_state": "Khung mộc, đạt độ ẩm, bề mặt chưa xử lý"
+                },
+                {
+                  "receives": "Nhôm định hình ép đùn",
+                  "name": "Gia công nhôm",
+                  "summary": "Ống nhôm được cắt laser, uốn theo bán kính và hàn thành khung đúng bản vẽ.",
+                  "ops": [
+                    "Cắt laser theo bản vẽ",
+                    "Uốn ống theo bán kính",
+                    "Hàn robot các mối chính",
+                    "Hàn tay các mối khuất",
+                    "Mài phẳng mối hàn"
+                  ],
+                  "images": [
+                    "/Assets/Slideshow_Alu_7.jpg",
+                    "/Assets/Slideshow_Alu_5.jpg",
+                    "/Assets/Slideshow_Alu_6.jpg"
+                  ],
+                  "handover_to": "Dây chuyền sơn",
+                  "handover_state": "Khung thô, mối hàn đã mài, còn dầu từ công đoạn hàn"
+                },
+                {
+                  "receives": "Gia công nhôm",
+                  "name": "Sơn tĩnh điện",
+                  "summary": "Khung nhôm qua 6 bước tiền xử lý, rồi phun sơn bột tĩnh điện và sấy lò.",
+                  "ops": [
+                    "Tiền xử lý 6 bước (chi tiết bên dưới)",
+                    "Phun sơn bột tĩnh điện",
+                    "Sấy lò"
+                  ],
+                  "images": [
+                    "/Assets/Slideshow_Alu_3.JPG"
+                  ],
+                  "handover_to": "Đan thủ công",
+                  "handover_state": "Khung đã sơn, bề mặt đủ cứng để căng sợi mà không trầy"
+                },
+                {
+                  "receives": "Dây chuyền sơn (nhôm) hoặc Gia công gỗ (teak)",
+                  "name": "Đan thủ công",
+                  "summary": "Thợ đan căng từng sợi dây và mây nhựa lên khung, hoàn toàn bằng tay.",
+                  "ops": [
+                    "Cố định khung lên giá đan",
+                    "Đan theo mẫu chuẩn",
+                    "Cân chỉnh độ căng bằng tay",
+                    "Khóa và giấu đầu sợi"
+                  ],
+                  "images": [
+                    "/Assets/Slideshow_Wicker_2.png",
+                    "/Assets/Slideshow_Rope_2.jpg"
+                  ],
+                  "handover_to": "May nệm, hoặc thẳng đến Đóng gói",
+                  "handover_state": "Sản phẩm đã đan, độ căng đã kiểm, đầu sợi đã khóa"
+                },
+                {
+                  "receives": "Gia công gỗ / Đan thủ công",
+                  "name": "May nệm",
+                  "summary": "Vải ngoài trời và mút được cắt theo rập, may và tạo dáng thành nệm hoàn chỉnh.",
+                  "ops": [
+                    "Cắt vải theo rập",
+                    "May vỏ nệm",
+                    "Cắt mút theo khuôn",
+                    "Nhồi và tạo dáng",
+                    "Đóng đường may"
+                  ],
+                  "images": [
+                    "/Assets/Slideshow_1_10.jpg",
+                    "/Assets/Slideshow_1_4_2.jpg"
+                  ],
+                  "handover_to": "Đóng gói",
+                  "handover_state": "Sản phẩm hoàn thiện đã lắp nệm"
+                },
+                {
+                  "receives": "Tất cả các xưởng",
+                  "name": "Đóng gói & Xuất khẩu",
+                  "summary": "Sản phẩm được kiểm tra lần cuối, đóng thùng và xếp container ngay tại nhà máy.",
+                  "ops": [
+                    "Kiểm tra lần cuối trước khi đóng gói",
+                    "Bọc chống trầy xước",
+                    "Thùng carton sản xuất tại chỗ",
+                    "Đóng container tại bãi riêng"
+                  ],
+                  "images": [
+                    "/Assets/Slideshow_1_2.png",
+                    "/Assets/Slideshow_1_7.jpg"
+                  ],
+                  "handover_to": "Hãng tàu",
+                  "handover_state": "Container niêm phong tại nhà máy"
+                }
+              ]
+            }
+          },
+          {
+            "type": "surface",
+            "value": {
+              "kicker": "Xử lý bề mặt",
+              "title": "Sáu bước trước khi một giọt sơn chạm vào khung",
+              "stages": [
+                {
+                  "name": "Tẩy dầu kiềm",
+                  "desc": "Loại bỏ toàn bộ dầu mỡ còn lại từ công đoạn hàn."
+                },
+                {
+                  "name": "Rửa nước x2",
+                  "desc": "Rửa nước hai bước."
+                },
+                {
+                  "name": "Lớp nano-zincofin",
+                  "desc": "Tăng độ bám dính của lớp sơn."
+                },
+                {
+                  "name": "Rửa nước lần cuối",
+                  "desc": "Lần rửa cuối trước khi sấy."
+                },
+                {
+                  "name": "Sấy khô",
+                  "desc": "Khung được sấy khô hoàn toàn."
+                },
+                {
+                  "name": "Sơn tĩnh điện",
+                  "desc": "Phun sơn bột tĩnh điện, sấy lò."
+                }
+              ],
+              "result": "Kết quả là bề mặt hoàn thiện chất lượng cao, chống trầy xước và ăn mòn vượt trội, dễ vệ sinh.",
+              "image": "/Assets/Slideshow_Alu_1.png",
+              "image_caption": "Khung nhôm sau khi sơn tĩnh điện"
+            }
+          },
+          {
+            "type": "quality",
+            "value": {
+              "kicker": "Kiểm soát chất lượng",
+              "title": "Kiểm tra ở mọi điểm bàn giao, không chỉ ở khâu cuối",
+              "chips": [
+                "Áp dụng tiêu chuẩn riêng của từng khách hàng",
+                "Kiểm định bên thứ ba theo yêu cầu"
+              ],
+              "items": [
+                {
+                  "name": "Kiểm tra vật tư đầu vào",
+                  "desc": "Gỗ, nhôm và vải được kiểm tra ngay khi về, trước khi vào bất kỳ xưởng nào.",
+                  "image": "/Assets/Slideshow_Teak_2.jpg"
+                },
+                {
+                  "name": "Kiểm tra trong quá trình",
+                  "desc": "Mỗi lần sản phẩm chuyển sang xưởng kế tiếp đều được kiểm tra trước khi bên nhận chấp nhận.",
+                  "image": "/Assets/Slideshow_1_3.jpg"
+                },
+                {
+                  "name": "Kiểm tra cuối cùng",
+                  "desc": "Từng sản phẩm được đối chiếu với thông số đơn hàng trước khi đóng gói.",
+                  "image": "/Assets/Slideshow_1_2.png"
+                }
+              ]
+            }
+          },
+          {
+            "type": "certifications",
+            "value": {
+              "kicker": "Chứng nhận",
+              "title": "Được kiểm chứng độc lập"
+            }
+          },
+          {
+            "type": "oem",
+            "value": {
+              "kicker": "OEM / ODM",
+              "title": "Từ bản vẽ của bạn đến container xuất xưởng",
+              "button_label": "",
+              "phases": [
+                {
+                  "name": "Yêu cầu & báo giá",
+                  "image": "/Assets/Slideshow_Teak_8.JPG",
+                  "steps": [
+                    {
+                      "name": "Gửi yêu cầu",
+                      "desc": "Bản vẽ, ảnh tham khảo hoặc mẫu thật, kèm vật liệu và sản lượng dự kiến.",
+                      "owner": "you"
+                    },
+                    {
+                      "name": "Báo giá & thẩm định",
+                      "desc": "Kỹ sư rà kết cấu, vật liệu và gửi báo giá kèm đề xuất điều chỉnh nếu cần.",
+                      "owner": "bfc"
+                    }
+                  ]
+                },
+                {
+                  "name": "Phát triển mẫu",
+                  "image": "/Assets/Slideshow_1_4_2.jpg",
+                  "steps": [
+                    {
+                      "name": "Làm mẫu",
+                      "desc": "Mẫu đầu tiên được làm tại chính các xưởng sẽ sản xuất hàng loạt.",
+                      "owner": "bfc"
+                    },
+                    {
+                      "name": "Duyệt mẫu",
+                      "desc": "Bạn đánh giá mẫu thực tế, chúng tôi chỉnh đến khi khớp yêu cầu.",
+                      "owner": "you"
+                    }
+                  ]
+                },
+                {
+                  "name": "Sản xuất & giao hàng",
+                  "image": "/Assets/Slideshow_Teak_5.JPG",
+                  "steps": [
+                    {
+                      "name": "Sản xuất hàng loạt",
+                      "desc": "Sản phẩm đi qua sáu xưởng, được kiểm tra ở mỗi điểm bàn giao.",
+                      "owner": "bfc"
+                    },
+                    {
+                      "name": "QC & đóng container",
+                      "desc": "Kiểm tra cuối theo thông số đơn hàng, đóng gói và xếp container tại bãi riêng.",
+                      "owner": "bfc"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "type": "shared",
+            "value": "faq"
+          }
+        ]
+      },
+      "en": {
+        "kicker": "",
+        "lede": "Woodworking, aluminium, weaving, powder coating, upholstery and packing all happen in six BFC workshops. One closed process keeps quality consistent and lead times in our own hands.",
+        "body": [
+          {
+            "type": "capacity",
+            "value": {
+              "items": [
+                {
+                  "value": "+",
+                  "since_year": 2010,
+                  "label": "Years of experience",
+                  "desc": "Making outdoor furniture for export markets since 2010."
+                },
+                {
+                  "value": "28,000 m²",
+                  "since_year": null,
+                  "label": "Factory area",
+                  "desc": "Six workshops on one site in Dong Nai, from raw timber to the container yard."
+                },
+                {
+                  "value": "370",
+                  "since_year": null,
+                  "label": "People",
+                  "desc": "Woodworkers, welders, weavers and upholsterers working on site."
+                },
+                {
+                  "value": "100+",
+                  "since_year": null,
+                  "label": "Containers per month",
+                  "desc": "Average shipping capacity, loaded at our own container yard."
+                }
+              ]
+            }
+          },
+          {
+            "type": "workshops",
+            "value": {
+              "kicker": "Workshops",
+              "title": "What happens inside, and what each shop hands over",
+              "items": [
+                {
+                  "receives": "Imported teak (Costa Rica & Brazil)",
+                  "name": "Woodworking",
+                  "summary": "Blanks are grain-matched, dried to target moisture and shaped on CNC into raw frames.",
+                  "ops": [
+                    "Select and grain-match the blanks",
+                    "Rip to dimension",
+                    "Check moisture at 8-12%",
+                    "Shape on 5-axis CNC",
+                    "Cut and fit joinery",
+                    "Sand coarse to fine"
+                  ],
+                  "images": [
+                    "/Assets/Slideshow_Teak_8.JPG",
+                    "/Assets/Slideshow_Teak_7.JPG"
+                  ],
+                  "handover_to": "Upholstery / finishing",
+                  "handover_state": "Bare frame, at moisture, surface untreated"
+                },
+                {
+                  "receives": "Extruded aluminium profiles",
+                  "name": "Aluminum Fabrication",
+                  "summary": "Tubes are laser-cut, bent to radius and welded into frames that match the drawing.",
+                  "ops": [
+                    "Laser-cut to drawing",
+                    "Bend tube to radius",
+                    "Robot-weld the main joints",
+                    "Hand-weld the hidden joints",
+                    "Grind welds flat"
+                  ],
+                  "images": [
+                    "/Assets/Slideshow_Alu_7.jpg",
+                    "/Assets/Slideshow_Alu_5.jpg",
+                    "/Assets/Slideshow_Alu_6.jpg"
+                  ],
+                  "handover_to": "Coating line",
+                  "handover_state": "Raw frame, welds ground, still oily from welding"
+                },
+                {
+                  "receives": "Aluminum Fabrication",
+                  "name": "Powder Coating",
+                  "summary": "Aluminium frames go through 6 pre-treatment stages, then powder coating and oven curing.",
+                  "ops": [
+                    "Six-stage pre-treatment (detailed below)",
+                    "Electrostatic powder coat",
+                    "Oven cure"
+                  ],
+                  "images": [
+                    "/Assets/Slideshow_Alu_3.JPG"
+                  ],
+                  "handover_to": "Weaving",
+                  "handover_state": "Coated frame, surface hard enough to tension fibre without scratching"
+                },
+                {
+                  "receives": "Coating line (aluminum) or Woodworking (teak)",
+                  "name": "Weaving",
+                  "summary": "Weavers tension every strand of rope and resin wicker onto the frame, entirely by hand.",
+                  "ops": [
+                    "Fix the frame on the jig",
+                    "Weave to the master pattern",
+                    "Even the tension by hand",
+                    "Lock and hide the fibre ends"
+                  ],
+                  "images": [
+                    "/Assets/Slideshow_Wicker_2.png",
+                    "/Assets/Slideshow_Rope_2.jpg"
+                  ],
+                  "handover_to": "Upholstery, or straight to Packing",
+                  "handover_state": "Woven piece, tension checked, ends locked"
+                },
+                {
+                  "receives": "Woodworking / Weaving",
+                  "name": "Upholstery",
+                  "summary": "Outdoor fabric and foam are cut to pattern, sewn and shaped into finished cushions.",
+                  "ops": [
+                    "Cut fabric to pattern",
+                    "Sew the cushion covers",
+                    "Cut foam to template",
+                    "Fill and shape",
+                    "Close the seams"
+                  ],
+                  "images": [
+                    "/Assets/Slideshow_1_10.jpg",
+                    "/Assets/Slideshow_1_4_2.jpg"
+                  ],
+                  "handover_to": "Packing",
+                  "handover_state": "Finished piece with cushions fitted"
+                },
+                {
+                  "receives": "All workshops",
+                  "name": "Packing & Export",
+                  "summary": "Each piece gets a final check, then is boxed and loaded into containers on site.",
+                  "ops": [
+                    "Final check before packing",
+                    "Scratch-protection wrap",
+                    "Cartons made on site",
+                    "Containers loaded in our own yard"
+                  ],
+                  "images": [
+                    "/Assets/Slideshow_1_2.png",
+                    "/Assets/Slideshow_1_7.jpg"
+                  ],
+                  "handover_to": "The shipping line",
+                  "handover_state": "Container sealed at the factory"
+                }
+              ]
+            }
+          },
+          {
+            "type": "surface",
+            "value": {
+              "kicker": "Surface treatment",
+              "title": "Six stages before a single drop of paint",
+              "stages": [
+                {
+                  "name": "Alkaline degreasing",
+                  "desc": "Removes all oil and grease left from welding."
+                },
+                {
+                  "name": "Water rinse x2",
+                  "desc": "Two-step water rinse."
+                },
+                {
+                  "name": "Nano-zincofin layer",
+                  "desc": "Strengthens coating adhesion."
+                },
+                {
+                  "name": "Final water rinse",
+                  "desc": "Last rinse before drying."
+                },
+                {
+                  "name": "Drying",
+                  "desc": "Frames are fully dried."
+                },
+                {
+                  "name": "Powder coating",
+                  "desc": "Electrostatic coat, oven-cured."
+                }
+              ],
+              "result": "The result is a high-quality surface finish that is strongly resistant to scratches and corrosion, and easy to clean.",
+              "image": "/Assets/Slideshow_Alu_1.png",
+              "image_caption": "Aluminium frame after powder coating"
+            }
+          },
+          {
+            "type": "quality",
+            "value": {
+              "kicker": "Quality control",
+              "title": "Checked at every handover, not just at the end",
+              "chips": [
+                "Each customer's own standard applied",
+                "Third-party inspection on request"
+              ],
+              "items": [
+                {
+                  "name": "Incoming material check",
+                  "desc": "Timber, aluminum and fabric are inspected on arrival, before they enter any workshop.",
+                  "image": "/Assets/Slideshow_Teak_2.jpg"
+                },
+                {
+                  "name": "In-process checks",
+                  "desc": "Each time work moves on to the next workshop, it is checked before the receiving team accepts it.",
+                  "image": "/Assets/Slideshow_1_3.jpg"
+                },
+                {
+                  "name": "Final inspection",
+                  "desc": "Every piece is inspected against the order specification before packing.",
+                  "image": "/Assets/Slideshow_1_2.png"
+                }
+              ]
+            }
+          },
+          {
+            "type": "certifications",
+            "value": {
+              "kicker": "Certifications",
+              "title": "Independently verified"
+            }
+          },
+          {
+            "type": "oem",
+            "value": {
+              "kicker": "OEM / ODM",
+              "title": "From your drawing to a loaded container",
+              "button_label": "",
+              "phases": [
+                {
+                  "name": "Brief & quote",
+                  "image": "/Assets/Slideshow_Teak_8.JPG",
+                  "steps": [
+                    {
+                      "name": "Send your brief",
+                      "desc": "Drawings, reference photos or a physical sample, with target materials and volumes.",
+                      "owner": "you"
+                    },
+                    {
+                      "name": "Quote & review",
+                      "desc": "Our engineers review structure and materials, then quote with any suggested changes.",
+                      "owner": "bfc"
+                    }
+                  ]
+                },
+                {
+                  "name": "Sample development",
+                  "image": "/Assets/Slideshow_1_4_2.jpg",
+                  "steps": [
+                    {
+                      "name": "Sampling",
+                      "desc": "The first sample is built in the same workshops that will run production.",
+                      "owner": "bfc"
+                    },
+                    {
+                      "name": "Sample approval",
+                      "desc": "You review the real sample and we refine it until it matches.",
+                      "owner": "you"
+                    }
+                  ]
+                },
+                {
+                  "name": "Production & shipping",
+                  "image": "/Assets/Slideshow_Teak_5.JPG",
+                  "steps": [
+                    {
+                      "name": "Production",
+                      "desc": "Work moves through six workshops and is checked at every handover.",
+                      "owner": "bfc"
+                    },
+                    {
+                      "name": "QC & loading",
+                      "desc": "Final inspection against the order spec, packing and loading at our own container yard.",
+                      "owner": "bfc"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "type": "shared",
+            "value": "faq"
+          }
+        ]
+      }
+    },
+    "contact": {
+      "title": "Liên hệ",
+      "title_en": "Contact",
+      "vi": {
+        "kicker": "",
+        "lede": "Gửi bản vẽ, ảnh tham khảo hoặc yêu cầu báo giá. Đội ngũ kinh doanh của BFC sẽ phản hồi bạn qua email.",
+        "visit": {
+          "kicker": "Thăm nhà máy",
+          "body": "Chúng tôi đón khách tham quan nhà máy, audit và kiểm hàng theo lịch hẹn trước.",
+          "button_label": "Đặt lịch thăm nhà máy"
+        },
+        "body": []
+      },
+      "en": {
+        "kicker": "",
+        "lede": "Send drawings, reference photos or a quote request. The BFC sales team will reply by email.",
+        "visit": {
+          "kicker": "Factory visit",
+          "body": "We welcome factory tours, audits and inspections by appointment.",
+          "button_label": "Book a factory visit"
+        },
+        "body": []
+      }
+    },
+    "products": {
+      "title": "Sản phẩm",
+      "title_en": "Products",
+      "vi": {
+        "kicker": "",
+        "lede": "Sáu nhóm nội thất ngoài trời, làm theo bản vẽ của khách hoặc phát triển mẫu cùng nhau. Các mẫu dưới đây để tham khảo kiểu dáng và chất liệu.",
+        "body": [
+          {
+            "type": "shared",
+            "value": "cta"
+          }
+        ]
+      },
+      "en": {
+        "kicker": "",
+        "lede": "Six outdoor furniture ranges, built to your drawings or developed together with you. The models below show styles and materials for reference.",
+        "body": [
+          {
+            "type": "shared",
+            "value": "cta"
+          }
+        ]
+      }
+    },
+    "materials": {
+      "title": "Vật liệu",
+      "title_en": "Materials",
+      "vi": {
+        "kicker": "",
+        "lede": "Gỗ teak, nhôm, sắt thép, dây đan, mây nhựa, vải, kính và gốm: các vật liệu tạo nên nội thất ngoài trời của BFC. Chọn một vật liệu để xem chi tiết.",
+        "body": []
+      },
+      "en": {
+        "kicker": "",
+        "lede": "Teak, aluminium, steel, rope, resin wicker, fabric, glass and ceramic: the materials behind BFC outdoor furniture. Choose a material to see the details.",
+        "body": []
+      }
+    },
+    "news": {
+      "title": "Cuộc sống tại BFC",
+      "title_en": "Life at BFC",
+      "vi": {
+        "kicker": "",
+        "lede": "Tin tức, hoạt động và thông báo từ nhà máy: mẫu mới, hội chợ, đón khách hàng và đời sống của người lao động BFC.",
+        "body": []
+      },
+      "en": {
+        "kicker": "",
+        "lede": "News, events and announcements from the factory: new designs, trade fairs, customer visits and the people behind BFC.",
+        "body": []
+      }
+    }
   }
 }

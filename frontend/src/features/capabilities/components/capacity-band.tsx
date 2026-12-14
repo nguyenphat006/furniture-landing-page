@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
-import { CountUp } from "@/components/shared/count-up";
+import { CountUpText } from "@/components/shared/count-up";
+import type { CapacityContent } from "@/data/pages/types";
 import { Container, Section } from "@/components/shared/section";
 import { cn } from "@/lib/utils";
 import { reveal } from "@/components/shared/reveal";
@@ -10,23 +11,16 @@ import { reveal } from "@/components/shared/reveal";
  * Nền forest đậm để trang có màu thương hiệu ngay màn hình đầu; vạch nhấn dùng gold.
  * Số liệu: 2010, 370 nhân sự, 28.000 m² lấy từ nội dung About (giống dải số trang chủ đang ẩn);
  * công suất 100+ container/tháng do BFC cung cấp (2026-11-04).
+ * (2026-11-11) Con số, nhãn, mô tả từ CMS (Trang → Năng lực, khối Dải con số). Ô có "Đếm số năm từ"
+ * thì số năm tự tính theo năm hiện tại, ô Giá trị là phần sau số.
  */
 
-type Stat = {
-  key: string;
-  value: number | null;
-  prefix?: string;
-  suffix?: string;
-};
+const shown = (item: CapacityContent["items"][number]) =>
+  item.sinceYear
+    ? `${new Date().getFullYear() - item.sinceYear}${item.value}`
+    : item.value;
 
-const STATS: Stat[] = [
-  { key: "years", value: new Date().getFullYear() - 2010, suffix: "+" },
-  { key: "area", value: 28000, suffix: " m²" },
-  { key: "employees", value: 370 },
-  { key: "containers", value: 100, suffix: "+" },
-];
-
-export function CapacityBand() {
+export function CapacityBand({ content }: { content: CapacityContent }) {
   const t = useTranslations("CapabilitiesPage.capacity");
 
   return (
@@ -36,9 +30,9 @@ export function CapacityBand() {
           {...reveal("stagger")}
           className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4"
         >
-          {STATS.map((s, i) => (
+          {content.items.map((s, i) => (
             <div
-              key={s.key}
+              key={`${s.label}-${i}`}
               className={cn(
                 "flex flex-col py-8 sm:pr-8 xl:py-2",
                 // Vạch nhấn gold 48×2px phía trên mỗi ô
@@ -51,21 +45,13 @@ export function CapacityBand() {
               )}
             >
               <dt className="text-eyebrow order-2 mt-4 font-semibold text-white/90 uppercase">
-                {t(`items.${s.key}.label`)}
+                {s.label}
               </dt>
               <dd className="order-1 text-[clamp(2.5rem,3.5vw,3.5rem)] leading-none font-bold tracking-[-0.03em] tabular-nums">
-                {s.value === null ? (
-                  <span className="text-white/35">NULL</span>
-                ) : (
-                  <>
-                    {s.prefix}
-                    <CountUp value={s.value} />
-                    {s.suffix}
-                  </>
-                )}
+                <CountUpText text={shown(s)} />
               </dd>
               <dd className="order-3 mt-2 max-w-[32ch] text-sm leading-relaxed text-white/90">
-                {t(`items.${s.key}.desc`)}
+                {s.desc}
               </dd>
             </div>
           ))}

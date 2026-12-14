@@ -7,8 +7,8 @@ import {
   ISO2,
   MAP_HEIGHT,
   MAP_WIDTH,
-} from "../world-dots";
-import { colorOf, type ExportCountry } from "../export-markets";
+} from "../data/world-dots";
+import { colorOf, type ExportCountry } from "../data/export-markets";
 import type { ExportContent } from "@/data/pages/types";
 import { ExportInteractive } from "./export-interactive";
 import { reveal } from "@/components/shared/reveal";
@@ -23,8 +23,6 @@ import { CountUpText } from "@/components/shared/count-up";
  *   - mỗi nước MỘT BADGE RIÊNG (cờ + tên), que mảnh nối từ chấm nước tới badge (vị trí đặt trong CMS);
  *     dưới lg bản đồ quá nhỏ cho 15 badge nên badge chuyển thành hàng chip dưới bản đồ;
  *   - điểm gốc BFC: chấm đỏ có sóng lan + nhãn trắng cờ Việt Nam.
- * Rê chuột / focus một badge thì nước đó + đường cung của nó sáng, phần khác mờ
- * (luật CSS sinh theo danh sách nước ở thẻ <style> trong SVG, phần chung ở globals.css khối .export-map).
  * Bản đồ render ở server (chuỗi DOTS không vào bundle client), phần tương tác ở ExportInteractive.
  * Số liệu theo người dùng cung cấp 2026-11-06: 20+ quốc gia, 100+ container/tháng, từ 2010.
  */
@@ -59,12 +57,6 @@ const pct = ([x, y]: [number, number]): [number, number] => [
   (y / MAP_HEIGHT) * 100,
 ];
 
-/** Rê chuột một nước: nước đó sáng (các nước khác mờ theo globals.css) */
-const activeCss = (codes: string[]) =>
-  codes
-    .map((c) => `.export-map[data-active="${c}"] [data-country="${c}"]`)
-    .join(",") + "{opacity:1}";
-
 /**
  * Nội dung từ CMS (block Xuất khẩu: tiêu đề, nước + vị trí cờ trên bản đồ, số liệu) hoặc mock.
  * Tên nước: messages HomePage.export.countries nếu có, còn lại Intl.DisplayNames theo ngôn ngữ trang.
@@ -93,6 +85,7 @@ export function ExportSection({ content }: { content: ExportContent }) {
     color: colorOf(m.code),
     label: pct(anchor(m)),
     side: m.side,
+    slides: m.slides ?? [],
   }));
 
   const { stats } = content;
@@ -104,7 +97,6 @@ export function ExportSection({ content }: { content: ExportContent }) {
       aria-label={`${t("mapLabel")}: ${countries.map((c) => c.name).join(", ")}`}
       className="h-auto w-full overflow-visible"
     >
-      <style>{activeCss(CODES)}</style>
       {/* Lục địa: chấm trắng mờ */}
       <path
         d={base}
@@ -210,6 +202,28 @@ export function ExportSection({ content }: { content: ExportContent }) {
     </svg>
   );
 
+  /*
+   * (2026-11-12) Số liệu: xl+ là cột dọc trong khung kính cùng hàng bên phải bản đồ, căn giữa theo chiều dọc,
+   * thay cho hàng 3 số trải rộng dưới bản đồ; dưới xl là hàng 3 cột gọn dưới bản đồ.
+   */
+  const statsPanel = stats.length ? (
+    <dl className="grid w-56 gap-5 rounded-2xl border border-white/15 bg-white/[.06] p-6 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.45)] backdrop-blur-sm">
+      {stats.map((s) => (
+        <div
+          key={s.label}
+          className="flex flex-col-reverse border-t border-white/15 pt-5 first:border-t-0 first:pt-0"
+        >
+          <dt className="mt-2.5 text-[11px] font-semibold tracking-[.14em] text-white/85 uppercase">
+            {s.label}
+          </dt>
+          <dd className="text-gold text-[2.75rem] leading-none font-bold tracking-[-0.03em] tabular-nums">
+            <CountUpText text={s.value} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  ) : null;
+
   return (
     <Section
       id="export"
@@ -230,28 +244,26 @@ export function ExportSection({ content }: { content: ExportContent }) {
           title={content.title}
           countries={countries}
           hubLabel={t("hubLabel")}
+          labels={{ close: t("close"), slide: t("slide") }}
           hubPos={pct(HUB)}
           map={map}
+          aside={statsPanel}
         />
-
         {stats.length ? (
           <dl
             {...reveal("stagger")}
-            className="mt-16 grid gap-y-10 border-t border-white/20 pt-10 sm:grid-cols-3 lg:mt-20"
+            className="mt-12 grid grid-cols-3 border-t border-white/20 pt-8 xl:hidden"
           >
             {stats.map((s) => (
               <div
                 key={s.label}
-                className="sm:border-l sm:border-white/20 sm:pl-8 sm:first:border-l-0 sm:first:pl-0"
+                className="flex flex-col-reverse justify-end border-l border-white/20 pl-4 first:border-l-0 first:pl-0 sm:pl-8"
               >
-                <dt className="sr-only">{s.label}</dt>
-                <dd>
-                  <span className="text-gold block text-[clamp(3rem,5vw,4.5rem)] leading-none font-bold tracking-[-0.03em] tabular-nums [text-shadow:0_8px_24px_rgb(0_0_0/0.28)]">
-                    <CountUpText text={s.value} />
-                  </span>
-                  <span className="mt-3 block text-sm font-semibold tracking-[.14em] text-white/85 uppercase">
-                    {s.label}
-                  </span>
+                <dt className="mt-2.5 text-[11px] leading-snug font-semibold tracking-[.1em] text-white/85 uppercase sm:text-xs sm:tracking-[.14em]">
+                  {s.label}
+                </dt>
+                <dd className="text-gold text-[clamp(1.75rem,7vw,3.5rem)] leading-none font-bold tracking-[-0.03em] tabular-nums">
+                  <CountUpText text={s.value} />
                 </dd>
               </div>
             ))}

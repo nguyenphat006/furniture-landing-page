@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { ArrowLink } from "@/components/shared/arrow-link";
-import { processSteps } from "@/features/home/data";
+import { processSteps } from "@/features/home/data/structure";
 
 export function ProcessSection() {
   const t = useTranslations("HomePage.process");

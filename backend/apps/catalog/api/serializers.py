@@ -8,7 +8,6 @@ from typing import Any
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 from wagtail.images.models import AbstractImage
-from wagtail.rich_text import expand_db_html
 
 from apps.catalog.models import (
     CONTAINER_TYPES,
@@ -23,6 +22,7 @@ from apps.catalog.models import (
 from apps.catalog.models.taxonomy import TaxonomyBase, paragraphs
 from apps.catalog.renditions import RENDITION_LARGE, RENDITION_THUMB
 from apps.core.media_url import absolute_url
+from apps.news.api.blocks import NEWS_BLOCK, news_body_data
 
 
 def _language(context: Mapping[str, Any]) -> str:
@@ -309,7 +309,7 @@ class ProductListSerializer(ProductBaseSerializer):
 
 
 class ProductDetailSerializer(ProductBaseSerializer, SpecSerializerMixin):
-    description = serializers.SerializerMethodField(help_text="HTML; rỗng nếu chưa có")
+    body = serializers.SerializerMethodField(help_text="Mô tả theo khối; rỗng nếu chưa có")
     images = serializers.SerializerMethodField()
     set_items = SetItemSerializer(many=True)
     seo = serializers.SerializerMethodField()
@@ -327,9 +327,9 @@ class ProductDetailSerializer(ProductBaseSerializer, SpecSerializerMixin):
         context = {**self.context, "alt": obj.name}
         return [dict(ImageSerializer(i.image, context=context).data) for i in obj.images.all()]
 
-    def get_description(self, obj: Product) -> str:
-        # Đổi link nội bộ của Wagtail (linktype=...) sang URL thật
-        return expand_db_html(obj.description) if obj.description else ""
+    @extend_schema_field(NEWS_BLOCK)
+    def get_body(self, obj: Product) -> list[dict[str, Any]]:
+        return news_body_data(obj.body, self.context, obj.name)
 
 
 # ------------------------------------------------------------------ menu con header
