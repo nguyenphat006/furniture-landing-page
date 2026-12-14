@@ -10,6 +10,7 @@ Chạy từ thư mục gốc của repo. Lệnh `cp` ghi đè `backend/db.sqlite
 
 ```bash
 cp database/landing-page.sqlite3 backend/db.sqlite3
+mkdir -p backend/media && cp -r database/media/. backend/media/
 cd backend
 python -m uv run python manage.py migrate
 python -m uv run python manage.py createsuperuser
@@ -17,4 +18,4 @@ python -m uv run python manage.py createsuperuser
 
 ## Ảnh
 
-File ảnh nằm ở `backend/media/`, không có trong repo. Muốn hiện đủ ảnh thì chép thư mục này từ máy đang chạy CMS.
+`media/` chứa đủ 582 file mà database đang dùng: ảnh gốc, ảnh thu nhỏ và tệp đính kèm. Lệnh ở trên đã chép sang `backend/media/`.
